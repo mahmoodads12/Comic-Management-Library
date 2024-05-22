@@ -1,31 +1,33 @@
-// src/app/comics/[id]/page.js
 "use client";
 import axios from "axios";
 import { useState, useEffect } from "react";
 
 const ComicDetails = ({ params }) => {
   const [comic, setComic] = useState(null);
+  const [error, setError] = useState("");
   const { id } = params;
 
   useEffect(() => {
+    const fetchComic = async () => {
+      try {
+        const response = await axios.get(
+          `${process.env.NEXT_PUBLIC_API_URL}/comics/${id}`
+        );
+        setComic(response.data);
+      } catch (error) {
+        console.error("Error fetching comic:", error);
+        setError("Failed to fetch comic details.");
+      }
+    };
+
     if (id) {
-      const fetchComic = async () => {
-        try {
-          const response = await axios.get(
-            `${process.env.NEXT_PUBLIC_API_URL}/comics/${id}`
-          );
-          setComic(response.data);
-        } catch (error) {
-          console.error("Error fetching comic:", error);
-        }
-      };
       fetchComic();
     }
   }, [id]);
 
   const handleAddToFavorites = async () => {
-    const token = localStorage.getItem("token");
-    if (!token) {
+    const authToken = localStorage.getItem("authToken"); // Consider using cookies with HttpOnly flag
+    if (!authToken) {
       alert("You need to login first");
       return;
     }
@@ -33,7 +35,7 @@ const ComicDetails = ({ params }) => {
       await axios.post(
         `${process.env.NEXT_PUBLIC_API_URL}/favorites`,
         { comic_id: id },
-        { headers: { Authorization: `Bearer ${token}` } }
+        { headers: { Authorization: `Bearer ${authToken}` } }
       );
       alert("Comic added to favorites");
     } catch (error) {
@@ -43,6 +45,7 @@ const ComicDetails = ({ params }) => {
   };
 
   if (!comic) return <div>Loading...</div>;
+  if (error) return <div>{error}</div>;
 
   return (
     <div>

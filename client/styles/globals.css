@@ -12,3 +12,15 @@ button {
 button:hover {
   background-color: #009ea1;
 }
+
+@media (max-width: 768px) {
+  .btn {
+    font-size: 16px; /* Größere Schrift für bessere Lesbarkeit auf kleinen Bildschirmen */
+  }
+}
+
+@media (max-width: 576px) {
+  .container {
+    padding: 0 15px; /* Reduziere den Seitenabstand auf sehr kleinen Bildschirmen */
+  }
+}

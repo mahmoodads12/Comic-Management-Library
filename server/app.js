@@ -19,7 +19,7 @@ import categoriesRouter from "./routes/categories.js";
 import searchRouter from "./routes/searchRouter.js";
 import adminRouter from "./routes/admin.js";
 import bodyParser from "body-parser";
-
+import quizRouter from "./routes/quiz.js";
 // Konfiguration aus .env Datei laden
 dotenv.config();
 
@@ -51,6 +51,7 @@ app.use("/favorites", favoritesRouter);
 app.use("/categories", categoriesRouter);
 app.use("/search", searchRouter);
 app.use("/admin", adminRouter);
+app.use("/quiz", quizRouter);
 // Server starten
 const PORT = process.env.PORT || 3001;
 app.listen(PORT, () => {

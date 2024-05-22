@@ -10,20 +10,19 @@ export const AuthProvider = ({ children }) => {
 
   useEffect(() => {
     const checkLoggedIn = async () => {
-      const token = Cookies.get("token");
-      if (token) {
+      const authToken = Cookies.get("authToken");
+      if (authToken) {
         try {
           const response = await axios.get(
             `${process.env.NEXT_PUBLIC_API_URL}/api/users/check-logged-in`,
             {
-              headers: { Authorization: `Bearer ${token}` },
+              headers: { Authorization: `Bearer ${authToken}` },
             }
           );
           setUser(response.data.user);
-          console.log(response.data.user);
         } catch (error) {
-          setUser(null);
           console.error("Error checking logged in status:", error);
+          setUser(null);
         }
       } else {
         setUser(null);
@@ -34,14 +33,50 @@ export const AuthProvider = ({ children }) => {
     checkLoggedIn();
   }, []);
 
-  const login = (userData) => {
-    setUser(userData);
+  const login = async (username, password) => {
+    setLoading(true);
+    try {
+      const response = await axios.post(
+        `${process.env.NEXT_PUBLIC_API_URL}/api/users/login`,
+        { username, password },
+        { withCredentials: true }
+      );
+      if (response.data.authToken) {
+        Cookies.set("authToken", response.data.authToken, {
+          expires: 7,
+          secure: process.env.NODE_ENV === "production",
+          sameSite: process.env.NODE_ENV === "production" ? "None" : "Lax",
+        });
+        setUser(response.data.user);
+        console.log("Login successful");
+      } else {
+        throw new Error("Login failed: No authToken received");
+      }
+    } catch (error) {
+      console.error("Login failed:", error);
+      setUser(null);
+    }
     setLoading(false);
   };
 
-  const logout = () => {
-    Cookies.remove("token");
-    setUser(null);
+  const logout = async () => {
+    setLoading(true);
+    try {
+      // Optional: Add a server endpoint to handle logout and invalidate the authToken
+      await axios.post(
+        `${process.env.NEXT_PUBLIC_API_URL}/api/users/logout`,
+        {},
+        {
+          headers: { Authorization: `Bearer ${Cookies.get("authToken")}` },
+          withCredentials: true,
+        }
+      );
+      Cookies.remove("authToken");
+      setUser(null);
+      console.log("Logged out successfully");
+    } catch (error) {
+      console.error("Logout failed:", error);
+    }
     setLoading(false);
   };
 

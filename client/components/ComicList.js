@@ -1,5 +1,4 @@
 "use client";
-
 import axios from "axios";
 import { useState, useEffect } from "react";
 import styles from "../styles/ComicList.module.css";
@@ -25,31 +24,32 @@ const ComicList = () => {
       }
     };
 
-    const fetchFavorites = async () => {
-      const token = Cookies.get("token");
-      if (!token)
-        console.log("fetchFavorite funktioniert nicht richtig:", token);
-      try {
-        const response = await axios.get(
-          `${process.env.NEXT_PUBLIC_API_URL}/favorites`,
-          {
-            headers: { Authorization: `Bearer ${token}` },
-            withCredentials: true,
-          }
-        );
-        setFavorites(response.data.map((fav) => fav.id)); // Array of favorite comic IDs
-      } catch (error) {
-        console.error("Error fetching favorites:", error);
-      }
-    };
-
     fetchComics();
-    fetchFavorites();
+
+    const authToken = Cookies.get("authToken");
+    if (authToken) {
+      const fetchFavorites = async () => {
+        try {
+          const response = await axios.get(
+            `${process.env.NEXT_PUBLIC_API_URL}/favorites`,
+            {
+              headers: { Authorization: `Bearer ${authToken}` },
+              withCredentials: true,
+            }
+          );
+          setFavorites(response.data.map((fav) => fav.id)); // Array of favorite comic IDs
+        } catch (error) {
+          console.error("Error fetching favorites:", error);
+        }
+      };
+
+      fetchFavorites();
+    }
   }, []);
 
   const handleToggleFavorite = async (comicId) => {
-    const token = Cookies.get("token");
-    if (!token) {
+    const authToken = Cookies.get("authToken");
+    if (!authToken) {
       alert("You need to login first");
       return;
     }
@@ -59,52 +59,33 @@ const ComicList = () => {
     setTimeout(async () => {
       try {
         if (favorites.includes(comicId)) {
-          await axios.delete(`${process.env.NEXT_PUBLIC_API_URL}/favorites`, {
-            data: { comic_id: comicId },
-            headers: { Authorization: `Bearer ${token}` },
-            withCredentials: true,
-          });
+          await axios.delete(
+            `${process.env.NEXT_PUBLIC_API_URL}/favorites/${comicId}`,
+            {
+              headers: { Authorization: `Bearer ${authToken}` },
+              withCredentials: true,
+            }
+          );
           setFavorites(favorites.filter((id) => id !== comicId));
         } else {
           await axios.post(
             `${process.env.NEXT_PUBLIC_API_URL}/favorites`,
-            { comic_id: comicId },
-            {
-              headers: { Authorization: `Bearer ${token}` },
-              withCredentials: true,
-            }
+            { comic_id: id },
+            { headers: { Authorization: `Bearer ${authToken}` } }
           );
+
           setFavorites([...favorites, comicId]);
         }
-        setIsAnimating((prev) => ({ ...prev, [comicId]: false }));
       } catch (error) {
         console.error(
           "Error toggling favorite:",
           error.response?.data || error.message
         );
         alert("Failed to toggle favorite status, Please sign in!");
+      } finally {
         setIsAnimating((prev) => ({ ...prev, [comicId]: false }));
       }
     }, 1000); // GIF dauert 1 Sekunde
-  };
-
-  const handleRemoveComic = async (comicId) => {
-    try {
-      await axios.delete(
-        `${process.env.NEXT_PUBLIC_API_URL}/favorites/${comicId}`,
-        {
-          headers: { Authorization: `Bearer ${Cookies.get("token")}` },
-          withCredentials: true,
-        }
-      );
-      setComics(comics.filter((comic) => comic.id !== comicId));
-    } catch (error) {
-      console.error(
-        "Error removing comic:",
-        error.response?.data || error.message
-      );
-      alert("Failed to remove comic");
-    }
   };
 
   const handleCloseViewer = () => {
@@ -147,6 +128,7 @@ const ComicList = () => {
         <PdfViewer
           fileUrl={`${process.env.NEXT_PUBLIC_API_URL}/public/pdfs/${selectedComic.pdf_url}`}
           onClose={handleCloseViewer}
+          comicId={selectedComic.id}
         />
       )}
     </div>

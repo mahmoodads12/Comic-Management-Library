@@ -2,7 +2,7 @@
 
 import { useForm } from "react-hook-form";
 import axios from "axios";
-import { useRouter } from "next/navigation";
+import { useRouter } from "next/navigation"; // Korrigierter Import
 import Cookies from "js-cookie";
 import styles from "../../styles/Form.module.css";
 
@@ -19,20 +19,16 @@ const Login = () => {
       const response = await axios.post(
         `${process.env.NEXT_PUBLIC_API_URL}/users/login`,
         data,
-        { withCredentials: true }
+        {
+          withCredentials: true,
+        }
       );
-      if (response.data && response.data.token) {
-        Cookies.set("token", response.data.token, {
-          expires: 7,
-          httpOnly: true,
-          secure: process.env.NODE_ENV === "production",
-          sameSite: process.env.NODE_ENV === "production" ? "None" : "Lax",
-        }); // 1 day expiry
-        setTimeout(() => {
-          router.push("/");
-        }, 2000);
+
+      if (response.data.token) {
+        localStorage.setItem("token", response.data.token); // Speichern des Tokens für spätere Verwendung
+        router.push("/"); // Umleitung nach erfolgreichem Login
       } else {
-        throw new Error("Invalid login response");
+        throw new Error("Login failed: No token received");
       }
     } catch (error) {
       console.error("Error logging in:", error);

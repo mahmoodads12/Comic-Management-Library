@@ -27,27 +27,40 @@ router.post("/register", async (req, res) => {
   }
 });
 
+// Login-Route
 router.post("/login", async (req, res) => {
   const { username, password } = req.body;
-  const result = await pool.query("SELECT * FROM Users WHERE username = $1", [
-    username,
-  ]);
-  const user = result.rows[0];
-  if (!user) return res.status(400).send("Username or password is wrong");
 
-  const validPass = await bcrypt.compare(password, user.password);
-  if (!validPass) return res.status(400).send("Invalid password");
+  try {
+    // Überprüfung, ob der Benutzer existiert
+    const user = await pool.query("SELECT * FROM users WHERE username = $1", [
+      username,
+    ]);
+    if (user.rows.length === 0) {
+      return res
+        .status(401)
+        .json({ message: "Benutzername oder Passwort ist falsch" });
+    }
 
-  const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET, {
-    expiresIn: "1d",
-  });
-  res
-    .cookie("authToken", token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: process.env.NODE_ENV === "production" ? "None" : "Lax",
-    })
-    .json({ token });
+    // Passwortüberprüfung
+    const validPassword = await bcrypt.compare(password, user.rows[0].password);
+    if (!validPassword) {
+      return res
+        .status(401)
+        .json({ message: "Benutzername oder Passwort ist falsch" });
+    }
+
+    // Token generieren
+    const token = jwt.sign({ id: user.rows[0].id }, process.env.JWT_SECRET, {
+      expiresIn: "1h",
+    });
+
+    // Token zurückgeben
+    res.json({ token });
+  } catch (error) {
+    console.error("Login Fehler:", error);
+    res.status(500).json({ message: "Serverfehler beim Einloggen" });
+  }
 });
 
 router.get("/check-admin", authenticateToken, async (req, res) => {

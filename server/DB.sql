@@ -66,3 +66,18 @@ CREATE TABLE Favorites (
   FOREIGN KEY (comic_id) REFERENCES Comics(id),
   UNIQUE (user_id, comic_id) -- Verhindert doppelte Favoriten für den gleichen Comic und Benutzer
 );
+
+CREATE TABLE quiz(
+id SERIAL PRIMARY KEY,
+	comic_id INT,
+
+	quastion TEXT,
+	answer1 TEXT NOT NULL,
+	answer2 TEXT NOT NULL,
+	answer3 Text,
+	answer4 TEXT,
+	    correct_answer INT,
+	wrong_answer INT,
+	FOREIGN KEY (comic_id) REFERENCES comics(id)
+
+);
