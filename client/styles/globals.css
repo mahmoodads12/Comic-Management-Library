@@ -1,0 +1,14 @@
+button {
+  width: 100%;
+  padding: 0.75rem;
+  background-color: #00ced1;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #009ea1;
+}

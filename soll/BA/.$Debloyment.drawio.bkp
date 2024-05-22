@@ -1,0 +1,57 @@
+<mxfile host="Electron" modified="2024-04-22T23:49:32.930Z" agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/24.2.5 Chrome/120.0.6099.109 Electron/28.1.0 Safari/537.36" etag="OnNW7xiphh8POO0MNgKk" version="24.2.5" type="device">
+  <diagram name="Page-1" id="5832U5nJYECgaim39vID">
+    <mxGraphModel dx="1434" dy="843" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c7Zaxa33YGTmU1Yv-fYa-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="c7Zaxa33YGTmU1Yv-fYa-1" target="c7Zaxa33YGTmU1Yv-fYa-3">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="320" y="330" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c7Zaxa33YGTmU1Yv-fYa-1" value="New Post ?" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="260" y="203" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c7Zaxa33YGTmU1Yv-fYa-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="c7Zaxa33YGTmU1Yv-fYa-3" target="c7Zaxa33YGTmU1Yv-fYa-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c7Zaxa33YGTmU1Yv-fYa-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="c7Zaxa33YGTmU1Yv-fYa-3" target="c7Zaxa33YGTmU1Yv-fYa-4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="320" y="415" />
+              <mxPoint x="527" y="415" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c7Zaxa33YGTmU1Yv-fYa-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="c7Zaxa33YGTmU1Yv-fYa-3" target="c7Zaxa33YGTmU1Yv-fYa-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c7Zaxa33YGTmU1Yv-fYa-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="320" y="390" as="sourcePoint" />
+            <mxPoint x="107" y="441" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="320" y="415" />
+              <mxPoint x="107" y="415" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c7Zaxa33YGTmU1Yv-fYa-3" value="Event Bus" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="260" y="331" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c7Zaxa33YGTmU1Yv-fYa-4" value="MicroService4" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="467" y="442" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c7Zaxa33YGTmU1Yv-fYa-5" value="MicroService3" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="327" y="442" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c7Zaxa33YGTmU1Yv-fYa-6" value="MicroService1" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="47" y="442" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c7Zaxa33YGTmU1Yv-fYa-7" value="MicroService2" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="187" y="442" width="120" height="60" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: server-depl
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: server
+  template:
+    metadata:
+      labels:
+        app: server
+    spec:
+      containers:
+        - name: server
+          image: mahmoodads/ba-server
+          env:
+            - name: JWT_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: jwt-secret
+                  key: JWT_KEY
+          resources:
+            requests:
+              memory: "128Mi" # Request 128 MB of memory
+              cpu: "500m" # Request 250 millicpu (1/4 of a CPU core)
+            limits:
+              memory: "2Gi" # Limit to 256 MB of memory
+              cpu: "1" # Limit to 500 millicpu (1/2 of a CPU core)
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: server-ser
+spec:
+  selector:
+    app: server
+  ports:
+    - name: server
+      protocol: TCP
+      port: 3000
+      targetPort: 3000

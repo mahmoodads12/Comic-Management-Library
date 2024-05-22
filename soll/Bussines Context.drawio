@@ -1,0 +1,74 @@
+<mxfile host="Electron" modified="2023-12-28T19:14:26.649Z" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/22.1.2 Chrome/114.0.5735.289 Electron/25.9.4 Safari/537.36" etag="ffq71pzPBHIJF-pnY6bY" version="22.1.2" type="device">
+  <diagram name="Seite-1" id="DBkva3q8CRfAVCmUD9Rq">
+    <mxGraphModel dx="1098" dy="-349" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="9EHUapftxForxLrQa_PU-16" value="" style="rounded=0;fontColor=default;html=1;whiteSpace=wrap;strokeColor=none;movable=0;resizable=0;rotatable=0;deletable=0;editable=0;locked=1;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="69" y="1349" width="643" height="653" as="geometry" />
+        </mxCell>
+        <mxCell id="9EHUapftxForxLrQa_PU-1" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="9EHUapftxForxLrQa_PU-3" target="9EHUapftxForxLrQa_PU-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="9EHUapftxForxLrQa_PU-2" value="uses" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="9EHUapftxForxLrQa_PU-1">
+          <mxGeometry x="-0.2604" y="1" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="9EHUapftxForxLrQa_PU-3" value="User" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" vertex="1" parent="1">
+          <mxGeometry x="593" y="1522" width="30" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="9EHUapftxForxLrQa_PU-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="9EHUapftxForxLrQa_PU-8" target="9EHUapftxForxLrQa_PU-9">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="450" y="1828" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="9EHUapftxForxLrQa_PU-5" value="read Data" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="9EHUapftxForxLrQa_PU-4">
+          <mxGeometry x="-0.1473" y="1" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="9EHUapftxForxLrQa_PU-6" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="9EHUapftxForxLrQa_PU-8" target="9EHUapftxForxLrQa_PU-13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="9EHUapftxForxLrQa_PU-7" value="check" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="9EHUapftxForxLrQa_PU-6">
+          <mxGeometry x="-0.2204" y="2" relative="1" as="geometry">
+            <mxPoint y="1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="9EHUapftxForxLrQa_PU-8" value="&amp;lt;&amp;lt;System&amp;gt;&amp;gt;&lt;br&gt;WMS" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="410" y="1643" width="80" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="9EHUapftxForxLrQa_PU-9" value="&amp;lt;&amp;lt;external&amp;gt;&amp;gt; Uni&lt;br&gt;Database" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;" vertex="1" parent="1">
+          <mxGeometry x="410" y="1844" width="80" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="9EHUapftxForxLrQa_PU-10" value="&amp;lt;&amp;lt;internal&amp;gt;&amp;gt;&amp;nbsp; equipment Database" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;" vertex="1" parent="1">
+          <mxGeometry x="410" y="1436" width="80" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="9EHUapftxForxLrQa_PU-11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="9EHUapftxForxLrQa_PU-8" target="9EHUapftxForxLrQa_PU-10">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="452" y="1548" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="9EHUapftxForxLrQa_PU-12" value="write + read Data" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="9EHUapftxForxLrQa_PU-11">
+          <mxGeometry x="-0.1074" y="-2" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="9EHUapftxForxLrQa_PU-13" value="&amp;lt;&amp;lt;external&amp;gt;&amp;gt;&lt;br&gt;Authentification System" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="99" y="1844" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="9EHUapftxForxLrQa_PU-14" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="9EHUapftxForxLrQa_PU-13" target="9EHUapftxForxLrQa_PU-9">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="368" y="1893" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="9EHUapftxForxLrQa_PU-15" value="write + read Data" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="9EHUapftxForxLrQa_PU-14">
+          <mxGeometry x="-0.1452" y="-3" relative="1" as="geometry">
+            <mxPoint x="4" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

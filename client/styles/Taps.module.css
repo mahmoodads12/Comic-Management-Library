@@ -1,0 +1,23 @@
+/* components/Tabs.module.css */
+.tabs {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.tabButtons {
+  display: flex;
+  margin-bottom: 20px;
+}
+.tabButtons button {
+  padding: 10px 20px;
+  margin: 0 5px;
+  cursor: pointer;
+  background-color: #f0f0f0;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+}
+.tabButtons .active {
+  background-color: #0070f3;
+  color: white;
+}
