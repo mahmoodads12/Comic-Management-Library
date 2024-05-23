@@ -1,0 +1,106 @@
+.books-poster-icon7 {
+  height: 343.6px;
+  width: 251.8px;
+  position: relative;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.vector-icon21 {
+  width: 15.8px;
+  height: 13.6px;
+  position: relative;
+}
+.fav9 {
+  height: 31.7px;
+  width: 31.7px;
+  border-radius: 41.96px;
+  background-color: var(--color-tomato-200);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--padding-5xs-9);
+  box-sizing: border-box;
+}
+.fav-wrapper2 {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 0 var(--padding-7xs-5) 0 var(--padding-7xs);
+}
+.linear-security-qr-code7 {
+  height: 19px;
+  width: 19px;
+  position: relative;
+  border-radius: 3.96px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.qr-code7 {
+  width: 42.8px;
+  height: 42.8px;
+  box-shadow: 0 7.9px 23.75px rgba(0, 0, 0, 0.1);
+  border-radius: 55.42px;
+  background-color: var(--color-white);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  padding: var(--padding-xs-9);
+  box-sizing: border-box;
+}
+.fav-components {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: var(--gap-2xs-2);
+  flex-shrink: 0;
+}
+.book7,
+.fav-components-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 0 0 var(--padding-5xs-9);
+}
+.book7 {
+  align-self: stretch;
+  background-color: var(--color-white);
+  overflow: hidden;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 0 0 0 var(--padding-12xs-1);
+  gap: var(--gap-smi-5);
+}
+.abenteuer-im-drachenland2 {
+  position: relative;
+  font-weight: 600;
+}
+.book-components,
+.title-panel {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+.title-panel {
+  flex-direction: row;
+  padding: 0 var(--padding-base) 0 var(--padding-base-4);
+}
+.book-components {
+  width: 251.8px;
+  margin: 0 !important;
+  position: absolute;
+  top: 350px;
+  left: 0;
+  flex-shrink: 0;
+  flex-direction: column;
+  gap: var(--gap-xs-9);
+  text-align: center;
+  font-size: var(--font-size-base-8);
+  color: var(--color-gray-100);
+  font-family: var(--font-poppins);
+}
