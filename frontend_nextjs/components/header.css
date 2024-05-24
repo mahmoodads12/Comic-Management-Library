@@ -328,13 +328,20 @@
     box-sizing: border-box;
   }
 }
-@media screen and (max-width: 450px) {
-  .main-reading-pomodoro {
+@media screen and (max-width: 1000px) {
+  .main-reading-pomodoro-labels,
+  .dropdown {
     display: none;
   }
   .avatar-fav {
     padding-left: var(--padding-xl);
     box-sizing: border-box;
+  }
+}
+
+@media screen and (min-width: 1000px) {
+  .burger-menu {
+    display: none;
   }
 }
 
@@ -348,13 +355,6 @@
   .header-right {
     float: none;
   }
-}
-
-/* Burger menu styling */
-.burger-menu {
-  display: none;
-  flex-direction: column;
-  cursor: pointer;
 }
 
 .burger-menu div {

@@ -321,6 +321,15 @@
     width: 168px;
   }
 }
+
+@media screen and (max-width: 1125px) {
+  .main-reading-pomodoro {
+    display: none;
+  }
+  .logo2 {
+    width: 168px;
+  }
+}
 @media screen and (max-width: 825px) {
   .auth-log {
     padding-left: var(--padding-8xl);

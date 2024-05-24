@@ -225,10 +225,12 @@
   height: 100vh; /* Full height */
   box-sizing: border-box;
   padding: var(--padding-3xs);
+  margin-top: -32%;
 }
 
 /* Make the image responsive */
 .image-container img {
+  width: 100%;
   max-width: 100%;
   height: auto;
   border-radius: var(--br-xl);

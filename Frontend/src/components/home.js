@@ -12,8 +12,6 @@ const Home = () => {
     <div className="home2 container-fluid">
       <div className="row">
         <img className="home-child col-12" alt="" src="/vector-14.svg" />
-        <div className="home-item col-12" />
-        <img className="home-inner col-12" alt="" src="/group-6@2x.png" />
       </div>
       <section className="structure row">
         <div className="col-12">

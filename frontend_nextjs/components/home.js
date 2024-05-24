@@ -13,19 +13,15 @@ const Home = () => {
     <div className="home2 container-fluid">
       <div className="row">
         <img className="home-child col-12" alt="" src="/vector-14.svg" />
-        <div className="home-item col-12" />
-        <img className="home-inner col-12" alt="" src="/group-6@2x.png" />
       </div>
-      <section className="structure row">
+      <section className="structure ">
         <div className="col-12">
           <Header />
           <HeaderTitle />
         </div>
       </section>
       <div className="row">
-        <div className="col-12">
-          <Body />
-        </div>
+        <div className="col-12"></div>
       </div>
       <section className="lines-group row">
         <a className="lines col-12" />
