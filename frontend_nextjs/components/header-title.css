@@ -216,6 +216,12 @@
   }
 }
 
+@media screen and (min-width: 1500px) {
+  .image-container img {
+    width: 80%;
+  }
+}
+
 /* Styling for the div containing the image */
 .image-container {
   display: flex;
@@ -241,4 +247,10 @@
   .image-container {
     padding: var(--padding-8xl);
   }
+}
+
+.Girls {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
 }

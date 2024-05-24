@@ -2,7 +2,6 @@
 
 import { useMemo } from "react";
 import "./book.css";
-import "bootstrap/dist/css/bootstrap.min.css";
 
 const Book = ({
   booksPoster,

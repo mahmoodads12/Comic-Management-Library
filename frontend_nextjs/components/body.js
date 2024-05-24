@@ -3,11 +3,7 @@
 import "./body.css";
 
 const Body = () => {
-  return (
-    <div className="image-container">
-      <img src="BodyComponent.svg" alt="Body Component" />
-    </div>
-  );
+  return <div className="image-container"></div>;
 };
 
 export default Body;

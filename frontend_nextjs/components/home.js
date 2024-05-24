@@ -6,7 +6,6 @@ import Books from "./books";
 import MostView from "./most-view";
 import Footer from "./footer";
 import "./home.css";
-import "bootstrap/dist/css/bootstrap.min.css";
 
 const Home = () => {
   return (

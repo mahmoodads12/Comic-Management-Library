@@ -2,7 +2,6 @@
 
 import Book from "./book";
 import "./books.css";
-import "bootstrap/dist/css/bootstrap.min.css";
 
 const Books = () => {
   return (

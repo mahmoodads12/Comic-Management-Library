@@ -9,7 +9,6 @@ import {
   FormControl,
 } from "@mui/material";
 import "./nav-footer.css";
-import "bootstrap/dist/css/bootstrap.min.css";
 
 const NavFooter = ({
   hauptschlich,

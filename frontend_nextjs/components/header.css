@@ -58,16 +58,12 @@
   text-align: left;
   display: inline-block;
   min-width: 110px;
+  text-align: center;
 }
 .main-reading-pomodoro-labels:hover {
   color: rgb(0, 0, 0);
 }
-.main-reading-pomodoro-labels button:hover,
-.main-reading-pomodoro-labels1 button:hover,
-.main-reading-pomodoro-labels2 button:hover {
-  background-color: #6d767e;
-  color: rgb(255, 255, 255);
-}
+
 .main-reading-pomodoro-labels {
   display: flex;
   flex-direction: row;
@@ -243,6 +239,10 @@
   gap: var(--gap-base);
   max-width: 100%;
 }
+.main-reading-pomodoro button:hover {
+  background-color: #ff8e00;
+  color: rgb(255, 255, 255);
+}
 .favorit2 {
   position: relative;
   font-weight: 500;
@@ -372,6 +372,24 @@
   }
   .burger-menu {
     display: flex;
+  }
+  .image-container {
+    margin-top: -42% !important;
+  }
+}
+
+@media screen and (max-width: 375px) {
+  .auth-log {
+    justify-content: center !important;
+  }
+  .image-container,
+  .image-content {
+    display: none !important;
+  }
+
+  img {
+    width: 50% !important;
+    height: auto;
   }
 }
 

@@ -1,7 +1,6 @@
 "use client";
 
 import "./most-view.css";
-import "bootstrap/dist/css/bootstrap.min.css";
 
 const MostView = () => {
   return (

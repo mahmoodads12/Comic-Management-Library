@@ -2,7 +2,6 @@
 
 import { useCallback } from "react";
 import "./header-title.css";
-import "bootstrap/dist/css/bootstrap.min.css";
 
 const HeaderTitle = () => {
   const onFrameButtonClick = useCallback(() => {
@@ -71,9 +70,9 @@ const HeaderTitle = () => {
             </button>
           </div>
         </div>
-      </div>
+      </div>{" "}
       <div className="image-container">
-        <img src="BodyComponent.svg" alt="Body Component" />
+        <img src="BodyComponent.png" alt="Body Component" />
       </div>
     </>
   );

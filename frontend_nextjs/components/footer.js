@@ -2,7 +2,6 @@
 
 import NavFooter from "./nav-footer";
 import "./footer.css";
-import "bootstrap/dist/css/bootstrap.min.css";
 
 const Footer = () => {
   return (
