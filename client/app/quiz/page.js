@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import "bootstrap/dist/css/bootstrap.min.css";
+import Confetti from "react-confetti";
 
 // Die Animationen direkt aus dem öffentlichen Verzeichnis laden
 const correctAnimationUrl = "/animations/correct.gif";
@@ -15,7 +16,7 @@ const QuizPage = () => {
   const [selectedAnswerIndex, setSelectedAnswerIndex] = useState(null);
   const [isAnswerCorrect, setIsAnswerCorrect] = useState(null);
   const [isChecked, setIsChecked] = useState(false);
-
+  const [showConfetti, setShowConfetti] = useState(false); // Konfetti Zustand
   useEffect(() => {
     const fetchQuestions = async () => {
       try {
@@ -57,6 +58,12 @@ const QuizPage = () => {
       setIsAnswerCorrect(correct);
       setQuizResults([...quizResults, correct]);
       setIsChecked(true);
+      if (correct) {
+        setShowConfetti(true); // Konfetti anzeigen
+        setTimeout(() => {
+          setShowConfetti(false); // Konfetti nach 2 Sekunden ausblenden
+        }, 4500);
+      }
     } catch (error) {
       console.error("Error verifying answer:", error);
     }
@@ -139,6 +146,8 @@ const QuizPage = () => {
                 <div className="mt-3">
                   {isAnswerCorrect ? (
                     <div>
+                      {showConfetti && <Confetti />}
+
                       <img
                         src={correctAnimationUrl}
                         alt="Correct Answer"
@@ -147,13 +156,22 @@ const QuizPage = () => {
                       <p style={{ fontSize: "1.5rem", color: "#4CAF50" }}>
                         Richtig!
                       </p>
-                      <button
-                        onClick={nextQuestion}
-                        className="btn btn-secondary mt-3"
-                        style={{ fontSize: "1.5rem", borderRadius: "10px" }}
-                      >
-                        Nächste Frage
-                      </button>
+                      {currentQuestion < questions.length - 1 ? (
+                        <button
+                          onClick={nextQuestion}
+                          className="btn btn-primary mt-3"
+                          style={{ fontSize: "1.5rem", borderRadius: "10px" }}
+                        >
+                          Nächste Frage
+                        </button>
+                      ) : (
+                        <p
+                          className="mt-3"
+                          style={{ fontSize: "1.5rem", color: "#4CAF50" }}
+                        >
+                          Super, du hast es heute geschafft!
+                        </p>
+                      )}
                     </div>
                   ) : (
                     <div>
