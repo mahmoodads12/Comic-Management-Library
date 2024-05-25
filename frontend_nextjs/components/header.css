@@ -375,6 +375,7 @@
   }
   .image-container {
     margin-top: -42% !important;
+    padding: inherit !important;
   }
 }
 
@@ -384,7 +385,22 @@
   }
   .image-container,
   .image-content {
-    display: none !important;
+    justify-content: center !important;
+    align-items: start !important;
+    margin-top: -11% !important;
+  }
+  .image-container {
+    height: auto;
+  }
+  .group-parent2,
+  .image-content-inner {
+    margin-left: -10% !important  ;
+  }
+  .image-container img {
+    width: 100% !important;
+  }
+  .zauberhafte-bilderbcher-fr-container1 {
+    font-size: xx-large !important;
   }
 
   img {

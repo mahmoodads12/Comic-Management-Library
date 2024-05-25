@@ -25,7 +25,7 @@ const Header = () => {
   return (
     <header className="auth-log container-fluid justify-content-center">
       <nav className="row align-items-center justify-content-center">
-        <div className="col-auto logo2 d-flex align-items-center ">
+        <div className="col-auto logo2 d-flex align-items-center justify-content-center">
           <div className="paradise-panel d-flex align-items-center">
             <div className="d1">D</div>
             <div className="c1">C</div>
