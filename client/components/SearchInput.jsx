@@ -1,18 +1,25 @@
 // components/SearchInput.jsx
 
 import React, { useState } from "react";
-import TextField from "@mui/material/TextField";
-import InputAdornment from "@mui/material/InputAdornment";
-import IconButton from "@mui/material/IconButton";
+import {
+  TextField,
+  InputAdornment,
+  IconButton,
+  MenuItem,
+  Select,
+  FormControl,
+  Box,
+  Button,
+  useMediaQuery,
+} from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
-import MenuItem from "@mui/material/MenuItem";
-import Select from "@mui/material/Select";
-import FormControl from "@mui/material/FormControl";
-import Box from "@mui/material/Box";
+import { useTheme } from "@mui/material/styles";
 
 const SearchInput = ({ onSearch }) => {
   const [searchTerm, setSearchTerm] = useState("");
   const [searchCategory, setSearchCategory] = useState("name");
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
   const handleSearch = (event) => {
     event.preventDefault();
@@ -25,8 +32,33 @@ const SearchInput = ({ onSearch }) => {
     <form
       role="search"
       onSubmit={handleSearch}
-      style={{ display: "flex", alignItems: "center" }}
+      style={{
+        display: "flex",
+        flexDirection: isMobile ? "column" : "row",
+        alignItems: "center",
+        width: "100%",
+      }}
     >
+      <Box
+        sx={{
+          minWidth: 120,
+          marginRight: isMobile ? 0 : 2,
+          marginBottom: isMobile ? 2 : 0,
+        }}
+      >
+        <FormControl fullWidth>
+          <Select
+            id="search-category"
+            value={searchCategory}
+            onChange={(e) => setSearchCategory(e.target.value)}
+            displayEmpty
+          >
+            <MenuItem value="name">Name</MenuItem>
+            <MenuItem value="category">Category</MenuItem>
+            <MenuItem value="other">Other</MenuItem>
+          </Select>
+        </FormControl>
+      </Box>
       <TextField
         name="search"
         variant="outlined"
@@ -42,19 +74,15 @@ const SearchInput = ({ onSearch }) => {
             </InputAdornment>
           ),
         }}
+        sx={{
+          flexGrow: 1,
+          marginRight: isMobile ? 0 : 2,
+          marginBottom: isMobile ? 2 : 0,
+        }}
       />
-      <Box sx={{ minWidth: 120, marginRight: 2 }}>
-        <FormControl fullWidth>
-          <Select
-            id="search-category"
-            value={searchCategory}
-            onChange={(e) => setSearchCategory(e.target.value)}
-          >
-            <MenuItem value="name">Name</MenuItem>
-            <MenuItem value="category">Category</MenuItem>
-          </Select>
-        </FormControl>
-      </Box>
+      <Button type="submit" variant="contained" color="primary">
+        Search
+      </Button>
     </form>
   );
 };

@@ -24,3 +24,170 @@ button:hover {
     padding: 0 15px; /* Reduziere den Seitenabstand auf sehr kleinen Bildschirmen */
   }
 }
+
+@import url("https://fonts.googleapis.com/css2?family=Luckiest+Guy:wght@400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap");
+@import url("https://fonts.googleapis.com/icon?family=Material+Icons");
+
+body {
+  margin: 0;
+  line-height: normal;
+}
+:root {
+  /* fonts */
+  --font-poppins: Poppins;
+  --font-luckiest-guy: "Luckiest Guy";
+  --font-inter: Inter;
+
+  /* font sizes */
+  --font-size-mini: 15px;
+  --font-size-base: 16px;
+  --font-size-2xs: 11px;
+  --font-size-3xl: 22px;
+  --font-size-lg: 18px;
+  --font-size-29xl: 48px;
+  --font-size-19xl: 38px;
+  --font-size-10xl: 29px;
+  --font-size-17xl: 36px;
+  --font-size-base-8: 15.8px;
+  --font-size-sm: 14px;
+  --font-size-49xl-5: 68.5px;
+  --font-size-36xl: 55px;
+  --font-size-22xl: 41px;
+  --font-size-lg-8: 18.8px;
+
+  /* Colors */
+  --color-palegoldenrod: #fffab6;
+  --color-darkslategray-100: #313652;
+  --color-darkslategray-200: #272c43;
+  --color-black: #000;
+  --color-white: #fff;
+  --color-tomato-100: #ff665e;
+  --color-tomato-200: #f34c45;
+  --color-lightgray: #cecece;
+  --color-slategray: #686d8a;
+  --color-darkorange: #ff8e00;
+  --color-cornflowerblue-200: #4d86e0;
+  --color-cornflowerblue-100: #4d85df;
+  --color-gold-100: #f2d035;
+  --color-gold-200: #ffc403;
+  --color-gold-300: #ffc300;
+  --color-skyblue: #73cadb;
+  --color-gray-100: #292929;
+  --color-gray-200: rgba(0, 0, 0, 0.35);
+  --color-lightskyblue: #6cccff;
+  --color-lightcoral: #ff8888;
+
+  /* Gaps */
+  --gap-xl: 20px;
+  --gap-68xl: 87px;
+  --gap-24xl: 43px;
+  --gap-3xl: 22px;
+  --gap-3xs: 10px;
+  --gap-7xl: 26px;
+  --gap-35xl: 54px;
+  --gap-21xl: 40px;
+  --gap-31xl: 50px;
+  --gap-6xl: 25px;
+  --gap-base-3: 15.3px;
+  --gap-base-4: 15.4px;
+  --gap-smi-2: 12.2px;
+  --gap-8xl: 27px;
+  --gap-smi: 13px;
+  --gap-6xs: 7px;
+  --gap-51xl-1: 70.1px;
+  --gap-16xl: 35px;
+  --gap-lg: 18px;
+  --gap-41xl: 60px;
+  --gap-xs-8: 11.8px;
+  --gap-smi-5: 12.5px;
+  --gap-2xs-3: 10.3px;
+  --gap-xs-9: 11.9px;
+  --gap-2xs-2: 10.2px;
+  --gap-8xs: 5px;
+  --gap-27xl-3: 46.3px;
+  --gap-4xl: 23px;
+  --gap-21xl-1: 40.1px;
+  --gap-10xs: 3px;
+  --gap-base: 16px;
+  --gap-11xs-6: 1.6px;
+  --gap-48xl-2: 67.2px;
+  --gap-15xl: 34px;
+  --gap-mid: 17px;
+
+  /* Paddings */
+  --padding-36xl: 55px;
+  --padding-45xl: 64px;
+  --padding-13xl: 32px;
+  --padding-17xl: 36px;
+  --padding-3xs: 10px;
+  --padding-7xs: 6px;
+  --padding-mini-5: 14.5px;
+  --padding-xl: 20px;
+  --padding-126xl: 145px;
+  --padding-8xl: 27px;
+  --padding-75xl: 94px;
+  --padding-42xl: 61px;
+  --padding-12xs-2: 0.2px;
+  --padding-296xl-5: 315.5px;
+  --padding-3xs-5: 9.5px;
+  --padding-mini-2: 14.2px;
+  --padding-sm: 14px;
+  --padding-3xs-4: 9.4px;
+  --padding-296xl-6: 315.6px;
+  --padding-139xl: 158px;
+  --padding-6xs: 7px;
+  --padding-6xs-6: 6.6px;
+  --padding-138xl: 157px;
+  --padding-6xs-5: 6.5px;
+  --padding-4xl: 23px;
+  --padding-2xl: 21px;
+  --padding-smi: 13px;
+  --padding-108xl: 127px;
+  --padding-12xl: 31px;
+  --padding-44xl: 63px;
+  --padding-12xs-1: 0.1px;
+  --padding-base: 16px;
+  --padding-base-3: 16.3px;
+  --padding-5xs-9: 7.9px;
+  --padding-xs-9: 11.9px;
+  --padding-7xs-5: 5.5px;
+  --padding-base-4: 16.4px;
+  --padding-232xl: 251px;
+  --padding-5xs: 8px;
+  --padding-8xs: 5px;
+  --padding-16xl: 35px;
+  --padding-18xl: 37px;
+  --padding-35xl-8: 54.8px;
+  --padding-11xl: 30px;
+  --padding-9xs-5: 3.5px;
+  --padding-20xl-7: 39.7px;
+  --padding-74xl: 93px;
+  --padding-9xs: 4px;
+  --padding-xs-4: 11.4px;
+  --padding-5xl: 24px;
+  --padding-7xs-2: 5.2px;
+  --padding-9xs-7: 3.7px;
+  --padding-2xs: 11px;
+  --padding-204xl: 223px;
+  --padding-37xl: 56px;
+  --padding-9xl: 28px;
+  --padding-12xs: 1px;
+  --padding-43xl: 62px;
+  --padding-lgi-3: 19.3px;
+  --padding-331xl: 350px;
+
+  /* Border radiuses */
+  --br-xl: 20px;
+  --br-3xs: 10px;
+  --br-47xl-1: 66.1px;
+  --br-8xs-7: 4.7px;
+  --br-31xl-1: 50.1px;
+  --br-mini: 15px;
+  --br-36xl-4: 55.4px;
+  --br-9xs: 4px;
+  --br-23xl: 42px;
+  --br-38xl: 57px;
+  --br-34xl: 53px;
+}

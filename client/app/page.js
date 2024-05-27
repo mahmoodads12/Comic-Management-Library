@@ -1,5 +1,6 @@
 // src/app/page.js
 import ComicList from "../components/ComicList";
+import "../styles/globals.css";
 
 export const metadata = {
   title: "Comics Management",

@@ -1,32 +1,22 @@
 import React from "react";
-import { Worker, Viewer, SpecialZoomLevel } from "@react-pdf-viewer/core";
-import { defaultLayoutPlugin } from "@react-pdf-viewer/default-layout";
-import "@react-pdf-viewer/core/lib/styles/index.css";
-import "@react-pdf-viewer/default-layout/lib/styles/index.css";
-import styles from "../styles/PdfViewer.module.css";
-import Link from "next/link"; // Import für den Link
+import PDFViewer from "pdf-viewer-reactjs";
 
-const workerUrl = `https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js`;
-
-const PdfViewer = ({ fileUrl, onClose, comicId }) => {
-  const defaultLayoutPluginInstance = defaultLayoutPlugin();
-
-  return (
-    <div className={styles.pdfViewerContainer}>
-      <button className={styles.closeButton} onClick={onClose}>
-        Close
-      </button>
-      <div className={styles.pdfViewer}>
-        <Worker workerUrl={workerUrl}>
-          <Viewer
-            fileUrl={fileUrl}
-            plugins={[defaultLayoutPluginInstance]}
-            defaultScale={SpecialZoomLevel.PageWidth}
-          />
-        </Worker>
-      </div>
-    </div>
-  );
-};
+const PdfViewer = ({ fileUrl, onClose, comicId }) => (
+  <div style={{ position: "relative", width: "100%", height: "100vh" }}>
+    <button
+      style={{ position: "absolute", top: 10, right: 10, zIndex: 1000 }}
+      onClick={onClose}
+    >
+      Close
+    </button>
+    <PDFViewer
+      document={{
+        url: fileUrl,
+      }}
+      css="customViewer"
+      canvasCss="customCanvas"
+    />
+  </div>
+);
 
 export default PdfViewer;

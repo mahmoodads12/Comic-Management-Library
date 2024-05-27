@@ -28,7 +28,10 @@ import NotificationsIcon from "@mui/icons-material/Notifications";
 import MoreIcon from "@mui/icons-material/MoreVert";
 import Button from "@mui/material/Button";
 import SearchInput from "../components/SearchInput"; // Import the new SearchInput component
-
+import "@fontsource/roboto/300.css";
+import "@fontsource/roboto/400.css";
+import "@fontsource/roboto/500.css";
+import "@fontsource/roboto/700.css";
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
