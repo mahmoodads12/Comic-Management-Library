@@ -1,11 +1,10 @@
 .group-icon14 {
   left: -3%;
-  height: 122.3px;
+  height: 13%;
   width: 118.8px;
   position: absolute;
   object-fit: contain;
   flex-shrink: 0;
-  debug_commit: 1de1738;
 }
 .books-poster-icon8 {
   width: 100%;
@@ -121,12 +120,12 @@
   z-index: 1;
 }
 .book-details1 {
-  height: 414.3px;
+  height: 100%;
   width: 320.8px;
   position: absolute;
   margin: 0 !important;
   top: 0.10000000000002274px;
-  left: 88%;
+  left: 98%;
   flex-shrink: 0;
 }
 .book-details,

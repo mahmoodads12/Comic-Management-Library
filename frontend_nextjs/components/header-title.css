@@ -123,6 +123,30 @@
   display: inline-block;
   min-width: 81px;
 }
+
+/* Import the sparkle button styles */
+@import url("../styles/sparkle_btn.css");
+
+/* Add sparkle effect to the Entdecken button */
+.entdecken1 {
+  position: relative;
+  z-index: 2;
+}
+
+.entdecken1::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+.entdecken1:hover::after {
+  animation: sparkle 1.5s infinite linear;
+}
+
 .button-content {
   display: flex;
   flex-direction: column;
