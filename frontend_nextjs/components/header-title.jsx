@@ -2,7 +2,6 @@
 
 import { useCallback } from "react";
 import "./header-title.css";
-import "../styles/sparkle_btn.css";
 
 const HeaderTitle = () => {
   const onFrameButtonClick = useCallback(() => {

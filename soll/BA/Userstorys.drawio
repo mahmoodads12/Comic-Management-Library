@@ -1,0 +1,109 @@
+<mxfile host="Electron" modified="2024-05-28T10:00:32.492Z" agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/24.4.8 Chrome/124.0.6367.207 Electron/30.0.6 Safari/537.36" etag="fxdyG9vCWCN7P4IXAgYa" version="24.4.8" type="device">
+  <diagram name="Page-1" id="PeKdUBMjOTnOx7rnADBb">
+    <mxGraphModel dx="1834" dy="563" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="KaDFPckwEey_EfhCcD5M-12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="KaDFPckwEey_EfhCcD5M-9" target="KaDFPckwEey_EfhCcD5M-11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="KaDFPckwEey_EfhCcD5M-9" value="Täglicher Leser" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=#2D7600;fillColor=#60a917;fontColor=#ffffff;fontStyle=1;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="-25" y="538" width="128" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="KaDFPckwEey_EfhCcD5M-43" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="KaDFPckwEey_EfhCcD5M-11" target="KaDFPckwEey_EfhCcD5M-42">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="KaDFPckwEey_EfhCcD5M-11" value="Kategorie" style="whiteSpace=wrap;html=1;fontSize=16;fillColor=#60a917;strokeColor=#2D7600;fontColor=#ffffff;gradientColor=none;resizable=0;autosize=1;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="204" y="538.5" width="87" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="KaDFPckwEey_EfhCcD5M-13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="KaDFPckwEey_EfhCcD5M-14" target="KaDFPckwEey_EfhCcD5M-15" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="KaDFPckwEey_EfhCcD5M-14" value="&lt;div&gt;Genre-Fan&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=#2D7600;fillColor=#60a917;fontColor=#ffffff;fontStyle=1;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="-8" y="616" width="95" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="KaDFPckwEey_EfhCcD5M-16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="KaDFPckwEey_EfhCcD5M-15" target="KaDFPckwEey_EfhCcD5M-11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="KaDFPckwEey_EfhCcD5M-15" value="Kategorie" style="whiteSpace=wrap;html=1;fontSize=16;fillColor=#60a917;strokeColor=#2D7600;fontColor=#ffffff;gradientColor=none;resizable=0;autosize=1;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="204" y="616.5" width="87" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="KaDFPckwEey_EfhCcD5M-17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="KaDFPckwEey_EfhCcD5M-18" target="KaDFPckwEey_EfhCcD5M-19" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="KaDFPckwEey_EfhCcD5M-18" value="&lt;div&gt;Bildungselemente&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=#2D7600;fillColor=#60a917;fontColor=#ffffff;fontStyle=1;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="-33" y="706" width="145" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="KaDFPckwEey_EfhCcD5M-19" value="Animationen + Konfettie" style="whiteSpace=wrap;html=1;fontSize=16;fillColor=#60a917;strokeColor=#2D7600;fontColor=#ffffff;gradientColor=none;resizable=0;autosize=1;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="154" y="706.5" width="188" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="KaDFPckwEey_EfhCcD5M-20" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="KaDFPckwEey_EfhCcD5M-21" target="KaDFPckwEey_EfhCcD5M-22" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="KaDFPckwEey_EfhCcD5M-21" value="&lt;div&gt;Kinderfreundliche Oberfläche&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=#2D7600;fillColor=#60a917;fontColor=#ffffff;fontStyle=1;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="-73" y="770" width="225" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="KaDFPckwEey_EfhCcD5M-22" value="Kinderfreundliche UX" style="whiteSpace=wrap;html=1;fontSize=16;fillColor=#60a917;strokeColor=#2D7600;fontColor=#ffffff;gradientColor=none;resizable=0;autosize=1;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="186" y="770" width="169" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="KaDFPckwEey_EfhCcD5M-23" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="KaDFPckwEey_EfhCcD5M-24" target="KaDFPckwEey_EfhCcD5M-25" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="KaDFPckwEey_EfhCcD5M-24" value="&lt;div&gt;Lehrreiche und unterhaltsame Comics&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=#2D7600;fillColor=#60a917;fontColor=#ffffff;fontStyle=1;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="-174" y="826" width="288" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="KaDFPckwEey_EfhCcD5M-25" value="QUIZ/POMODORO Technique" style="whiteSpace=wrap;html=1;fontSize=16;fillColor=#60a917;strokeColor=#2D7600;fontColor=#ffffff;gradientColor=none;resizable=0;autosize=1;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="192" y="826" width="235" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="KaDFPckwEey_EfhCcD5M-26" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="KaDFPckwEey_EfhCcD5M-27" target="KaDFPckwEey_EfhCcD5M-28" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="KaDFPckwEey_EfhCcD5M-27" value="&lt;div&gt;Altersgerechte Inhalte&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=#2D7600;fillColor=#60a917;fontColor=#ffffff;fontStyle=1;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="-45" y="876" width="174" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="KaDFPckwEey_EfhCcD5M-28" value="ALter eingeben" style="whiteSpace=wrap;html=1;fontSize=16;fillColor=#60a917;strokeColor=#2D7600;fontColor=#ffffff;gradientColor=none;resizable=0;autosize=1;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="246" y="876" width="127" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="KaDFPckwEey_EfhCcD5M-29" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="KaDFPckwEey_EfhCcD5M-30" target="KaDFPckwEey_EfhCcD5M-31" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="KaDFPckwEey_EfhCcD5M-30" value="&lt;div&gt;PDF-Format&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=#2D7600;fillColor=#60a917;fontColor=#ffffff;fontStyle=1;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="-11" y="948" width="106" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="KaDFPckwEey_EfhCcD5M-31" value="PDF-Viewer Integrieren" style="whiteSpace=wrap;html=1;fontSize=16;fillColor=#60a917;strokeColor=#2D7600;fontColor=#ffffff;gradientColor=none;resizable=0;autosize=1;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="217" y="948" width="185" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="KaDFPckwEey_EfhCcD5M-32" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="KaDFPckwEey_EfhCcD5M-33" target="KaDFPckwEey_EfhCcD5M-34" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="KaDFPckwEey_EfhCcD5M-33" value="&lt;div&gt;Mobile Optimierung&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=#2D7600;fillColor=#60a917;fontColor=#ffffff;fontStyle=1;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="-70" y="1013" width="157" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="KaDFPckwEey_EfhCcD5M-34" value="Responsive" style="whiteSpace=wrap;html=1;fontSize=16;fillColor=#60a917;strokeColor=#2D7600;fontColor=#ffffff;gradientColor=none;resizable=0;autosize=1;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="225" y="1013" width="102" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="KaDFPckwEey_EfhCcD5M-35" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="KaDFPckwEey_EfhCcD5M-36" target="KaDFPckwEey_EfhCcD5M-37" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="KaDFPckwEey_EfhCcD5M-36" value="&lt;div&gt;Seltene Comics finden&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=#2D7600;fillColor=#60a917;fontColor=#ffffff;fontStyle=1;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="-89" y="1088" width="178" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="KaDFPckwEey_EfhCcD5M-37" value="Suchfunktion&amp;nbsp;&lt;span style=&quot;background-color: initial; font-size: 16px;&quot;&gt;Name/Katogerie&lt;/span&gt;" style="whiteSpace=wrap;html=1;fontSize=16;fillColor=#60a917;strokeColor=#2D7600;fontColor=#ffffff;gradientColor=none;resizable=0;autosize=1;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="155.5" y="1088" width="231" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="KaDFPckwEey_EfhCcD5M-38" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" source="KaDFPckwEey_EfhCcD5M-39" target="KaDFPckwEey_EfhCcD5M-40" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="KaDFPckwEey_EfhCcD5M-39" value="&lt;div&gt;PDF Bearbeiten&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=#2D7600;fillColor=#60a917;fontColor=#ffffff;fontStyle=1;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="-66" y="1132" width="132" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="KaDFPckwEey_EfhCcD5M-40" value="PDF Managment Funktion" style="whiteSpace=wrap;html=1;fontSize=16;fillColor=#60a917;strokeColor=#2D7600;fontColor=#ffffff;gradientColor=none;resizable=0;autosize=1;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="168.5" y="1132" width="205" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="KaDFPckwEey_EfhCcD5M-42" value="Status&lt;br&gt;NEW" style="rhombus;whiteSpace=wrap;html=1;fontSize=16;fillColor=#60a917;strokeColor=#2D7600;fontColor=#ffffff;gradientColor=none;resizable=0;autosize=1;fontStyle=1;spacing=14;" vertex="1" parent="1">
+          <mxGeometry x="371.5" y="517" width="87" height="74" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

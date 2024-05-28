@@ -124,9 +124,7 @@
   min-width: 81px;
 }
 
-/* Import the sparkle button styles */
-@import url("../styles/sparkle_btn.css");
-
+/* Import the sparkle button styles *
 /* Add sparkle effect to the Entdecken button */
 .entdecken1 {
   position: relative;

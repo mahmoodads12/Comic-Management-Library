@@ -1,9 +1,97 @@
 "use client";
-
+import axios from "axios";
+import { useState, useEffect } from "react";
+import Cookies from "js-cookie";
 import Book from "./book";
 import "./books.css";
 
 const Books = () => {
+  const [comics, setComics] = useState([]);
+  const [favorites, setFavorites] = useState([]);
+  const [selectedComic, setSelectedComic] = useState(null);
+  const [isAnimating, setIsAnimating] = useState({});
+
+  useEffect(() => {
+    const fetchComics = async () => {
+      try {
+        const response = await axios.get(
+          `${process.env.NEXT_PUBLIC_API_URL}/comics`,
+          { withCredentials: true }
+        );
+        setComics(response.data);
+      } catch (error) {
+        console.error("Error fetching comics:", error);
+      }
+    };
+
+    fetchComics();
+
+    const authToken = Cookies.get("authToken");
+    if (authToken) {
+      const fetchFavorites = async () => {
+        try {
+          const response = await axios.get(
+            `${process.env.NEXT_PUBLIC_API_URL}/favorites`,
+            {
+              headers: { Authorization: `Bearer ${authToken}` },
+              withCredentials: true,
+            }
+          );
+          setFavorites(response.data.map((fav) => fav.id)); // Array of favorite comic IDs
+        } catch (error) {
+          console.error("Error fetching favorites:", error);
+        }
+      };
+
+      fetchFavorites();
+    }
+  }, []);
+
+  const handleToggleFavorite = async (comicId) => {
+    const authToken = Cookies.get("authToken");
+    if (!authToken) {
+      alert("You need to login first");
+      return;
+    }
+
+    setIsAnimating((prev) => ({ ...prev, [comicId]: true }));
+
+    setTimeout(async () => {
+      try {
+        if (favorites.includes(comicId)) {
+          await axios.delete(
+            `${process.env.NEXT_PUBLIC_API_URL}/favorites/${comicId}`,
+            {
+              headers: { Authorization: `Bearer ${authToken}` },
+              withCredentials: true,
+            }
+          );
+          setFavorites(favorites.filter((id) => id !== comicId));
+        } else {
+          await axios.post(
+            `${process.env.NEXT_PUBLIC_API_URL}/favorites`,
+            { comic_id: comicId },
+            { headers: { Authorization: `Bearer ${authToken}` } }
+          );
+
+          setFavorites([...favorites, comicId]);
+        }
+      } catch (error) {
+        console.error(
+          "Error toggling favorite:",
+          error.response?.data || error.message
+        );
+        alert("Failed to toggle favorite status, Please sign in!");
+      } finally {
+        setIsAnimating((prev) => ({ ...prev, [comicId]: false }));
+      }
+    }, 1000); // GIF dauert 1 Sekunde
+  };
+
+  const handleCloseViewer = () => {
+    setSelectedComic(null);
+  };
+
   return (
     <div className="list-content">
       <section className="frame-section">
@@ -34,114 +122,37 @@ const Books = () => {
       <img className="group-icon14" alt="" src="/group-61@2x.png" />
 
       <div className="book-items row">
-        <div className="book-panel-two col-12">
-          <div className="book-details row">
-            <div className="col-12 col-md-6 col-lg-3">
-              <Book booksPoster="/books-poster@2x.png" />
+        {comics.map((comic) => (
+          <div key={comic.id} className="col-12 col-md-6 col-lg-3">
+            <Book
+              booksPoster={`${process.env.NEXT_PUBLIC_API_URL}/public/images/${comic.img_url}`}
+              propLeft="0px"
+              propTop="0px"
+              propPadding="0px"
+              propPadding1="0px"
+              propPadding2="0px"
+            />
+            <div className="abenteuer-im-drachenland-container">
+              <div className="book_Title">{comic.title}</div>
             </div>
-            <div className="book-components1 col-12 col-md-6 col-lg-3">
-              <div className="book8">
-                <img
-                  className="books-poster-icon8"
-                  alt=""
-                  src="/books-poster-1@2x.png"
-                />
-                <div className="fav-wrapper3">
-                  <div className="fav10">
-                    <img className="vector-icon22" alt="" src="/vector-8.svg" />
-                  </div>
-                </div>
-                <div className="qr-code8">
-                  <img
-                    className="linear-security-qr-code8"
-                    alt=""
-                    src="/linear--security--qr-code.svg"
-                  />
-                </div>
-              </div>
-              <div className="abenteuer-im-drachenland-container">
-                <div className="abenteuer-im-drachenland3">
-                  Abenteuer im Drachenland
-                </div>
-              </div>
-            </div>
-            <div className="col-12 col-md-6 col-lg-3">
-              <Book
-                booksPoster="/books-poster-2@2x.png"
-                propLeft="623.5px"
-                propTop="350px"
-                propPadding="unset"
-                propPadding1="0px var(--padding-7xs-5) 0px var(--padding-7xs)"
-                propPadding2="0px var(--padding-base-4) 0px var(--padding-base)"
-              />
-            </div>
-            <div className="col-12 col-md-6 col-lg-3">
-              <Book
-                booksPoster="/books-poster-3@2x.png"
-                propLeft="935.3px"
-                propTop="350px"
-                propPadding="unset"
-                propPadding1="0px var(--padding-7xs) 0px var(--padding-7xs-5)"
-                propPadding2="0px var(--padding-base) 0px var(--padding-base-3)"
-              />
-            </div>
-            <div className="col-12 col-md-6 col-lg-3">
-              <Book
-                booksPoster="/books-poster-4@2x.png"
-                propLeft="0px"
-                propTop="789.5px"
-                propPadding="0px 0px var(--padding-12xs-1)"
-                propPadding1="0px var(--padding-7xs-5) 0px var(--padding-7xs)"
-                propPadding2="0px var(--padding-base) 0px var(--padding-base-4)"
-              />
-            </div>
-            <div className="col-12 col-md-6 col-lg-3">
-              <Book
-                booksPoster="/books-poster-5@2x.png"
-                propLeft="311.8px"
-                propTop="789.5px"
-                propPadding="0px 0px var(--padding-12xs-1)"
-                propPadding1="0px var(--padding-7xs) 0px var(--padding-7xs-5)"
-                propPadding2="0px var(--padding-base) 0px var(--padding-base-3)"
-              />
-            </div>
-            <div className="col-12 col-md-6 col-lg-3">
-              <Book
-                booksPoster="/books-poster-6@2x.png"
-                propLeft="623.5px"
-                propTop="789.5px"
-                propPadding="0px 0px var(--padding-12xs-1)"
-                propPadding1="0px var(--padding-7xs-5) 0px var(--padding-7xs)"
-                propPadding2="0px var(--padding-base-4) 0px var(--padding-base)"
-              />
-            </div>
-            <div className="col-12 col-md-6 col-lg-3">
-              <Book
-                booksPoster="/books-poster-7@2x.png"
-                propLeft="935.3px"
-                propTop="789.5px"
-                propPadding="0px 0px var(--padding-12xs-1)"
-                propPadding1="0px var(--padding-7xs) 0px var(--padding-7xs-5)"
-                propPadding2="0px var(--padding-base) 0px var(--padding-base-3)"
-              />
-            </div>
-            <div className="book-details1 col-12">
-              <img className="book-details-child" alt="" src="/group-17.svg" />
-              <img className="group-icon15" alt="" src="/group-7@2x.png" />
-            </div>
+            <div
+              className="fav-wrapper3"
+              onClick={() => handleToggleFavorite(comic.id)}
+            ></div>
           </div>
-        </div>
+        ))}
       </div>
-      <div className="show-more">
-        <button className="more-button">
-          <div className="zeig-mehr1">Zeig mehr</div>
+      {selectedComic && (
+        <div className="comic-viewer">
+          <button onClick={handleCloseViewer}>Close</button>
           <img
-            className="linear-weather-stars1"
-            alt=""
-            src="/linear--weather--stars.svg"
+            src={`${process.env.NEXT_PUBLIC_API_URL}/public/images/${
+              comics.find((comic) => comic.id === selectedComic).img_url
+            }`}
+            alt="Selected Comic"
           />
-        </button>
-      </div>
+        </div>
+      )}
     </div>
   );
 };

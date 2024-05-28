@@ -28,6 +28,7 @@
   align-items: flex-start;
   justify-content: flex-end;
   padding: 0 var(--padding-7xs-5) 0 var(--padding-7xs);
+  cursor: pointer;
 }
 .linear-security-qr-code7 {
   height: 19px;
@@ -49,6 +50,7 @@
   justify-content: center;
   padding: var(--padding-xs-9);
   box-sizing: border-box;
+  cursor: pointer;
 }
 .fav-components {
   display: flex;
@@ -79,7 +81,7 @@
   position: relative;
   font-weight: 600;
 }
-.book-components,
+
 .title-panel {
   display: flex;
   align-items: flex-start;
@@ -104,6 +106,8 @@
   display: flex;
   justify-content: flex-end;
   align-items: flex-end;
+  width: 90%;
+  height: 94%;
 }
 
 .book7:hover .fav-components-wrapper {

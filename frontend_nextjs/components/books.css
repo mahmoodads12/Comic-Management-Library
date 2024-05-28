@@ -77,15 +77,15 @@
   position: relative;
   gap: var(--gap-2xs-2);
 }
-.abenteuer-im-drachenland3 {
+.book_Title {
   position: relative;
   font-weight: 600;
 }
 .abenteuer-im-drachenland-container,
 .book-components1 {
   display: flex;
-  align-items: flex-start;
-  justify-content: flex-start;
+  align-items: center;
+  justify-content: center;
 }
 .abenteuer-im-drachenland-container {
   flex-direction: row;
