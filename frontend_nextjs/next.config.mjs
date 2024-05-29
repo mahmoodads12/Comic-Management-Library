@@ -1,8 +1,19 @@
 import path from "path";
 
-export default {
-  webpack: (config) => {
+const nextConfig = {
+  webpack: (config, { isServer }) => {
     config.resolve.alias["@"] = path.resolve("src");
+
+    if (!isServer) {
+      config.resolve.fallback = {
+        fs: false,
+        path: false,
+        os: false,
+      };
+    }
+
     return config;
   },
 };
+
+export default nextConfig;

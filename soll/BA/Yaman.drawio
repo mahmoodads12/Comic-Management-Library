@@ -1,0 +1,43 @@
+<mxfile host="Electron" modified="2024-05-29T19:48:48.598Z" agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/24.4.8 Chrome/124.0.6367.207 Electron/30.0.6 Safari/537.36" etag="EzXkGehj6Jd24cjc7HcU" version="24.4.8" type="device">
+  <diagram name="Page-1" id="NK-JPIlAtSv4DceNz9T9">
+    <mxGraphModel dx="1834" dy="-637" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="60Ed23O1WtZGSRa_UadU-4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;fontSize=21;" edge="1" parent="1" source="60Ed23O1WtZGSRa_UadU-1" target="60Ed23O1WtZGSRa_UadU-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="60Ed23O1WtZGSRa_UadU-1" value="&lt;div style=&quot;font-size: 21px;&quot;&gt;&lt;font style=&quot;font-size: 21px;&quot;&gt;&lt;font style=&quot;font-size: 21px;&quot; color=&quot;#ff3333&quot;&gt;المشكلة الثانية&lt;/font&gt;&lt;/font&gt;&lt;/div&gt;&lt;div style=&quot;font-size: 21px;&quot;&gt;&lt;font color=&quot;#00ffff&quot; style=&quot;font-size: 21px;&quot;&gt;نقص في عدد الاسنان الطبيعية&lt;/font&gt;&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;strokeColor=#FF6666;strokeWidth=2;fontSize=21;" vertex="1" parent="1">
+          <mxGeometry x="80" y="1614" width="367" height="123" as="geometry" />
+        </mxCell>
+        <mxCell id="60Ed23O1WtZGSRa_UadU-3" value="&lt;b style=&quot;font-size: 21px;&quot;&gt;&lt;font style=&quot;font-size: 21px;&quot;&gt;محمد/ عماد / اب عماد لحد يوم الاحد&lt;/font&gt;&lt;/b&gt;" style="whiteSpace=wrap;html=1;fillColor=#008a00;strokeColor=#005700;rounded=1;strokeWidth=2;fontColor=#ffffff;fontSize=21;" vertex="1" parent="1">
+          <mxGeometry x="192.75" y="1847.5" width="141.5" height="87.5" as="geometry" />
+        </mxCell>
+        <mxCell id="60Ed23O1WtZGSRa_UadU-5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;fontSize=21;" edge="1" source="60Ed23O1WtZGSRa_UadU-6" target="60Ed23O1WtZGSRa_UadU-7" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="60Ed23O1WtZGSRa_UadU-6" value="&lt;div style=&quot;font-size: 21px;&quot;&gt;&lt;font style=&quot;font-size: 21px;&quot;&gt;&lt;font style=&quot;font-size: 21px;&quot; color=&quot;#ff3333&quot;&gt;المشكلة الاولى&lt;/font&gt;&lt;/font&gt;&lt;/div&gt;&lt;div style=&quot;font-size: 21px;&quot;&gt;&lt;font color=&quot;#00ffff&quot; style=&quot;font-size: 21px;&quot;&gt;الاطفال&amp;nbsp;&lt;/font&gt;&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;strokeColor=#FF6666;strokeWidth=2;fontSize=21;" vertex="1" parent="1">
+          <mxGeometry x="495" y="1614" width="367" height="123" as="geometry" />
+        </mxCell>
+        <mxCell id="60Ed23O1WtZGSRa_UadU-10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=21;strokeWidth=2;" edge="1" parent="1" source="60Ed23O1WtZGSRa_UadU-7" target="60Ed23O1WtZGSRa_UadU-9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="60Ed23O1WtZGSRa_UadU-7" value="&lt;b style=&quot;font-size: 21px;&quot;&gt;&lt;font style=&quot;font-size: 21px;&quot;&gt;رايان يوم الخميس + الاثنين + الثلاثاء&amp;nbsp;&lt;br style=&quot;font-size: 21px;&quot;&gt;&lt;br style=&quot;font-size: 21px;&quot;&gt;&lt;/font&gt;&lt;/b&gt;" style="whiteSpace=wrap;html=1;fillColor=#008a00;strokeColor=#005700;rounded=1;strokeWidth=2;fontColor=#ffffff;fontSize=21;" vertex="1" parent="1">
+          <mxGeometry x="593.25" y="1848.5" width="170.5" height="86.5" as="geometry" />
+        </mxCell>
+        <mxCell id="60Ed23O1WtZGSRa_UadU-9" value="&lt;b style=&quot;font-size: 21px;&quot;&gt;&lt;font style=&quot;font-size: 21px;&quot;&gt;انتهاء&lt;/font&gt;&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#008a00;strokeColor=#005700;fontColor=#ffffff;rounded=1;strokeWidth=2;fontSize=21;" vertex="1" parent="1">
+          <mxGeometry x="638.5" y="1978.5" width="80" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="60Ed23O1WtZGSRa_UadU-11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;fontSize=21;" edge="1" source="60Ed23O1WtZGSRa_UadU-12" target="60Ed23O1WtZGSRa_UadU-13" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="60Ed23O1WtZGSRa_UadU-12" value="&lt;div style=&quot;font-size: 21px;&quot;&gt;&lt;font style=&quot;font-size: 21px;&quot;&gt;&lt;font style=&quot;font-size: 21px;&quot; color=&quot;#ff3333&quot;&gt;المشكلة الثالثة&lt;/font&gt;&lt;/font&gt;&lt;/div&gt;&lt;div style=&quot;font-size: 21px;&quot;&gt;&lt;font color=&quot;#00ffff&quot; style=&quot;font-size: 21px;&quot;&gt;ضغط دراسي ثلاث امتحاتات يوم الاحد&lt;/font&gt;&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;strokeColor=#FF6666;strokeWidth=2;fontSize=21;" vertex="1" parent="1">
+          <mxGeometry x="-314" y="1614" width="367" height="123" as="geometry" />
+        </mxCell>
+        <mxCell id="60Ed23O1WtZGSRa_UadU-13" value="&lt;b style=&quot;font-size: 21px;&quot;&gt;&lt;font style=&quot;font-size: 21px;&quot;&gt;يوم الخميس مادة&amp;nbsp;&lt;br style=&quot;font-size: 21px;&quot;&gt;يوم الجمعة مادة&amp;nbsp;&lt;br style=&quot;font-size: 21px;&quot;&gt;يوم السبت مادة&lt;/font&gt;&lt;/b&gt;" style="whiteSpace=wrap;html=1;fillColor=#008a00;strokeColor=#005700;rounded=1;strokeWidth=2;fontColor=#ffffff;fontSize=21;" vertex="1" parent="1">
+          <mxGeometry x="-209.75" y="1847.5" width="158.5" height="95.5" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

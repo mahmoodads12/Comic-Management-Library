@@ -1,4 +1,4 @@
-<mxfile host="Electron" modified="2024-05-18T16:52:31.078Z" agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/24.4.0 Chrome/120.0.6099.109 Electron/28.1.0 Safari/537.36" etag="N682Lej1RIvCg5kpisl1" version="24.4.0" type="device">
+<mxfile host="Electron" modified="2024-05-29T19:37:21.419Z" agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/24.4.8 Chrome/124.0.6367.207 Electron/30.0.6 Safari/537.36" etag="gJFsWum96_2DhDh-LQ3H" version="24.4.8" type="device">
   <diagram name="Page-1" id="vs8ez8m5-ZS84UUuwh4i">
     <mxGraphModel dx="1834" dy="963" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
@@ -917,19 +917,19 @@
         <mxCell id="Ul9G1HoUR7fjRtkLuOWi-6" value="&lt;pre style=&quot;font-size: 15px;&quot;&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;&lt;b&gt;{&lt;font color=&quot;#66ff66&quot;&gt;Benutzer&lt;/font&gt;: {user_id: integer, username: string, email: string, password_hash: string}}&lt;br&gt;{&lt;font color=&quot;#66ff66&quot;&gt;Comics&lt;/font&gt;: {comic_id: integer, title: string, pdf_url: string, category_id: integer}}&lt;br&gt;{&lt;font color=&quot;#66ff66&quot;&gt;Kategorien&lt;/font&gt;: {category_id: integer, name: string}}&lt;br&gt;{&lt;font color=&quot;#66ff66&quot;&gt;Favoriten&lt;/font&gt;: {user_id: integer, comic_id: integer}}&lt;br&gt;&lt;/b&gt;&lt;/font&gt;&lt;/pre&gt;&lt;div style=&quot;font-size: 15px;&quot;&gt;&lt;br&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
           <mxGeometry x="663" y="4851" width="1019" height="102" as="geometry" />
         </mxCell>
-        <mxCell id="bmcTt8js5OGqaGjTnhsV-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeWidth=2;" edge="1" parent="1" source="bmcTt8js5OGqaGjTnhsV-1" target="bmcTt8js5OGqaGjTnhsV-5">
+        <mxCell id="bmcTt8js5OGqaGjTnhsV-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeWidth=2;" parent="1" source="bmcTt8js5OGqaGjTnhsV-1" target="bmcTt8js5OGqaGjTnhsV-5" edge="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="bmcTt8js5OGqaGjTnhsV-1" value="&lt;b&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;Problem&lt;/font&gt;&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#a20025;fontColor=#ffffff;strokeColor=#6F0000;" vertex="1" parent="1">
+        <mxCell id="bmcTt8js5OGqaGjTnhsV-1" value="&lt;b&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;Problem&lt;/font&gt;&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#a20025;fontColor=#ffffff;strokeColor=#6F0000;" parent="1" vertex="1">
           <mxGeometry x="220" y="5136" width="120" height="37" as="geometry" />
         </mxCell>
-        <mxCell id="bmcTt8js5OGqaGjTnhsV-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;" edge="1" parent="1" source="bmcTt8js5OGqaGjTnhsV-5" target="bmcTt8js5OGqaGjTnhsV-7">
+        <mxCell id="bmcTt8js5OGqaGjTnhsV-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;" parent="1" source="bmcTt8js5OGqaGjTnhsV-5" target="bmcTt8js5OGqaGjTnhsV-7" edge="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="bmcTt8js5OGqaGjTnhsV-5" value="&lt;b&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;Dateinamen die Leerzeichen in DB enthalten&lt;/font&gt;&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#a20025;fontColor=#ffffff;strokeColor=#6F0000;" vertex="1" parent="1">
+        <mxCell id="bmcTt8js5OGqaGjTnhsV-5" value="&lt;b&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;Dateinamen die Leerzeichen in DB enthalten&lt;/font&gt;&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#a20025;fontColor=#ffffff;strokeColor=#6F0000;" parent="1" vertex="1">
           <mxGeometry x="220" y="5224" width="120" height="59" as="geometry" />
         </mxCell>
-        <mxCell id="bmcTt8js5OGqaGjTnhsV-7" value="&lt;b style=&quot;font-size: 13px;&quot;&gt;Verwende Bibliotheken wie &lt;code&gt;encodeURIComponent&lt;/code&gt; in JavaScript, um Leerzeichen in URLs zu kodieren.&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#60a917;fontColor=#ffffff;strokeColor=#2D7600;" vertex="1" parent="1">
+        <mxCell id="bmcTt8js5OGqaGjTnhsV-7" value="&lt;b style=&quot;font-size: 13px;&quot;&gt;Verwende Bibliotheken wie &lt;code&gt;encodeURIComponent&lt;/code&gt; in JavaScript, um Leerzeichen in URLs zu kodieren.&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#60a917;fontColor=#ffffff;strokeColor=#2D7600;" parent="1" vertex="1">
           <mxGeometry x="199.5" y="5348" width="161" height="107" as="geometry" />
         </mxCell>
       </root>
