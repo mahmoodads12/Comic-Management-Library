@@ -131,8 +131,6 @@ const Books = () => {
       {selectedComic && (
         <PdfViewer
           fileUrl={`${process.env.NEXT_PUBLIC_API_URL}/public/pdfs/${selectedComic.pdf_url}`}
-          onClose={handleCloseViewer}
-          comicId={selectedComic.id}
         />
       )}
     </div>

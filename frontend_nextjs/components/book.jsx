@@ -153,9 +153,8 @@ const Book = ({
         ))}
       </div>
       {selectedComic && (
-        <PdfViewerComponent
+        <fileUrl
           pdfUrl={`${process.env.NEXT_PUBLIC_API_URL}/public/pdfs/${selectedComic.pdf_url}`}
-          onClose={handleCloseViewer}
         />
       )}
     </div>

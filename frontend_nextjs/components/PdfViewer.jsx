@@ -1,34 +1,30 @@
-import React, { useEffect } from "react";
-import PSPDFKit from "pspdfkit";
+import React from "react";
+import { Worker, Viewer, SpecialZoomLevel } from "@react-pdf-viewer/core";
+import { defaultLayoutPlugin } from "@react-pdf-viewer/default-layout";
+import "@react-pdf-viewer/core/lib/styles/index.css";
+import "@react-pdf-viewer/default-layout/lib/styles/index.css";
+import styles from "../styles/PdfViewer.module.css";
+import Link from "next/link"; // Import für den Link
+
+const workerUrl = `https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js`;
 
 const PdfViewer = ({ fileUrl, onClose, comicId }) => {
-  useEffect(() => {
-    const loadPdf = async () => {
-      try {
-        const container = await PSPDFKit.load({
-          container: "#pspdfkit-container",
-          document: fileUrl,
-          baseUrl: `${window.location.protocol}//${window.location.host}/`,
-        });
-
-        return () => PSPDFKit.unload(container);
-      } catch (error) {
-        console.error("Error loading the PDF document:", error);
-      }
-    };
-
-    loadPdf();
-
-    // Cleanup function
-    return () => {
-      PSPDFKit && PSPDFKit.unload("#pspdfkit-container");
-    };
-  }, [fileUrl]);
+  const defaultLayoutPluginInstance = defaultLayoutPlugin();
 
   return (
-    <div style={{ width: "100%", height: "100vh", overflow: "auto" }}>
-      <button onClick={onClose}>Schließen</button>
-      <div id="pspdfkit-container" style={{ height: "100vh" }} />
+    <div className={styles.pdfViewerContainer}>
+      <button className={styles.closeButton} onClick={onClose}>
+        Close
+      </button>
+      <div className={styles.pdfViewer}>
+        <Worker workerUrl={workerUrl}>
+          <Viewer
+            fileUrl={fileUrl}
+            plugins={[defaultLayoutPluginInstance]}
+            defaultScale={SpecialZoomLevel.PageWidth}
+          />
+        </Worker>
+      </div>
     </div>
   );
 };
