@@ -4,7 +4,10 @@ import { useState, useEffect } from "react";
 import Cookies from "js-cookie";
 import Book from "./book";
 import "./books.css";
-import PdfViewer from "./PdfViewer"; // Achten Sie darauf, dass dieser Pfad korrekt ist
+import dynamic from "next/dynamic";
+
+// Dynamischer Import der PdfViewer-Komponente
+const PdfViewer = dynamic(() => import("./PdfViewer"), { ssr: false });
 
 const Books = () => {
   const [comics, setComics] = useState([]);
@@ -131,6 +134,8 @@ const Books = () => {
       {selectedComic && (
         <PdfViewer
           fileUrl={`${process.env.NEXT_PUBLIC_API_URL}/public/pdfs/${selectedComic.pdf_url}`}
+          onClose={handleCloseViewer}
+          comicId={selectedComic.id}
         />
       )}
     </div>
