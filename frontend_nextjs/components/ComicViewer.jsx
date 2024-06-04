@@ -11,7 +11,9 @@ const ComicViewer = ({ comicId, onClose }) => {
   useEffect(() => {
     const fetchImages = async () => {
       try {
-        const response = await axios.get(`/api/comic-images/${comicId}`);
+        const response = await axios.get(
+          `${process.env.NEXT_PUBLIC_API_URL}/api/comic-images/${comicId}`
+        );
         setImages(response.data.images);
         setLoading(false);
       } catch (error) {
@@ -20,7 +22,7 @@ const ComicViewer = ({ comicId, onClose }) => {
         setLoading(false);
       }
     };
-
+    console.log(images);
     fetchImages();
   }, [comicId]);
 
@@ -36,7 +38,7 @@ const ComicViewer = ({ comicId, onClose }) => {
         <img
           key={index}
           src={image}
-          alt={`Comic Page ${index + 1}`}
+          alt={`${image}`}
           className={styles.comicImage}
         />
       ))}
