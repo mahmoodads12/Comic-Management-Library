@@ -199,15 +199,15 @@
 }
 .list-content,
 .show-more {
-  width: 1187px;
+  width: 100%;
   justify-content: center;
   padding: 0 var(--padding-xl);
   box-sizing: border-box;
   max-width: 100%;
-  padding-top: 26%;
 }
 .list-content {
   width: 1334px;
+  padding-top: 10%;
   flex-direction: column;
   align-items: flex-end;
   justify-content: flex-start;

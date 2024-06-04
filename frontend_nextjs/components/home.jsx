@@ -10,9 +10,6 @@ import "./home.css";
 const Home = () => {
   return (
     <div className="home2 container-fluid">
-      <div className="row">
-        <img className="home-child col-12" alt="" src="/vector-14.svg" />
-      </div>
       <section className="structure ">
         <div className="col-12">
           <Header />
@@ -20,12 +17,16 @@ const Home = () => {
         </div>
       </section>
       <div className="row">
-        <div className="col-12"></div>
+        <img className="home-child col-12" alt="" src="/vector-14.svg" />
       </div>
       <section className="lines-group row">
         <a className="lines col-12" />
         <img className="vector-icon13 col-12" alt="" src="/vector-7.svg" />
       </section>
+      <div className="row">
+        <div className="col-12"></div>
+      </div>
+
       <section className="vector-parent row">
         <div className="col-12 position-relative">
           <img className="frame-child16" alt="" src="/vector-15.svg" />

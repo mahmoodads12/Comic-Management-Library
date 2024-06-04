@@ -135,7 +135,6 @@
   position: relative;
   object-fit: cover;
   flex-shrink: 0;
-  debug_commit: 1de1738;
 }
 .icon-set {
   width: 18.9px;
@@ -195,7 +194,6 @@
   justify-content: flex-start;
   gap: var(--gap-smi-2);
   flex-shrink: 0;
-  debug_commit: 1de1738;
 }
 .book-data,
 .book9 {
@@ -221,7 +219,6 @@
   position: relative;
   object-fit: cover;
   flex-shrink: 0;
-  debug_commit: 1de1738;
 }
 .vector-icon26 {
   width: 18.9px;
@@ -277,7 +274,6 @@
   justify-content: flex-start;
   gap: var(--gap-smi-2);
   flex-shrink: 0;
-  debug_commit: 1de1738;
 }
 .book-inner2,
 .book10 {
@@ -306,7 +302,6 @@
   position: relative;
   object-fit: cover;
   flex-shrink: 0;
-  debug_commit: 1de1738;
 }
 .vector-icon27 {
   width: 18.9px;
@@ -366,7 +361,6 @@
   justify-content: flex-start;
   gap: var(--gap-smi-2);
   flex-shrink: 0;
-  debug_commit: 1de1738;
 }
 .book-inner3,
 .book11 {
@@ -392,7 +386,6 @@
   position: relative;
   object-fit: cover;
   flex-shrink: 0;
-  debug_commit: 1de1738;
 }
 .vector-icon28 {
   width: 18.9px;
@@ -436,7 +429,6 @@
   padding: var(--padding-mini-2) var(--padding-sm);
   box-sizing: border-box;
   flex-shrink: 0;
-  debug_commit: 1de1738;
 }
 .book12,
 .qr-code-container {
@@ -469,7 +461,6 @@
   position: relative;
   object-fit: cover;
   flex-shrink: 0;
-  debug_commit: 1de1738;
 }
 .vector-icon29 {
   width: 18.9px;
@@ -513,7 +504,6 @@
   padding: var (--padding-mini-2) var (--padding-sm);
   box-sizing: border-box;
   flex-shrink: 0;
-  debug_commit: 1de1738;
 }
 .book13,
 .qr-code-frame {
@@ -579,6 +569,7 @@
   font-size: var (--font-size-17xl);
   color: var (--color-darkslategray-200);
   font-family: var (--font-luckiest-guy);
+  padding-top: 10%;
 }
 @media screen and (max-width: 1125px) {
   .popular-books {

@@ -1,5 +1,3 @@
-// components/Books.js
-
 "use client";
 import axios from "axios";
 import { useState, useEffect } from "react";
@@ -13,6 +11,8 @@ const Books = () => {
   const [favorites, setFavorites] = useState([]);
   const [selectedComic, setSelectedComic] = useState(null);
   const [isAnimating, setIsAnimating] = useState({});
+  const [numberOfComics, setNumberOfComics] = useState(0);
+  const [showAll, setShowAll] = useState(false);
 
   useEffect(() => {
     const fetchComicsAndFavorites = async () => {
@@ -22,6 +22,7 @@ const Books = () => {
           { withCredentials: true }
         );
         setComics(comicsResponse.data);
+        setNumberOfComics(comicsResponse.data.length); // Hier setzen wir die Anzahl der Comics
 
         const authToken = Cookies.get("authToken");
         if (authToken) {
@@ -85,6 +86,13 @@ const Books = () => {
     setSelectedComic(null);
   };
 
+  const handleShowAll = () => {
+    setShowAll(true);
+  };
+
+  console.log(comics.length);
+  console.log("Anzahl Bücher: ", numberOfComics);
+
   return (
     <div className="list-content">
       <section className="frame-section">
@@ -112,24 +120,41 @@ const Books = () => {
       </section>
 
       <div className="book-items row">
-        {comics.map((comic) => (
+        {(showAll ? comics : comics.slice(0, 8)).map((comic, index) => (
           <div
             key={comic.id}
             className="col-12 col-md-6 col-lg-3 book-item"
             onClick={() => setSelectedComic(comic.id)} // comic.id verwenden
           >
-            <Book
-              booksPoster={`${process.env.NEXT_PUBLIC_API_URL}/public/images/${comic.img_url}`}
-              propLeft="0px"
-              propTop="0px"
-              propPadding="0px"
-              propPadding1="0px"
-              propPadding2="0px"
-            />
-            <h2 className="book-title">{comic.title}</h2>
+            {numberOfComics > 0 && (
+              <>
+                <Book
+                  booksPoster={`${process.env.NEXT_PUBLIC_API_URL}/public/images/${comic.img_url}`}
+                  propLeft="0px"
+                  propTop="0px"
+                  propPadding="0px"
+                  propPadding1="0px"
+                  propPadding2="0px"
+                />
+                <h2 className="book-title" style={{ paddingBottom: "10%" }}>
+                  {comic.title}
+                </h2>
+              </>
+            )}
           </div>
         ))}
       </div>
+
+      {!showAll && numberOfComics > 8 && (
+        <div className="show-more">
+          <img
+            src="zeig_mir.svg"
+            alt=" zeig_mir.svg"
+            style={{ width: "16%", height: "auto", cursor: "pointer" }}
+            onClick={handleShowAll}
+          />
+        </div>
+      )}
 
       {selectedComic && (
         <ComicViewer comicId={selectedComic} onClose={handleCloseViewer} />

@@ -26,8 +26,8 @@ const ComicViewer = ({ comicId, onClose }) => {
     fetchImages();
   }, [comicId]);
 
-  if (loading) return <p>Loading...</p>;
-  if (error) return <p>{error}</p>;
+  if (loading) return <p className={styles.comicViewer}>Loading...</p>;
+  if (error) return <p className={styles.comicViewer}>{error}</p>;
 
   return (
     <div className={styles.comicViewer}>
