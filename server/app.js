@@ -20,6 +20,7 @@ import searchRouter from "./routes/searchRouter.js";
 import adminRouter from "./routes/admin.js";
 import bodyParser from "body-parser";
 import quizRouter from "./routes/quiz.js";
+import pdfRouter from "./routes/pdfRoutes.js"; // Neue PDF-Routen importieren
 // Konfiguration aus .env Datei laden
 dotenv.config();
 
@@ -52,6 +53,7 @@ app.use("/categories", categoriesRouter);
 app.use("/search", searchRouter);
 app.use("/admin", adminRouter);
 app.use("/quiz", quizRouter);
+app.use("/pdf", pdfRouter); // Neue PDF-Routen hinzufügen
 // Server starten
 const PORT = process.env.PORT || 3001;
 app.listen(PORT, () => {

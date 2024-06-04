@@ -1,10 +1,12 @@
+// components/Books.js
+
 "use client";
 import axios from "axios";
 import { useState, useEffect } from "react";
 import Cookies from "js-cookie";
 import Book from "./book";
 import "./books.css";
-import PdfViewer from "./PdfViewer"; // Achten Sie darauf, dass dieser Pfad korrekt ist
+import ComicViewer from "./ComicViewer"; // Importieren Sie die ComicViewer-Komponente
 
 const Books = () => {
   const [comics, setComics] = useState([]);
@@ -93,9 +95,19 @@ const Books = () => {
             alt=""
             src="/group-35.svg"
           />
-          <h1 className="willkommen1" data-scroll-to="willkommenText">
-            Willkommen in unserer Bücherwelt!
-          </h1>
+          <div className="willkommen-container">
+            <h1 className="willkommen1" data-scroll-to="willkommenText">
+              Willkommen
+            </h1>
+          </div>
+          <div className="book-world-panel">
+            <h1
+              className="in-unserer-bcherwelt1"
+              data-scroll-to="inUnsererBcherwelt"
+            >
+              in unserer Bücherwelt!
+            </h1>
+          </div>
         </div>
       </section>
 
@@ -104,7 +116,7 @@ const Books = () => {
           <div
             key={comic.id}
             className="col-12 col-md-6 col-lg-3 book-item"
-            onClick={() => setSelectedComic(comic)}
+            onClick={() => setSelectedComic(comic.id)} // comic.id verwenden
           >
             <Book
               booksPoster={`${process.env.NEXT_PUBLIC_API_URL}/public/images/${comic.img_url}`}
@@ -115,23 +127,12 @@ const Books = () => {
               propPadding2="0px"
             />
             <h2 className="book-title">{comic.title}</h2>
-            <button
-              className="fav-button"
-              onClick={(e) => {
-                e.stopPropagation();
-                handleToggleFavorite(comic.id);
-              }}
-            >
-              {favorites.includes(comic.id) ? "Unfavorite" : "Favorite"}
-            </button>
           </div>
         ))}
       </div>
 
       {selectedComic && (
-        <PdfViewer
-          fileUrl={`${process.env.NEXT_PUBLIC_API_URL}/public/pdfs/${selectedComic.pdf_url}`}
-        />
+        <ComicViewer comicId={selectedComic} onClose={handleCloseViewer} />
       )}
     </div>
   );

@@ -86,7 +86,7 @@
   font-family: inherit;
 }
 .book-world-panel {
-  align-self: stretch;
+  align-self: center;
   display: flex;
   flex-direction: row;
   align-items: flex-start;
@@ -100,7 +100,7 @@
   max-width: 100%;
 }
 .welcome-content-parent {
-  width: 897px;
+  width: 100%;
   flex-direction: column;
   justify-content: flex-start;
   gap: 3.7px;

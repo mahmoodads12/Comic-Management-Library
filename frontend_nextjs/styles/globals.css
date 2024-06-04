@@ -7,6 +7,7 @@ body {
   margin: 0;
   line-height: normal;
 }
+
 :root {
   /* fonts */
   --font-poppins: Poppins;
@@ -163,4 +164,11 @@ body {
   --br-23xl: 42px;
   --br-38xl: 57px;
   --br-34xl: 53px;
+
+  --rpv-default-layout__toolbar-background-color: rgba(
+    0,
+    0,
+    0,
+    0.3
+  ); /* Beispielwert */
 }

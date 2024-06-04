@@ -1,0 +1,23 @@
+/* components/ComicViewer.module.css */
+
+.comicViewer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.comicImage {
+  width: 100%;
+  max-width: 800px;
+  margin-bottom: 20px;
+  object-fit: contain;
+}
+
+.closeButton {
+  background-color: #f04;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  margin-bottom: 20px;
+}

@@ -152,11 +152,6 @@ const Book = ({
           </div>
         ))}
       </div>
-      {selectedComic && (
-        <fileUrl
-          pdfUrl={`${process.env.NEXT_PUBLIC_API_URL}/public/pdfs/${selectedComic.pdf_url}`}
-        />
-      )}
     </div>
   );
 };

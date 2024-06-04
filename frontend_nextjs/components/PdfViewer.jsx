@@ -22,6 +22,7 @@ const PdfViewer = ({ fileUrl, onClose, comicId }) => {
             fileUrl={fileUrl}
             plugins={[defaultLayoutPluginInstance]}
             defaultScale={SpecialZoomLevel.PageWidth}
+            className="transparent-border"
           />
         </Worker>
       </div>
