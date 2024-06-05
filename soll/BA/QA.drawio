@@ -1,4 +1,4 @@
-<mxfile host="Electron" modified="2024-05-15T08:22:52.570Z" agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/24.4.0 Chrome/120.0.6099.109 Electron/28.1.0 Safari/537.36" etag="3hAl67PfOkILxxA0dpbh" version="24.4.0" type="device">
+<mxfile host="Electron" modified="2024-06-05T14:27:05.609Z" agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/24.4.13 Chrome/124.0.6367.207 Electron/30.0.6 Safari/537.36" etag="QmdBW24ZxjB6iKC4txYr" version="24.4.13" type="device">
   <diagram id="6a731a19-8d31-9384-78a2-239565b7b9f0" name="Page-1">
     <mxGraphModel dx="1434" dy="963" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1169" pageHeight="827" background="none" math="0" shadow="0">
       <root>
@@ -28,16 +28,16 @@
         <mxCell id="1752" value="" style="edgeStyle=none;rounded=1;jumpStyle=none;html=1;shadow=0;labelBackgroundColor=none;startArrow=none;startFill=0;jettySize=auto;orthogonalLoop=1;strokeColor=#E85642;strokeWidth=3;fontFamily=Helvetica;fontSize=14;fontColor=#FFFFFF;spacing=5;fontStyle=1;fillColor=#b0e3e6;" parent="1" source="1753" target="1754" edge="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="1753" value="Embassy" style="rounded=1;whiteSpace=wrap;html=1;shadow=0;labelBackgroundColor=none;strokeColor=none;strokeWidth=3;fillColor=#e85642;fontFamily=Helvetica;fontSize=14;fontColor=#FFFFFF;align=center;spacing=5;fontStyle=1;arcSize=7;perimeterSpacing=2;" parent="1" vertex="1">
+        <mxCell id="1753" value="QA 2" style="rounded=1;whiteSpace=wrap;html=1;shadow=0;labelBackgroundColor=none;strokeColor=none;strokeWidth=3;fillColor=#e85642;fontFamily=Helvetica;fontSize=14;fontColor=#FFFFFF;align=center;spacing=5;fontStyle=1;arcSize=7;perimeterSpacing=2;" parent="1" vertex="1">
           <mxGeometry x="215" y="385.5" width="150" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="1754" value="Theories" style="rounded=1;whiteSpace=wrap;html=1;shadow=0;labelBackgroundColor=none;strokeColor=none;strokeWidth=3;fillColor=#f08e81;fontFamily=Helvetica;fontSize=14;fontColor=#FFFFFF;align=center;spacing=5;fontStyle=0;arcSize=7;perimeterSpacing=2;" parent="1" vertex="1">
+        <mxCell id="1754" value="Quiz verwenden besser als Pomodoro Techinque" style="rounded=1;whiteSpace=wrap;html=1;shadow=0;labelBackgroundColor=none;strokeColor=none;strokeWidth=3;fillColor=#f08e81;fontFamily=Helvetica;fontSize=14;fontColor=#FFFFFF;align=center;spacing=5;fontStyle=0;arcSize=7;perimeterSpacing=2;" parent="1" vertex="1">
           <mxGeometry x="65" y="504.5" width="150" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="1755" value="Appeal" style="rounded=1;whiteSpace=wrap;html=1;shadow=0;labelBackgroundColor=none;strokeColor=none;strokeWidth=3;fillColor=#f08e81;fontFamily=Helvetica;fontSize=14;fontColor=#FFFFFF;align=center;spacing=5;fontStyle=0;arcSize=7;perimeterSpacing=2;" parent="1" vertex="1">
+        <mxCell id="1755" value="Lokal storage verwenden statt Auth." style="rounded=1;whiteSpace=wrap;html=1;shadow=0;labelBackgroundColor=none;strokeColor=none;strokeWidth=3;fillColor=#f08e81;fontFamily=Helvetica;fontSize=14;fontColor=#FFFFFF;align=center;spacing=5;fontStyle=0;arcSize=7;perimeterSpacing=2;" parent="1" vertex="1">
           <mxGeometry x="14" y="385.5" width="150" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="1756" value="Layout" style="rounded=1;whiteSpace=wrap;html=1;shadow=0;labelBackgroundColor=none;strokeColor=none;strokeWidth=3;fillColor=#f08e81;fontFamily=Helvetica;fontSize=14;fontColor=#FFFFFF;align=center;spacing=5;fontStyle=0;arcSize=7;perimeterSpacing=2;" parent="1" vertex="1">
+        <mxCell id="1756" value="Schwierigkeiten in der Responsivität im Handy" style="rounded=1;whiteSpace=wrap;html=1;shadow=0;labelBackgroundColor=none;strokeColor=none;strokeWidth=3;fillColor=#f08e81;fontFamily=Helvetica;fontSize=14;fontColor=#FFFFFF;align=center;spacing=5;fontStyle=0;arcSize=7;perimeterSpacing=2;" parent="1" vertex="1">
           <mxGeometry x="65" y="254.5" width="150" height="60" as="geometry" />
         </mxCell>
         <mxCell id="1757" value="" style="edgeStyle=none;rounded=0;jumpStyle=none;html=1;shadow=0;labelBackgroundColor=none;startArrow=none;startFill=0;endArrow=classic;endFill=1;jettySize=auto;orthogonalLoop=1;strokeColor=#1699D3;strokeWidth=3;fontFamily=Helvetica;fontSize=14;fontColor=#FFFFFF;spacing=5;" parent="1" source="1760" target="1763" edge="1">
@@ -85,19 +85,19 @@
         <mxCell id="QDdrUYubSC29QFwFiu-l-1781" value="" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;fillColor=#1ba1e2;strokeColor=#61C6CE;" parent="1" source="1771" target="QDdrUYubSC29QFwFiu-l-1780" edge="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="KFiGELwzDAODFGQMvsob-1780" value="" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#61C6CE;strokeWidth=3;" edge="1" parent="1" source="1771" target="KFiGELwzDAODFGQMvsob-1779">
+        <mxCell id="KFiGELwzDAODFGQMvsob-1780" value="" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#61C6CE;strokeWidth=3;" parent="1" source="1771" target="KFiGELwzDAODFGQMvsob-1779" edge="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="KFiGELwzDAODFGQMvsob-1783" value="" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#61C6CE;" edge="1" parent="1" source="1771" target="KFiGELwzDAODFGQMvsob-1782">
+        <mxCell id="KFiGELwzDAODFGQMvsob-1783" value="" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#61C6CE;" parent="1" source="1771" target="KFiGELwzDAODFGQMvsob-1782" edge="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="KFiGELwzDAODFGQMvsob-1786" value="" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#61C6CE;" edge="1" parent="1" source="1771" target="KFiGELwzDAODFGQMvsob-1785">
+        <mxCell id="KFiGELwzDAODFGQMvsob-1786" value="" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#61C6CE;" parent="1" source="1771" target="KFiGELwzDAODFGQMvsob-1785" edge="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="KFiGELwzDAODFGQMvsob-1789" value="" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=11;strokeWidth=3;strokeColor=#61C6CE;" edge="1" parent="1" source="1771" target="KFiGELwzDAODFGQMvsob-1788">
+        <mxCell id="KFiGELwzDAODFGQMvsob-1789" value="" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=11;strokeWidth=3;strokeColor=#61C6CE;" parent="1" source="1771" target="KFiGELwzDAODFGQMvsob-1788" edge="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="KFiGELwzDAODFGQMvsob-1793" value="" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#61C6CE;" edge="1" parent="1" target="KFiGELwzDAODFGQMvsob-1792">
+        <mxCell id="KFiGELwzDAODFGQMvsob-1793" value="" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=3;strokeColor=#61C6CE;" parent="1" target="KFiGELwzDAODFGQMvsob-1792" edge="1">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="856" y="448" as="sourcePoint" />
           </mxGeometry>
@@ -132,19 +132,19 @@
         <mxCell id="QDdrUYubSC29QFwFiu-l-1780" value="wie würden Sie meine Entscheidungen schauen ? soll ich zu jedem Schritt detailiert schreibe ?&amp;nbsp;" style="whiteSpace=wrap;html=1;fontSize=14;fillColor=#61C6CE;strokeColor=none;fontColor=#FFFFFF;rounded=1;shadow=0;labelBackgroundColor=none;strokeWidth=3;spacing=5;fontStyle=1;arcSize=7;" parent="1" vertex="1">
           <mxGeometry x="721" y="155" width="120" height="131" as="geometry" />
         </mxCell>
-        <mxCell id="KFiGELwzDAODFGQMvsob-1779" value="Ich mag bei der Erklärung Diagrammen benutzen, weil es mir verleichtert den Leser besser zu verstehen" style="whiteSpace=wrap;html=1;fontSize=14;fillColor=#12aab5;strokeColor=none;fontColor=#FFFFFF;rounded=1;shadow=0;labelBackgroundColor=none;strokeWidth=3;spacing=5;fontStyle=1;arcSize=7;" vertex="1" parent="1">
+        <mxCell id="KFiGELwzDAODFGQMvsob-1779" value="Ich mag bei der Erklärung Diagrammen benutzen, weil es mir verleichtert den Leser besser zu verstehen" style="whiteSpace=wrap;html=1;fontSize=14;fillColor=#12aab5;strokeColor=none;fontColor=#FFFFFF;rounded=1;shadow=0;labelBackgroundColor=none;strokeWidth=3;spacing=5;fontStyle=1;arcSize=7;" parent="1" vertex="1">
           <mxGeometry x="699" y="482" width="120" height="139" as="geometry" />
         </mxCell>
-        <mxCell id="KFiGELwzDAODFGQMvsob-1782" value="HauptThema ist die Verwirrung zu entfernen" style="whiteSpace=wrap;html=1;fontSize=14;fillColor=#12aab5;strokeColor=none;fontColor=#FFFFFF;rounded=1;shadow=0;labelBackgroundColor=none;strokeWidth=3;spacing=5;fontStyle=1;arcSize=7;" vertex="1" parent="1">
+        <mxCell id="KFiGELwzDAODFGQMvsob-1782" value="HauptThema ist die Verwirrung zu entfernen" style="whiteSpace=wrap;html=1;fontSize=14;fillColor=#12aab5;strokeColor=none;fontColor=#FFFFFF;rounded=1;shadow=0;labelBackgroundColor=none;strokeWidth=3;spacing=5;fontStyle=1;arcSize=7;" parent="1" vertex="1">
           <mxGeometry x="641" y="307" width="120" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="KFiGELwzDAODFGQMvsob-1785" value="Soll Zielsetzung in der Einleitung integriert ?" style="ellipse;whiteSpace=wrap;html=1;fontSize=14;fillColor=#12aab5;strokeColor=none;fontColor=#FFFFFF;rounded=1;shadow=0;labelBackgroundColor=none;strokeWidth=3;spacing=5;fontStyle=1;arcSize=7;" vertex="1" parent="1">
+        <mxCell id="KFiGELwzDAODFGQMvsob-1785" value="Soll Zielsetzung in der Einleitung integriert ?" style="ellipse;whiteSpace=wrap;html=1;fontSize=14;fillColor=#12aab5;strokeColor=none;fontColor=#FFFFFF;rounded=1;shadow=0;labelBackgroundColor=none;strokeWidth=3;spacing=5;fontStyle=1;arcSize=7;" parent="1" vertex="1">
           <mxGeometry x="1078" y="166" width="111" height="112" as="geometry" />
         </mxCell>
-        <mxCell id="KFiGELwzDAODFGQMvsob-1788" value="Wir sind in der KI-Evoulution.&amp;nbsp;&lt;br&gt;darf man überhaupt ai benutzen um Quellen schneller finden zu können ?" style="ellipse;whiteSpace=wrap;html=1;fontSize=14;fillColor=#12aab5;strokeColor=none;fontColor=#FFFFFF;rounded=1;shadow=0;labelBackgroundColor=none;strokeWidth=3;spacing=5;fontStyle=1;arcSize=7;" vertex="1" parent="1">
+        <mxCell id="KFiGELwzDAODFGQMvsob-1788" value="Wir sind in der KI-Evoulution.&amp;nbsp;&lt;br&gt;darf man überhaupt ai benutzen um Quellen schneller finden zu können ?" style="ellipse;whiteSpace=wrap;html=1;fontSize=14;fillColor=#12aab5;strokeColor=none;fontColor=#FFFFFF;rounded=1;shadow=0;labelBackgroundColor=none;strokeWidth=3;spacing=5;fontStyle=1;arcSize=7;" parent="1" vertex="1">
           <mxGeometry x="1054" y="533.5" width="197" height="183" as="geometry" />
         </mxCell>
-        <mxCell id="KFiGELwzDAODFGQMvsob-1792" value="Wann ist das Benutzen von AI Plagiat betrachtet ? damit ich&amp;nbsp;" style="whiteSpace=wrap;html=1;fontSize=14;fillColor=#12aab5;strokeColor=none;fontColor=#FFFFFF;rounded=1;shadow=0;labelBackgroundColor=none;strokeWidth=3;spacing=5;fontStyle=1;arcSize=7;" vertex="1" parent="1">
+        <mxCell id="KFiGELwzDAODFGQMvsob-1792" value="Wann ist das Benutzen von AI Plagiat betrachtet ? damit ich&amp;nbsp;" style="whiteSpace=wrap;html=1;fontSize=14;fillColor=#12aab5;strokeColor=none;fontColor=#FFFFFF;rounded=1;shadow=0;labelBackgroundColor=none;strokeWidth=3;spacing=5;fontStyle=1;arcSize=7;" parent="1" vertex="1">
           <mxGeometry x="825" y="779.5" width="120" height="98.5" as="geometry" />
         </mxCell>
       </root>

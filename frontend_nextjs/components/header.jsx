@@ -1,9 +1,11 @@
 "use client";
 import React, { useState, useCallback } from "react";
 import "./header.css";
+import { Button, Menu, MenuItem, InputBase } from "@mui/material";
 
 const Header = () => {
   const [menuActive, setMenuActive] = useState(false);
+  const [anchorEl, setAnchorEl] = useState(null);
 
   const onMainReadingPomodoroLabels1Click = useCallback(() => {
     const anchor = document.querySelector(
@@ -20,6 +22,14 @@ const Header = () => {
 
   const toggleMenu = () => {
     setMenuActive(!menuActive);
+  };
+
+  const handleDropdownClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleDropdownClose = () => {
+    setAnchorEl(null);
   };
 
   return (
@@ -58,47 +68,25 @@ const Header = () => {
         >
           <button className="hauptschlich2 btn">{`pomodoro `}</button>
         </div>
+
         <div className="col-auto component-41">
-          <div className="dropdown">
-            <button
-              className="btn btn-outline-secondary dropdown-toggle"
-              type="button"
-              id="dropdownMenuButton"
-              data-bs-toggle="dropdown"
-              aria-expanded="false"
-            >
-              Kategorie
-            </button>
-            <ul className="dropdown-menu" aria-labelledby="dropdownMenuButton">
-              <li>
-                <a className="dropdown-item" href="#">
-                  Abschnitte
-                </a>
-              </li>
-              <li>
-                <a className="dropdown-item" href="#">
-                  Abschnitte
-                </a>
-              </li>
-              <li>
-                <a className="dropdown-item" href="#">
-                  Abschnitte
-                </a>
-              </li>
-              <li>
-                <a className="dropdown-item" href="#">
-                  Abschnitte
-                </a>
-              </li>
-              <li>
-                <a className="dropdown-item" href="#">
-                  Abschnitte
-                </a>
-              </li>
-            </ul>
-          </div>
+          <Button variant="outlined" onClick={handleDropdownClick}>
+            Kategorie
+          </Button>
+          <Menu
+            anchorEl={anchorEl}
+            open={Boolean(anchorEl)}
+            onClose={handleDropdownClose}
+          >
+            <MenuItem onClick={handleDropdownClose}>Abschnitte</MenuItem>
+            <MenuItem onClick={handleDropdownClose}>Abschnitte</MenuItem>
+            <MenuItem onClick={handleDropdownClose}>Abschnitte</MenuItem>
+            <MenuItem onClick={handleDropdownClose}>Abschnitte</MenuItem>
+            <MenuItem onClick={handleDropdownClose}>Abschnitte</MenuItem>
+          </Menu>
         </div>
       </div>
+
       <div className="row avatar-fav align-items-center">
         <div
           className="col-auto component-21 d-flex align-items-center"
