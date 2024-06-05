@@ -5,14 +5,19 @@
   object-fit: cover;
   flex-shrink: 0;
 }
+.heart {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
 .vector-icon21 {
-  width: 15.8px;
-  height: 13.6px;
+  width: 100%;
+  height: 100%;
   position: relative;
 }
 .fav9 {
-  height: 31.7px;
-  width: 31.7px;
+  height: 100%;
+  width: 100%;
   border-radius: 41.96px;
   background-color: var(--color-tomato-200);
   display: flex;
@@ -24,15 +29,15 @@
 }
 
 .fav10 {
-  height: 31.7px;
-  width: 31.7px;
+  height: 100% !important;
+  width: 15% !important;
   border-radius: 41.96px;
-  background-color: white;
+  background-color: transparent !important;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: var(--padding-5xs-9);
+  padding: 0 !important;
   box-sizing: border-box;
 }
 

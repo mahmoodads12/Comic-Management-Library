@@ -57,9 +57,9 @@ const Book = ({
                 }} // Funktion für das Klicken auf das Herz
               >
                 <img
-                  className="vector-icon21"
+                  className={isFavorite ? "heart" : "vector-icon21"}
                   alt=""
-                  src={isFavorite ? "/heart.svg" : "/vector-8.svg"}
+                  src={isFavorite ? "/heart1.png" : "/vector-8.svg"}
                 />
               </div>
             </div>
