@@ -1,0 +1,13 @@
+{
+  "name": "dcp",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "concurrently \"npm run dev-frontend\" \"npm run dev-server\" \"npm run dev-python\"",
+    "dev-frontend": "npm run dev --prefix frontend_nextjs",
+    "dev-server": "npm start --prefix server",
+    "dev-python": "npm run start-python --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

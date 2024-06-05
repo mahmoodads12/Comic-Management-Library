@@ -1,7 +1,6 @@
 "use client";
 import axios from "axios";
 import { useState, useEffect } from "react";
-import Cookies from "js-cookie";
 import Book from "./book";
 import "./books.css";
 import ComicViewer from "./ComicViewer"; // Importieren Sie die ComicViewer-Komponente
@@ -15,7 +14,10 @@ const Books = () => {
   const [showAll, setShowAll] = useState(false);
 
   useEffect(() => {
-    const fetchComicsAndFavorites = async () => {
+    const storedFavorites = JSON.parse(localStorage.getItem("favorites")) || [];
+    setFavorites(storedFavorites);
+
+    const fetchComics = async () => {
       try {
         const comicsResponse = await axios.get(
           `${process.env.NEXT_PUBLIC_API_URL}/comics`,
@@ -23,63 +25,34 @@ const Books = () => {
         );
         setComics(comicsResponse.data);
         setNumberOfComics(comicsResponse.data.length); // Hier setzen wir die Anzahl der Comics
-
-        const authToken = Cookies.get("authToken");
-        if (authToken) {
-          const favoritesResponse = await axios.get(
-            `${process.env.NEXT_PUBLIC_API_URL}/favorites`,
-            {
-              headers: { Authorization: `Bearer ${authToken}` },
-              withCredentials: true,
-            }
-          );
-          setFavorites(favoritesResponse.data.map((fav) => fav.id));
-        }
       } catch (error) {
         console.error("Error fetching data:", error);
       }
     };
 
-    fetchComicsAndFavorites();
+    fetchComics();
   }, []);
 
-  const handleToggleFavorite = async (comicId) => {
-    if (!Cookies.get("authToken")) {
-      alert("You need to login first");
-      return;
-    }
-
+  const handleToggleFavorite = (comicId) => {
     setIsAnimating((prev) => ({ ...prev, [comicId]: true }));
 
-    try {
-      if (favorites.includes(comicId)) {
-        await axios.delete(
-          `${process.env.NEXT_PUBLIC_API_URL}/favorites/${comicId}`,
-          {
-            headers: { Authorization: `Bearer ${Cookies.get("authToken")}` },
-            withCredentials: true,
-          }
-        );
-        setFavorites(favorites.filter((id) => id !== comicId));
-      } else {
-        await axios.post(
-          `${process.env.NEXT_PUBLIC_API_URL}/favorites`,
-          { comic_id: comicId },
-          {
-            headers: { Authorization: `Bearer ${Cookies.get("authToken")}` },
-          }
-        );
-        setFavorites([...favorites, comicId]);
+    setTimeout(() => {
+      try {
+        let updatedFavorites;
+        if (favorites.includes(comicId)) {
+          updatedFavorites = favorites.filter((id) => id !== comicId);
+        } else {
+          updatedFavorites = [...favorites, comicId];
+        }
+
+        setFavorites(updatedFavorites);
+        localStorage.setItem("favorites", JSON.stringify(updatedFavorites));
+      } catch (error) {
+        console.error("Error toggling favorite:", error);
+      } finally {
+        setIsAnimating((prev) => ({ ...prev, [comicId]: false }));
       }
-    } catch (error) {
-      console.error(
-        "Error toggling favorite:",
-        error.response?.data || error.message
-      );
-      alert("Failed to toggle favorite status, Please sign in!");
-    } finally {
-      setIsAnimating((prev) => ({ ...prev, [comicId]: false }));
-    }
+    }, 1000); // Animation dauert 1 Sekunde
   };
 
   const handleCloseViewer = () => {
@@ -120,7 +93,7 @@ const Books = () => {
       </section>
 
       <div className="book-items row">
-        {(showAll ? comics : comics.slice(0, 8)).map((comic, index) => (
+        {(showAll ? comics : comics.slice(0, 8)).map((comic) => (
           <div
             key={comic.id}
             className="col-12 col-md-6 col-lg-3 book-item"
@@ -135,6 +108,9 @@ const Books = () => {
                   propPadding="0px"
                   propPadding1="0px"
                   propPadding2="0px"
+                  comicId={comic.id}
+                  isFavorite={favorites.includes(comic.id)}
+                  handleToggleFavorite={handleToggleFavorite}
                 />
                 <h2 className="book-title" style={{ paddingBottom: "10%" }}>
                   {comic.title}

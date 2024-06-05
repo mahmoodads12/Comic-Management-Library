@@ -22,6 +22,20 @@
   padding: var(--padding-5xs-9);
   box-sizing: border-box;
 }
+
+.fav10 {
+  height: 31.7px;
+  width: 31.7px;
+  border-radius: 41.96px;
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--padding-5xs-9);
+  box-sizing: border-box;
+}
+
 .fav-wrapper2 {
   display: flex;
   flex-direction: row;
