@@ -70,7 +70,12 @@ const Header = () => {
         </div>
 
         <div className="col-auto component-41">
-          <Button variant="outlined" onClick={handleDropdownClick}>
+          <Button
+            variant="outlined"
+            className="hauptschlich2 btn dropdown-toggle"
+            style={{ color: "black", borderColor: "black" }}
+            onClick={handleDropdownClick}
+          >
             Kategorie
           </Button>
           <Menu

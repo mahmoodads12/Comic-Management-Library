@@ -276,3 +276,11 @@
   flex-direction: row;
   justify-content: space-between;
 }
+
+.input-group {
+  width: 75%;
+  align-self: center;
+}
+.input-group input {
+  background-color: #ffdb65;
+}
