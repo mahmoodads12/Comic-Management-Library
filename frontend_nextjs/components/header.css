@@ -239,7 +239,8 @@
   gap: var(--gap-base);
   max-width: 100%;
 }
-.main-reading-pomodoro button:hover {
+.main-reading-pomodoro button:hover,
+.main-reading-pomodoro a:hover {
   background-color: #ff8e00;
   color: rgb(255, 255, 255);
 }
@@ -299,7 +300,7 @@
   justify-content: flex-start;
   padding: var(--padding-xl) var(--padding-36xl);
   box-sizing: border-box;
-  position: sticky;
+  position: inherit;
   top: 0;
   z-index: 99;
   max-width: 100%;
@@ -404,7 +405,7 @@
   }
 
   img {
-    width: 50% !important;
+    width: 100% !important;
     height: auto;
   }
 }

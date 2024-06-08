@@ -1,18 +1,45 @@
 "use client";
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, useContext, useRef } from "react";
 import "./header.css";
-import { Button, Menu, MenuItem, InputBase } from "@mui/material";
+import { Button, Menu, MenuItem, InputBase, Drawer } from "@mui/material";
+import Link from "next/link";
+import ToggleSwitches from "./ToggleSwitches";
+import Books from "./books";
+import { DeleteModeContext } from "@/components/DeleteModeContext"; // Passe den Pfad an
+import HeaderTitle from "./header-title";
+import ProfileMenu from "./ProfileMenu";
+
+import "./header-title.css";
 
 const Header = () => {
   const [menuActive, setMenuActive] = useState(false);
   const [anchorEl, setAnchorEl] = useState(null);
+  const [woBefindeIcgMich, setWoBefindeIcgMich] = useState("Hauptsächlich");
+  const { deleteMode, setDeleteMode } = useContext(DeleteModeContext); // Verwende den Context
+  const [drawerOpen, setDrawerOpen] = useState(false); // Zustand für Drawer
+  const inUnsererBcherweltRef = useRef(null); // Verwende useRef für das DOM-Element
+  console.log(deleteMode);
+
+  const handleToggle = (checked) => {
+    setDeleteMode(checked);
+  };
+
+  const toggleDrawer = (open) => (event) => {
+    if (
+      event.type === "keydown" &&
+      (event.key === "Tab" || event.key === "Shift")
+    ) {
+      return;
+    }
+    setDrawerOpen(open);
+  };
 
   const onMainReadingPomodoroLabels1Click = useCallback(() => {
-    const anchor = document.querySelector(
-      "[data-scroll-to='inUnsererBcherwelt']"
-    );
-    if (anchor) {
-      anchor.scrollIntoView({ block: "start", behavior: "smooth" });
+    if (inUnsererBcherweltRef.current) {
+      inUnsererBcherweltRef.current.scrollIntoView({
+        block: "start",
+        behavior: "smooth",
+      });
     }
   }, []);
 
@@ -33,85 +60,101 @@ const Header = () => {
   };
 
   return (
-    <header className="auth-log container-fluid justify-content-center">
-      <nav className="row align-items-center justify-content-center">
-        <div className="col-auto logo2 d-flex align-items-center justify-content-center">
-          <div className="paradise-panel d-flex align-items-center">
-            <div className="d1">D</div>
-            <div className="c1">C</div>
-            <a className="paradies1">Paradies</a>
+    <>
+      <header className="auth-log container-fluid justify-content-center">
+        <nav className="row align-items-center justify-content-center">
+          <div className="col-auto logo2 d-flex align-items-center justify-content-center">
+            <div className="paradise-panel d-flex align-items-center">
+              <div className="d1">D</div>
+              <div className="c1">C</div>
+              <a className="paradies1">Paradies</a>
+            </div>
+          </div>
+          <div className="burger-menu" onClick={toggleMenu}>
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </nav>
+        <div
+          className={`row justify-content-center main-reading-pomodoro ${
+            menuActive ? "menu-active" : ""
+          }`}
+        >
+          <div className="col-auto main-reading-pomodoro-labels">
+            <Link href="/" className="hauptschlich2 btn">
+              Hauptsächlich
+            </Link>
+          </div>
+          <div
+            className="col-auto main-reading-pomodoro-labels"
+            onClick={onMainReadingPomodoroLabels1Click}
+          >
+            <Link href="/" className="hauptschlich2 btn">
+              Lektüre
+            </Link>
+          </div>
+          <div
+            className="col-auto main-reading-pomodoro-labels"
+            onClick={onMainReadingPomodoroLabelsClick}
+          >
+            <Link
+              className="hauptschlich2 btn"
+              href={`/pomodoro`}
+            >{`pomodoro `}</Link>
+          </div>
+
+          <div className="col-auto component-41">
+            <Button
+              variant="outlined"
+              className="hauptschlich2 btn dropdown-toggle"
+              style={{ color: "black", borderColor: "black" }}
+              onClick={handleDropdownClick}
+            >
+              Kategorie
+            </Button>
+            <Menu
+              anchorEl={anchorEl}
+              open={Boolean(anchorEl)}
+              onClose={handleDropdownClose}
+            >
+              <MenuItem onClick={handleDropdownClose}>Abschnitte</MenuItem>
+              <MenuItem onClick={handleDropdownClose}>Abschnitte</MenuItem>
+              <MenuItem onClick={handleDropdownClose}>Abschnitte</MenuItem>
+              <MenuItem onClick={handleDropdownClose}>Abschnitte</MenuItem>
+              <MenuItem onClick={handleDropdownClose}>Abschnitte</MenuItem>
+            </Menu>
           </div>
         </div>
-        <div className="burger-menu" onClick={toggleMenu}>
-          <div></div>
-          <div></div>
-          <div></div>
-        </div>
-      </nav>
-      <div
-        className={`row justify-content-center main-reading-pomodoro ${
-          menuActive ? "menu-active" : ""
-        }`}
-      >
-        <div className="col-auto main-reading-pomodoro-labels">
-          <button className="hauptschlich2 btn">Hauptsächlich</button>
-        </div>
-        <div
-          className="col-auto main-reading-pomodoro-labels"
-          onClick={onMainReadingPomodoroLabels1Click}
-        >
-          <button className="hauptschlich2 btn">Lektüre</button>
-        </div>
-        <div
-          className="col-auto main-reading-pomodoro-labels"
-          onClick={onMainReadingPomodoroLabelsClick}
-        >
-          <button className="hauptschlich2 btn">{`pomodoro `}</button>
-        </div>
 
-        <div className="col-auto component-41">
-          <Button
-            variant="outlined"
-            className="hauptschlich2 btn dropdown-toggle"
-            style={{ color: "black", borderColor: "black" }}
-            onClick={handleDropdownClick}
-          >
-            Kategorie
-          </Button>
-          <Menu
-            anchorEl={anchorEl}
-            open={Boolean(anchorEl)}
-            onClose={handleDropdownClose}
-          >
-            <MenuItem onClick={handleDropdownClose}>Abschnitte</MenuItem>
-            <MenuItem onClick={handleDropdownClose}>Abschnitte</MenuItem>
-            <MenuItem onClick={handleDropdownClose}>Abschnitte</MenuItem>
-            <MenuItem onClick={handleDropdownClose}>Abschnitte</MenuItem>
-            <MenuItem onClick={handleDropdownClose}>Abschnitte</MenuItem>
-          </Menu>
-        </div>
-      </div>
-
-      <div className="row avatar-fav align-items-center">
-        <div
-          className="col-auto component-21 d-flex align-items-center"
-          style={{ cursor: "pointer" }}
-        >
-          <li className="favorit2">Favorit</li>
-          <div className="fav8">
-            <img className="vector-icon14" alt="" src="/vector.svg" />
-          </div>
-        </div>
-        <div className="col-auto">
-          <img
-            className="avtar-icon1"
+        <div className="row avatar-fav align-items-center">
+          <div
+            className="col-auto component-21 d-flex align-items-center"
             style={{ cursor: "pointer" }}
-            alt=""
-            src="/avtar@2x.png"
-          />
+            onClick={toggleDrawer(true)} // Öffnet den Drawer
+          >
+            <li className="favorit2">Favorit</li>
+            <div className="fav8">
+              <img className="vector-icon14" alt="" src="/vector.svg" />
+            </div>
+          </div>
+          <div className="col-auto">
+            <ProfileMenu />
+          </div>
         </div>
-      </div>
-    </header>
+        <ToggleSwitches onToggle={handleToggle} />
+      </header>
+
+      <Drawer anchor="right" open={drawerOpen} onClose={toggleDrawer(false)}>
+        <div
+          role="presentation"
+          onClick={toggleDrawer(false)}
+          onKeyDown={toggleDrawer(false)}
+        >
+          <h2>Favorite</h2>
+        </div>
+      </Drawer>
+    </>
   );
 };
 

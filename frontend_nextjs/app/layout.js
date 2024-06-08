@@ -1,6 +1,9 @@
 import { Inter } from "next/font/google";
 import "bootstrap/dist/css/bootstrap.min.css";
-import "../styles/globals.css";
+import "../styles/global.css";
+import Header from "@/components/header";
+import Body from "@/components/body";
+import { DeleteModeProvider } from "@/components/DeleteModeContext"; // Passe den Pfad an
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -12,7 +15,12 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className={inter.className}>{children}</body>
+      <body className={inter.className} style={{ backgroundColor: "#fffab6" }}>
+        <DeleteModeProvider>
+          <Header />
+          {children}
+        </DeleteModeProvider>
+      </body>
     </html>
   );
 }

@@ -35,7 +35,7 @@ router.post("/add-comic", async (req, res) => {
     const pdfPath = path.resolve(__dirname, "../public/pdfs", pdf_url);
     const outputFolder = path.resolve(
       __dirname,
-      "../public/images",
+      "../public/images/content",
       comicId.toString()
     );
 
@@ -99,7 +99,6 @@ router.put("/edit-comic/:id", async (req, res) => {
   }
 });
 
-// Route to delete a comic
 router.delete("/delete-comic/:id", async (req, res) => {
   const { id } = req.params;
   try {
@@ -111,13 +110,16 @@ router.delete("/delete-comic/:id", async (req, res) => {
       return res.status(404).json({ error: "Comic not found" });
     }
 
-    // Delete the associated images
+    // Delete the associated images if the folder exists
     const outputFolder = path.resolve(
       __dirname,
-      "../public/images",
+      "../public/images/content",
       id.toString()
     );
-    fs.rmSync(outputFolder, { recursive: true, force: true });
+
+    if (fs.existsSync(outputFolder)) {
+      fs.rmSync(outputFolder, { recursive: true, force: true });
+    }
 
     res.status(200).json({ message: "Comic deleted successfully" });
   } catch (err) {

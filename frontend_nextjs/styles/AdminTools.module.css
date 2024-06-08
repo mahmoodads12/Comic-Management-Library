@@ -21,6 +21,10 @@
   font-size: 1rem;
 }
 
+.input_delete {
+  border-radius: 1%;
+}
+
 .button {
   padding: 0.75rem;
   font-size: 1rem;

@@ -1,7 +1,7 @@
 "use client";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
+import { Button, Snackbar } from "@mui/material";
 import "./book.css";
-
 const Book = ({
   booksPoster,
   propLeft,
@@ -11,9 +11,15 @@ const Book = ({
   propPadding2,
   onClick,
   comicId,
+  deleteMode,
   isFavorite,
   handleToggleFavorite,
+  qrCodeOnClick,
+  comicName,
 }) => {
+  const [open, setOpen] = useState(false);
+  const [snackbarMessage, setSnackbarMessage] = useState("");
+
   const bookComponentsStyle = useMemo(() => {
     return {
       left: propLeft,
@@ -34,9 +40,21 @@ const Book = ({
     };
   }, [propPadding2]);
 
+  const handleClick = (message) => {
+    setSnackbarMessage(message);
+    setOpen(true);
+  };
+
+  const handleClose = (event, reason) => {
+    if (reason === "clickaway") {
+      return;
+    }
+    setOpen(false);
+  };
+
   return (
     <div className="book-components" style={bookComponentsStyle}>
-      <div className="book7 row">
+      <div className="book7 row" style={{ cursor: "pointer" }}>
         <div className="col-md-4">
           <img
             className="books-poster-icon7"
@@ -46,7 +64,7 @@ const Book = ({
             onClick={onClick} // Funktion für das Klicken auf das Bild
           />
         </div>
-        <div className="fav-components-wrapper col-md-8">
+        <div className="fav-components-wrapper">
           <div className="fav-components">
             <div className="fav-wrapper2" style={frameDiv2Style}>
               <div
@@ -54,6 +72,11 @@ const Book = ({
                 onClick={(e) => {
                   e.stopPropagation(); // Verhindert das Klicken auf das Bild
                   handleToggleFavorite(comicId);
+                  handleClick(
+                    isFavorite
+                      ? `${comicName} Comic entfernt`
+                      : `${comicName} Comic hinzugefügt`
+                  ); // Öffnet das Snackbar
                 }} // Funktion für das Klicken auf das Herz
               >
                 <img
@@ -63,18 +86,31 @@ const Book = ({
                 />
               </div>
             </div>
+
             <div className="qr-code7">
               <img
                 className="linear-security-qr-code7"
                 loading="lazy"
                 alt=""
                 src="/linear--security--qr-code.svg"
+                onClick={qrCodeOnClick}
               />
             </div>
           </div>
         </div>
+        {deleteMode && (
+          <div className="delete-icon-wrapper">
+            <img className="delete-icon" alt="" src="delete.svg" />
+          </div>
+        )}
       </div>
       <div className="title-panel" style={titlePanelStyle}></div>
+      <Snackbar
+        open={open}
+        autoHideDuration={6000}
+        onClose={handleClose}
+        message={snackbarMessage}
+      />
     </div>
   );
 };

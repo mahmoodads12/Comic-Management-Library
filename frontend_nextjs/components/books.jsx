@@ -1,9 +1,11 @@
-"use client";
+import React, { useContext, useState, useEffect } from "react";
 import axios from "axios";
-import { useState, useEffect } from "react";
 import Book from "./book";
 import "./books.css";
-import ComicViewer from "./ComicViewer"; // Importieren Sie die ComicViewer-Komponente
+import ComicViewer from "./ComicViewer";
+import FavoriteBooks from "./FavoriteBooks"; // Importiere die FavoriteBooks-Komponente
+import { DeleteModeContext } from "@/components/DeleteModeContext"; // Passe den Pfad an
+import { Drawer } from "@mui/material";
 
 const Books = () => {
   const [comics, setComics] = useState([]);
@@ -12,6 +14,8 @@ const Books = () => {
   const [isAnimating, setIsAnimating] = useState({});
   const [numberOfComics, setNumberOfComics] = useState(0);
   const [showAll, setShowAll] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false); // Zustand für Drawer
+  const { deleteMode } = useContext(DeleteModeContext); // Verwende den Context
 
   useEffect(() => {
     const storedFavorites = JSON.parse(localStorage.getItem("favorites")) || [];
@@ -32,6 +36,23 @@ const Books = () => {
 
     fetchComics();
   }, []);
+
+  const deleteComic = async (comicId) => {
+    try {
+      await axios.delete(
+        `${process.env.NEXT_PUBLIC_API_URL}/admin/delete-comic/${comicId}`,
+        {
+          withCredentials: true,
+        }
+      );
+      console.log("Delete response:", response.data);
+      // Entferne den Comic aus dem Zustand nach erfolgreichem Löschen
+      setComics(comics.filter((comic) => comic.id !== comicId));
+      setNumberOfComics(numberOfComics - 1);
+    } catch (error) {
+      console.error("Error deleting comic:", error);
+    }
+  };
 
   const handleToggleFavorite = (comicId) => {
     setIsAnimating((prev) => ({ ...prev, [comicId]: true }));
@@ -63,8 +84,15 @@ const Books = () => {
     setShowAll(true);
   };
 
-  console.log(comics.length);
-  console.log("Anzahl Bücher: ", numberOfComics);
+  const toggleDrawer = (open) => (event) => {
+    if (
+      event.type === "keydown" &&
+      (event.key === "Tab" || event.key === "Shift")
+    ) {
+      return;
+    }
+    setDrawerOpen(open);
+  };
 
   return (
     <div className="list-content">
@@ -111,12 +139,24 @@ const Books = () => {
                   comicId={comic.id}
                   isFavorite={favorites.includes(comic.id)}
                   handleToggleFavorite={handleToggleFavorite}
+                  deleteMode={deleteMode} // deleteMode Prop hinzufügen
+                  comicName={comic.title}
                 />
                 <h2 className="book-title" style={{ paddingBottom: "10%" }}>
                   {comic.title}
                 </h2>
               </>
             )}
+            <div>
+              {deleteMode && (
+                <button
+                  onClick={() => deleteComic(comic.id)}
+                  className="btn btn-danger"
+                >
+                  Delete
+                </button>
+              )}
+            </div>
           </div>
         ))}
       </div>

@@ -4,6 +4,7 @@
   position: relative;
   object-fit: cover;
   flex-shrink: 0;
+  cursor: pointer;
 }
 .heart {
   width: 100%;
@@ -125,7 +126,7 @@
   display: flex;
   justify-content: flex-end;
   align-items: flex-end;
-  width: 90%;
+  width: 95% !important;
   height: 94%;
 }
 
@@ -135,4 +136,17 @@
 
 .book-qrcode {
   width: 90%;
+}
+.delete-icon-wrapper {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: 10px;
+}
+
+.delete-icon {
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  background-color: #dc3545;
 }

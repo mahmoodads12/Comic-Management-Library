@@ -12,7 +12,11 @@ const __dirname = dirname(__filename);
 // Route zum Abrufen der Comic-Bilder
 router.get("/comic-images/:comicId", async (req, res) => {
   const { comicId } = req.params;
-  const imagesDirectory = path.resolve(__dirname, "../public/images", comicId);
+  const imagesDirectory = path.resolve(
+    __dirname,
+    "../public/images/content",
+    comicId
+  );
 
   // Überprüfen, ob das Verzeichnis existiert
   if (!fs.existsSync(imagesDirectory)) {

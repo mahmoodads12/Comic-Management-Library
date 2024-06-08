@@ -240,7 +240,7 @@
 
 @media screen and (min-width: 1500px) {
   .image-container img {
-    width: 80%;
+    width: 100%;
   }
 }
 
