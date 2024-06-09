@@ -141,7 +141,7 @@
   justify-content: flex-start;
 }
 .signup {
-  width: 430px;
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -215,4 +215,7 @@
   .navigation {
     gap: var(--gap-3xl);
   }
+}
+.send-btn {
+  width: 100%;
 }

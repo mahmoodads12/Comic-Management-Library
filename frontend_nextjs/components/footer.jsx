@@ -2,13 +2,14 @@
 
 import NavFooter from "./nav-footer";
 import "./footer.css";
+import EmailInput from "./EmailInput";
 
 const Footer = () => {
   return (
     <footer className="footer1">
       <div className="footer-content1 container-fluid">
         <div className="signup row">
-          <div className="signup-container col-12 col-md-6 col-lg-4">
+          <div className="signup-container col-12 col-md-6 col-lg-4 mb-3 mb-md-0">
             <div className="signup-form">
               <h3 className="k-buchwelt2">
                 <span>K</span>
@@ -32,28 +33,7 @@ const Footer = () => {
                 </span>
               </div>
             </div>
-            <div className="email-input">
-              <div className="wrapper-input-container">
-                <input
-                  className="input-container"
-                  placeholder="Geben sie ihre E-Mail Adresse ein"
-                  type="email"
-                />
-                <img
-                  className="broken-messages-conversatio1"
-                  alt=""
-                  src="/broken--messages-conversation---mailbox.svg"
-                />
-                <button className="input-icon">
-                  <div className="input-icon-child" />
-                  <img
-                    className="broken-messages-conversatio2"
-                    alt=""
-                    src="/broken--messages-conversation---mailbox.svg"
-                  />
-                </button>
-              </div>
-            </div>
+            <EmailInput />
           </div>
           <div className="navigation col-12 col-md-6 col-lg-8">
             <div className="row">
