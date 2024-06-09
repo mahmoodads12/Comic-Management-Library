@@ -53,13 +53,10 @@ const ProfileMenu = () => {
             <Avatar
               alt="Profile"
               src="/avtar@2x.png"
-              className="mb-3"
-              style={{ width: "40%", height: "40%" }}
+              style={{ width: "35%", height: "35%" }}
             />
-            <span className="mb-1" style={{ fontSize: "1.3em" }}>
-              Zin Morad
-            </span>
-            <span className="mb-1" style={{ opacity: 0.3, fontSize: "0.8em" }}>
+            <span style={{ fontSize: "1.3em" }}>Zin Morad</span>
+            <span style={{ opacity: 0.3, fontSize: "0.8em" }}>
               Ex@gmail.com
             </span>
           </div>
@@ -69,7 +66,7 @@ const ProfileMenu = () => {
           onClick={handleDropdownClose}
           className=" d-flex justify-content-between"
         >
-          <span>Log out</span>
+          <span style={{ color: "red" }}>Abmelden</span>
           <span> 😭</span>
         </MenuItem>
       </Menu>
