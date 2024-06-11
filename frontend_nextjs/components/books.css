@@ -206,10 +206,11 @@
   max-width: 100%;
 }
 .list-content {
+  display: flex;
   width: 1334px;
   padding-top: 10%;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: center;
   justify-content: flex-start;
   padding: 0 var(--padding-xl) 0 0;
   gap: var(--gap-51xl-1);

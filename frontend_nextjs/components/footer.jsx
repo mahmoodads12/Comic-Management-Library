@@ -35,8 +35,8 @@ const Footer = () => {
             </div>
             <EmailInput />
           </div>
-          <div className="navigation col-12 col-md-6 col-lg-8">
-            <div className="row">
+          <div className="navigation col-12 col-md-6 col-lg-8 d-flex justify-content-end">
+            <div className="row w-100">
               <div className="col-12 col-md-4">
                 <NavFooter
                   hauptschlich="Hauptsächlich"
@@ -59,7 +59,7 @@ const Footer = () => {
                 <NavFooter
                   hauptschlich="Facebook"
                   lektre="Instagram"
-                  favorit="Das YouTube"
+                  favorit="YouTube"
                   navigationItemsWidth="189px"
                   propMinWidth1="74px"
                   propMinWidth2="80px"

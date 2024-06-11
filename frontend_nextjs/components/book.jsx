@@ -1,7 +1,9 @@
 "use client";
 import { useMemo, useState } from "react";
-import { Button, Snackbar } from "@mui/material";
+import { Snackbar } from "@mui/material";
 import "./book.css";
+import QRCode from "./QRCode";
+
 const Book = ({
   booksPoster,
   propLeft,
@@ -14,11 +16,11 @@ const Book = ({
   deleteMode,
   isFavorite,
   handleToggleFavorite,
-  qrCodeOnClick,
   comicName,
 }) => {
   const [open, setOpen] = useState(false);
   const [snackbarMessage, setSnackbarMessage] = useState("");
+  const [isQRCodeHovered, setIsQRCodeHovered] = useState(false); // State to manage QR code hover
 
   const bookComponentsStyle = useMemo(() => {
     return {
@@ -54,14 +56,15 @@ const Book = ({
 
   return (
     <div className="book-components" style={bookComponentsStyle}>
-      <div className="book7 row" style={{ cursor: "pointer" }}>
+      <div className="book7 row">
         <div className="col-md-4">
           <img
             className="books-poster-icon7"
             loading="lazy"
             alt=""
             src={booksPoster}
-            onClick={onClick} // Funktion für das Klicken auf das Bild
+            onClick={onClick}
+            style={{ cursor: "pointer" }}
           />
         </div>
         <div className="fav-components-wrapper">
@@ -70,14 +73,15 @@ const Book = ({
               <div
                 className={isFavorite ? "fav10" : "fav9"}
                 onClick={(e) => {
-                  e.stopPropagation(); // Verhindert das Klicken auf das Bild
+                  e.stopPropagation();
                   handleToggleFavorite(comicId);
                   handleClick(
                     isFavorite
                       ? `${comicName} Comic entfernt`
                       : `${comicName} Comic hinzugefügt`
-                  ); // Öffnet das Snackbar
-                }} // Funktion für das Klicken auf das Herz
+                  );
+                }}
+                style={{ cursor: "pointer" }}
               >
                 <img
                   className={isFavorite ? "heart" : "vector-icon21"}
@@ -87,14 +91,27 @@ const Book = ({
               </div>
             </div>
 
-            <div className="qr-code7">
+            <div
+              className="qr-code7"
+              onMouseEnter={() => setIsQRCodeHovered(true)}
+              onMouseLeave={() => setIsQRCodeHovered(false)}
+              style={{ cursor: "pointer", position: "relative" }}
+            >
               <img
                 className="linear-security-qr-code7"
                 loading="lazy"
                 alt=""
                 src="/linear--security--qr-code.svg"
-                onClick={qrCodeOnClick}
               />
+              {isQRCodeHovered && (
+                <div className="qr-code-display">
+                  <QRCode
+                    bookTitle={comicName}
+                    bookCover={booksPoster}
+                    qrCodeSrc="/qrcode.png" // Replace with actual QR code image source
+                  />
+                </div>
+              )}
             </div>
           </div>
         </div>

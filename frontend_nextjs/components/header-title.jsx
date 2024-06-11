@@ -20,6 +20,8 @@ if (typeof window !== "undefined") {
 const HeaderTitle = ({ willkommenTextRef }) => {
   const [searchType, setSearchType] = useState("title");
   const [searchQuery, setSearchQuery] = useState("");
+  const [isSearched, setIsSearched] = useState(null);
+
   const [comics, setComics] = useState([]);
 
   const handleSearchTypeChange = (type) => {
@@ -28,6 +30,7 @@ const HeaderTitle = ({ willkommenTextRef }) => {
 
   const handleSearch = async () => {
     try {
+      setIsSearched(true);
       const response = await axios.get(
         `${process.env.NEXT_PUBLIC_API_URL}/search`,
         {
@@ -102,30 +105,33 @@ const HeaderTitle = ({ willkommenTextRef }) => {
               Suchen
             </button>
           </div>
-
-          <div className="comics-list">
-            {comics.length > 0 ? (
-              comics.map((comic) => (
-                <div key={comic.id} className="comic-item">
-                  <h3>{comic.title}</h3>
-                  <p>Author: {comic.author}</p>
-                  <p>Category: {comic.category}</p>
-                  <p>{comic.description}</p>
-                  <img src={comic.img_url} alt={comic.title} />
-                  <a
-                    href={comic.pdf_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Read
-                  </a>
-                  <p>Published Date: {comic.published_date}</p>
-                </div>
-              ))
-            ) : (
-              <p>No comics found</p>
-            )}
-          </div>
+          {isSearched ? (
+            <div className="comics-list">
+              {comics.length > 0 ? (
+                comics.map((comic) => (
+                  <div key={comic.id} className="comic-item">
+                    <h3>{comic.title}</h3>
+                    <p>Author: {comic.author}</p>
+                    <p>Category: {comic.category}</p>
+                    <p>{comic.description}</p>
+                    <img src={comic.img_url} alt={comic.title} />
+                    <a
+                      href={comic.pdf_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Read
+                    </a>
+                    <p>Published Date: {comic.published_date}</p>
+                  </div>
+                ))
+              ) : (
+                <p>No comics found</p>
+              )}
+            </div>
+          ) : (
+            <></>
+          )}
 
           <div className="image-content col-12 col-lg-6">
             <img

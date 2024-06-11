@@ -67,7 +67,9 @@ const Header = () => {
             <div className="paradise-panel d-flex align-items-center">
               <div className="d1">D</div>
               <div className="c1">C</div>
-              <a className="paradies1">Paradies</a>
+              <Link href="/" className="paradies1">
+                Paradies
+              </Link>
             </div>
           </div>
           <div className="burger-menu" onClick={toggleMenu}>

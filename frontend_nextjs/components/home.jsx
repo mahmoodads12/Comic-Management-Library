@@ -10,7 +10,7 @@ const Footer = dynamic(() => import("./footer"), { ssr: false });
 const Home = () => {
   return (
     <div className="home2 container-fluid">
-      <section className="structure ">
+      <section className="structure">
         <div className="col-12">
           <HeaderTitle />
         </div>
@@ -19,7 +19,7 @@ const Home = () => {
         <img className="home-child col-12" alt="" src="/vector-14.svg" />
       </div>
       <section className="lines-group row">
-        <a className="lines col-12" />
+        <div className="lines col-12" />
       </section>
       <div className="row">
         <div className="col-12"></div>
@@ -28,12 +28,11 @@ const Home = () => {
       <section className="vector-parent row">
         <div className="col-12 position-relative">
           <div className="frame-container">
-            {" "}
             <div className="ellipse-container">
               <div className="frame-child19" />
               <img className="group-icon9" alt="" src="/group-5@2x.png" />
             </div>
-            <img className="frame-child16 " alt="" src="/vector-15.svg" />
+            <img className="frame-child16" alt="" src="/vector-15.svg" />
             <img
               className="frame-child17 lazyload"
               alt=""
@@ -53,8 +52,10 @@ const Home = () => {
         </div>
       </section>
       <section className="book-list row">
-        <div className="col-12">
+        <div className="col-12 d-flex justify-content-center">
           <Books />
+        </div>
+        <div className="col-12">
           <MostView />
         </div>
       </section>

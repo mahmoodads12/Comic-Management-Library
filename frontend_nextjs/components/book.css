@@ -71,6 +71,10 @@
   padding: var(--padding-xs-9);
   box-sizing: border-box;
   cursor: pointer;
+  position: relative;
+}
+.qr-code7:hover .linear-security-qr-code7 {
+  display: block;
 }
 .fav-components {
   display: flex;
