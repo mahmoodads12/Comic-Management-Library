@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useCallback, useContext, useRef } from "react";
 import "./header.css";
-import { Button, Menu, MenuItem, InputBase, Drawer } from "@mui/material";
+import { Button, Menu, MenuItem, Drawer } from "@mui/material";
 import Link from "next/link";
 import ToggleSwitches from "./ToggleSwitches";
 import Books from "./books";

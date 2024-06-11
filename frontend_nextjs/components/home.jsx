@@ -1,11 +1,12 @@
 "use client";
-import Header from "./header";
-import HeaderTitle from "./header-title";
-import Body from "./body";
-import Books from "./books";
-import MostView from "./most-view";
-import Footer from "./footer";
+import dynamic from "next/dynamic";
 import "./home.css";
+
+// Dynamic imports for client-side components
+const HeaderTitle = dynamic(() => import("./header-title"), { ssr: false });
+const Books = dynamic(() => import("./books"), { ssr: false });
+const MostView = dynamic(() => import("./most-view"), { ssr: false });
+const Footer = dynamic(() => import("./footer"), { ssr: false });
 const Home = () => {
   return (
     <div className="home2 container-fluid">
@@ -26,7 +27,7 @@ const Home = () => {
 
       <section className="vector-parent row">
         <div className="col-12 position-relative">
-          <div class="frame-container">
+          <div className="frame-container">
             {" "}
             <div className="ellipse-container">
               <div className="frame-child19" />

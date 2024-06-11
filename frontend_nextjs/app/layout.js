@@ -1,9 +1,11 @@
+import dynamic from "next/dynamic";
 import { Inter } from "next/font/google";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "../styles/global.css";
-import Header from "@/components/header";
-import Body from "@/components/body";
-import { DeleteModeProvider } from "@/components/DeleteModeContext"; // Passe den Pfad an
+import { DeleteModeProvider } from "@/components/DeleteModeContext";
+
+// Dynamic import for client-side components
+const Header = dynamic(() => import("@/components/header"), { ssr: false });
 
 const inter = Inter({ subsets: ["latin"] });
 

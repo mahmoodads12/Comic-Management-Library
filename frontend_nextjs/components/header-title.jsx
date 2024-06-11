@@ -1,35 +1,31 @@
+// components/HeaderTitle.jsx
+
 "use client";
 
-import { useState, useCallback, useEffect } from "react";
+import { useState, useEffect } from "react";
 import $ from "jquery";
 import axios from "axios";
-window.$ = $;
-window.jQuery = $;
-
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap/dist/js/bootstrap.bundle.min.js";
 import "@fortawesome/fontawesome-free/css/all.min.css";
-
 import "./header-title.css";
+import StarButton from "./StarButton";
+
+// Ensure jQuery is only available on the client side
+if (typeof window !== "undefined") {
+  window.$ = $;
+  window.jQuery = $;
+}
 
 const HeaderTitle = ({ willkommenTextRef }) => {
   const [searchType, setSearchType] = useState("title");
   const [searchQuery, setSearchQuery] = useState("");
   const [comics, setComics] = useState([]);
 
-  const onFrameButtonClick = useCallback(() => {
-    if (typeof window !== "undefined") {
-      const anchor = document.querySelector(
-        "[data-scroll-to='willkommenText']"
-      );
-      if (anchor) {
-        anchor.scrollIntoView({ block: "start", behavior: "smooth" });
-      }
-    }
-  }, []);
   const handleSearchTypeChange = (type) => {
     setSearchType(type);
   };
+
   const handleSearch = async () => {
     try {
       const response = await axios.get(
@@ -45,18 +41,6 @@ const HeaderTitle = ({ willkommenTextRef }) => {
       console.error("Error fetching comics:", error);
     }
   };
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      const script = document.createElement("script");
-      script.src =
-        "https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js";
-      script.async = true;
-      document.body.appendChild(script);
-      return () => {
-        document.body.removeChild(script);
-      };
-    }
-  }, []);
 
   return (
     <>
@@ -186,16 +170,8 @@ const HeaderTitle = ({ willkommenTextRef }) => {
               </div>
             </div>
           </div>
-          <div className="inner-image-inner col-12">
-            <button
-              className="button-content-parent"
-              onClick={onFrameButtonClick}
-            >
-              <div className="button-content">
-                <a className="entdecken1">Entdecken</a>
-              </div>
-              <img className="empty-icon" alt="" src="/frame-1.svg" />
-            </button>
+          <div>
+            <StarButton />
           </div>
         </div>
       </div>

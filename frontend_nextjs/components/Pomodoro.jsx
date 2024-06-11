@@ -101,16 +101,6 @@ const Pomodoro = () => {
         paddingTop: "20px",
       }}
     >
-      <Row className="justify-content-center">
-        <Col xs="auto">
-          <img
-            src="/logo.png"
-            alt="Logo"
-            className="img-fluid"
-            style={{ maxHeight: "50px" }}
-          />
-        </Col>
-      </Row>
       <Row className="justify-content-center mt-3">
         <Col xs="auto">
           <Button
@@ -212,7 +202,11 @@ const Pomodoro = () => {
 
       <Modal show={showModal} onHide={handleCloseModal} centered>
         <Modal.Header closeButton>
-          <Modal.Title>Task hinzufügen</Modal.Title>
+          <Modal.Title style={{ marginLeft: "38%;" }}>
+            <div className="d-flex justify-content-center">
+              <img src="Rainbow.png" />
+            </div>
+          </Modal.Title>
         </Modal.Header>
         <Modal.Body>
           <Form.Group>

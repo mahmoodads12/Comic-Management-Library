@@ -278,9 +278,10 @@
 }
 
 .input-group {
-  width: 75%;
+  width: 75% !important;
   align-self: center;
 }
 .input-group input {
   background-color: #ffdb65;
 }
+/*background-color: var(--color-gold-300);*/

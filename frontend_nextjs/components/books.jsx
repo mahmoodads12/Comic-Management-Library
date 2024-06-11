@@ -105,7 +105,11 @@ const Books = () => {
             src="/group-35.svg"
           />
           <div className="willkommen-container">
-            <h1 className="willkommen1" data-scroll-to="willkommenText">
+            <h1
+              id="willkommen"
+              className="willkommen1"
+              data-scroll-to="willkommenText"
+            >
               Willkommen
             </h1>
           </div>

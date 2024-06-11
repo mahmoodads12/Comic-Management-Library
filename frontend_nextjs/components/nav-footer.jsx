@@ -85,7 +85,7 @@ const NavFooter = ({
         }}
       >
         <InputLabel color="primary">Seiten</InputLabel>
-        <Select color="primary" label="Seiten" disableUnderline displayEmpty>
+        <Select color="primary" label="Seiten" displayEmpty>
           <MenuItem value="Seiten">Seiten</MenuItem>
         </Select>
         <FormHelperText />
