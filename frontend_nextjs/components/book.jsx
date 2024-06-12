@@ -67,54 +67,59 @@ const Book = ({
             style={{ cursor: "pointer" }}
           />
         </div>
-        <div className="fav-components-wrapper">
-          <div className="fav-components">
-            <div className="fav-wrapper2" style={frameDiv2Style}>
-              <div
-                className={isFavorite ? "fav10" : "fav9"}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handleToggleFavorite(comicId);
-                  handleClick(
-                    isFavorite
-                      ? `${comicName} Comic entfernt`
-                      : `${comicName} Comic hinzugefügt`
-                  );
-                }}
-                style={{ cursor: "pointer" }}
-              >
-                <img
-                  className={isFavorite ? "heart" : "vector-icon21"}
-                  alt=""
-                  src={isFavorite ? "/heart1.png" : "/vector-8.svg"}
-                />
-              </div>
-            </div>
-
-            <div
-              className="qr-code7"
-              onMouseEnter={() => setIsQRCodeHovered(true)}
-              onMouseLeave={() => setIsQRCodeHovered(false)}
-              style={{ cursor: "pointer", position: "relative" }}
-            >
-              <img
-                className="linear-security-qr-code7"
-                loading="lazy"
-                alt=""
-                src="/linear--security--qr-code.svg"
-              />
-              {isQRCodeHovered && (
-                <div className="qr-code-display">
-                  <QRCode
-                    bookTitle={comicName}
-                    bookCover={booksPoster}
-                    qrCodeSrc="/qrcode.png" // Replace with actual QR code image source
+        {isFavorite != null ? (
+          <div className="fav-components-wrapper">
+            <div className="fav-components">
+              <div className="fav-wrapper2" style={frameDiv2Style}>
+                <div
+                  className={isFavorite ? "fav10" : "fav9"}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleToggleFavorite(comicId);
+                    handleClick(
+                      isFavorite
+                        ? `${comicName} Comic entfernt`
+                        : `${comicName} Comic hinzugefügt`
+                    );
+                  }}
+                  style={{ cursor: "pointer" }}
+                >
+                  <img
+                    className={isFavorite ? "heart" : "vector-icon21"}
+                    alt=""
+                    src={isFavorite ? "/heart1.png" : "/vector-8.svg"}
                   />
                 </div>
-              )}
+              </div>
+
+              <div
+                className="qr-code7"
+                onMouseEnter={() => setIsQRCodeHovered(true)}
+                onMouseLeave={() => setIsQRCodeHovered(false)}
+                style={{ cursor: "pointer", position: "relative" }}
+              >
+                <img
+                  className="linear-security-qr-code7"
+                  loading="lazy"
+                  alt=""
+                  src="/linear--security--qr-code.svg"
+                />
+                {isQRCodeHovered && (
+                  <div className="qr-code-display">
+                    <QRCode
+                      bookTitle={comicName}
+                      bookCover={booksPoster}
+                      qrCodeSrc="/qrcode.png" // Replace with actual QR code image source
+                    />
+                  </div>
+                )}
+              </div>
             </div>
           </div>
-        </div>
+        ) : (
+          <></>
+        )}
+
         {deleteMode && (
           <div className="delete-icon-wrapper">
             <img className="delete-icon" alt="" src="delete.svg" />

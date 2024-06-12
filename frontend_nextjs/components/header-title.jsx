@@ -10,6 +10,10 @@ import "bootstrap/dist/js/bootstrap.bundle.min.js";
 import "@fortawesome/fontawesome-free/css/all.min.css";
 import "./header-title.css";
 import StarButton from "./StarButton";
+import Book from "./book";
+import Slider from "react-slick";
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
 
 // Ensure jQuery is only available on the client side
 if (typeof window !== "undefined") {
@@ -17,11 +21,50 @@ if (typeof window !== "undefined") {
   window.jQuery = $;
 }
 
+const CustomNextArrow = (props) => {
+  const { className, style, onClick } = props;
+  return (
+    <div
+      className={className}
+      style={{
+        ...style,
+        display: "block",
+        color: "#6CCCFF",
+        fontSize: "30px",
+        right: "10px", // adjust position if needed
+        zIndex: 1, // ensure the arrow is above other content
+      }}
+      onClick={onClick}
+    >
+      <i className="fas fa-chevron-right" />
+    </div>
+  );
+};
+
+const CustomPrevArrow = (props) => {
+  const { className, style, onClick } = props;
+  return (
+    <div
+      className={className}
+      style={{
+        ...style,
+        display: "block",
+        color: "#6CCCFF",
+        fontSize: "30px",
+        left: "10px", // adjust position if needed
+        zIndex: 1, // ensure the arrow is above other content
+      }}
+      onClick={onClick}
+    >
+      <i className="fas fa-chevron-left" />
+    </div>
+  );
+};
+
 const HeaderTitle = ({ willkommenTextRef }) => {
   const [searchType, setSearchType] = useState("title");
   const [searchQuery, setSearchQuery] = useState("");
   const [isSearched, setIsSearched] = useState(null);
-
   const [comics, setComics] = useState([]);
 
   const handleSearchTypeChange = (type) => {
@@ -45,10 +88,45 @@ const HeaderTitle = ({ willkommenTextRef }) => {
     }
   };
 
+  const settings = {
+    dots: true,
+    infinite: false,
+    speed: 500,
+    slidesToShow: 4,
+    slidesToScroll: 1,
+    nextArrow: <CustomNextArrow />,
+    prevArrow: <CustomPrevArrow />,
+    responsive: [
+      {
+        breakpoint: 1024,
+        settings: {
+          slidesToShow: 3,
+          slidesToScroll: 1,
+          infinite: true,
+          dots: true,
+        },
+      },
+      {
+        breakpoint: 600,
+        settings: {
+          slidesToShow: 2,
+          slidesToScroll: 1,
+        },
+      },
+      {
+        breakpoint: 480,
+        settings: {
+          slidesToShow: 1,
+          slidesToScroll: 1,
+        },
+      },
+    ],
+  };
+
   return (
     <>
       <div className="image-panel container-fluid">
-        <div className="inner-image row">
+        <div className="inner-image row justify-content-center">
           <div className="input-group mb-3">
             <input
               type="text"
@@ -68,37 +146,37 @@ const HeaderTitle = ({ willkommenTextRef }) => {
             </button>
             <ul className="dropdown-menu dropdown-menu-end text-center">
               <li>
-                <a
+                <div
                   className="dropdown-item"
-                  href="#"
+                  style={{ cursor: "pointer" }}
                   onClick={() => handleSearchTypeChange("title")}
                 >
                   Name
-                </a>
+                </div>
               </li>
               <li>
                 <hr className="dropdown-divider" />
               </li>
               <li>
-                <a
+                <div
                   className="dropdown-item"
-                  href="#"
+                  style={{ cursor: "pointer" }}
                   onClick={() => handleSearchTypeChange("author")}
                 >
-                  Author
-                </a>
+                  Autor
+                </div>
               </li>
               <li>
                 <hr className="dropdown-divider" />
               </li>
               <li>
-                <a
+                <div
                   className="dropdown-item"
-                  href="#"
+                  style={{ cursor: "pointer" }}
                   onClick={() => handleSearchTypeChange("category")}
                 >
                   Kategorie
-                </a>
+                </div>
               </li>
             </ul>
             <button className="btn btn-primary" onClick={handleSearch}>
@@ -106,25 +184,30 @@ const HeaderTitle = ({ willkommenTextRef }) => {
             </button>
           </div>
           {isSearched ? (
-            <div className="comics-list">
+            <div className="comics-list w-100">
               {comics.length > 0 ? (
-                comics.map((comic) => (
-                  <div key={comic.id} className="comic-item">
-                    <h3>{comic.title}</h3>
-                    <p>Author: {comic.author}</p>
-                    <p>Category: {comic.category}</p>
-                    <p>{comic.description}</p>
-                    <img src={comic.img_url} alt={comic.title} />
-                    <a
-                      href={comic.pdf_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                <Slider {...settings}>
+                  {comics.map((comic) => (
+                    <div
+                      key={comic.id}
+                      className="d-flex flex-column align-items-center"
                     >
-                      Read
-                    </a>
-                    <p>Published Date: {comic.published_date}</p>
-                  </div>
-                ))
+                      <Book
+                        booksPoster={`${process.env.NEXT_PUBLIC_API_URL}/public/images/${comic.img_url}`}
+                        propLeft="0px"
+                        propTop="0px"
+                        propPadding="0px"
+                        propPadding1="0px"
+                        propPadding2="0px"
+                        comicId={comic.id}
+                        comicName={comic.title}
+                      />
+                      <div className="mt-2" style={{ fontSize: "35px" }}>
+                        {comic.title}
+                      </div>
+                    </div>
+                  ))}
+                </Slider>
               ) : (
                 <p>No comics found</p>
               )}
