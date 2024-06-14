@@ -5,7 +5,16 @@ import { FormControl, useFormControlContext } from "@mui/base/FormControl";
 import { Input, inputClasses } from "@mui/base/Input";
 import { styled } from "@mui/system";
 import clsx from "clsx";
-import { Container, Grid, Box, Typography, Button } from "@mui/material";
+import { useDropzone } from "react-dropzone";
+import {
+  Container,
+  Grid,
+  Box,
+  Typography,
+  Button,
+  CircularProgress,
+} from "@mui/material";
+import CustomizedProgressBars from "@/components/Spinner";
 
 const AdminTools = () => {
   const [form, setForm] = useState({
@@ -13,9 +22,10 @@ const AdminTools = () => {
     author: "",
     category: "",
     description: "",
-    img_url: "",
-    pdf_url: "",
   });
+  const [imgFile, setImgFile] = useState(null);
+  const [pdfFile, setPdfFile] = useState(null);
+  const [spinner, setSpinner] = useState(false);
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -23,18 +33,41 @@ const AdminTools = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const currentDate = new Date().toISOString().split("T")[0]; // Get current date in YYYY-MM-DD format
-    const formData = { ...form, published_date: currentDate };
+    const currentDate = new Date().toISOString().split("T")[0]; // Aktuelles Datum im YYYY-MM-DD-Format erhalten
+    const formData = new FormData();
+    formData.append("title", form.title);
+    formData.append("author", form.author);
+    formData.append("category", form.category);
+    formData.append("description", form.description);
+    formData.append("published_date", currentDate);
+    formData.append("img_file", imgFile);
+    formData.append("pdf_file", pdfFile);
 
     try {
+      setSpinner(true);
       await axios.post(
         `${process.env.NEXT_PUBLIC_API_URL}/admin/add-comic`,
-        formData
+        formData,
+        {
+          headers: {
+            "Content-Type": "multipart/form-data",
+          },
+        }
       );
-      alert("Comic added successfully");
+      alert("Comic erfolgreich hinzugefügt");
+      setSpinner(false);
     } catch (error) {
-      console.error("Error adding comic:", error);
+      console.error("Fehler beim Hinzufügen des Comics:", error);
+      setSpinner(false); // Sicherstellen, dass der Spinner bei einem Fehler stoppt
     }
+  };
+
+  const handleDropImg = (acceptedFiles) => {
+    setImgFile(acceptedFiles[0]);
+  };
+
+  const handleDropPdf = (acceptedFiles) => {
+    setPdfFile(acceptedFiles[0]);
   };
 
   return (
@@ -47,81 +80,69 @@ const AdminTools = () => {
         justifyContent="start"
       >
         <Typography style={{ color: "#0C1421" }} variant="h4" gutterBottom>
-          Add New Comic 😊
+          Neues Comic hinzufügen 😊
         </Typography>
         <p style={{ color: "#82878F" }}> Gib dein neues Comic Buch ein</p>
         <form onSubmit={handleSubmit}>
           <Grid container spacing={2}>
             <Grid item xs={12}>
               <FormControl>
-                <Label>Title</Label>
+                <Label>Titel</Label>
                 <StyledInput
                   name="title"
                   value={form.title}
                   onChange={handleChange}
-                  placeholder="Title Name"
+                  placeholder="Titel"
                 />
                 <HelperText />
               </FormControl>
             </Grid>
             <Grid item xs={12}>
               <FormControl>
-                <Label>Author</Label>
+                <Label>Autor</Label>
                 <StyledInput
                   name="author"
                   value={form.author}
                   onChange={handleChange}
-                  placeholder="Author Name"
+                  placeholder="Autor"
                 />
                 <HelperText />
               </FormControl>
             </Grid>
             <Grid item xs={12}>
               <FormControl>
-                <Label>Category</Label>
+                <Label>Kategorie</Label>
                 <StyledInput
                   name="category"
                   value={form.category}
                   onChange={handleChange}
-                  placeholder="Category Name"
+                  placeholder="Kategorie"
                 />
                 <HelperText />
               </FormControl>
             </Grid>
             <Grid item xs={12}>
               <FormControl>
-                <Label>Description</Label>
+                <Label>Beschreibung</Label>
                 <StyledInput
                   name="description"
                   value={form.description}
                   onChange={handleChange}
-                  placeholder="Description"
+                  placeholder="Beschreibung"
                 />
                 <HelperText />
               </FormControl>
             </Grid>
             <Grid item xs={12}>
               <FormControl>
-                <Label>Image URL</Label>
-                <StyledInput
-                  name="img_url"
-                  value={form.img_url}
-                  onChange={handleChange}
-                  placeholder="Image Pfad"
-                />
-                <HelperText />
+                <Label>Bilddatei</Label>
+                <FileDropzone onDrop={handleDropImg} file={imgFile} />
               </FormControl>
             </Grid>
             <Grid item xs={12}>
               <FormControl>
-                <Label>PDF URL</Label>
-                <StyledInput
-                  name="pdf_url"
-                  value={form.pdf_url}
-                  onChange={handleChange}
-                  placeholder="PDF Pfad"
-                />
-                <HelperText />
+                <Label>PDF-Datei</Label>
+                <FileDropzone onDrop={handleDropPdf} file={pdfFile} />
               </FormControl>
             </Grid>
             <Grid item xs={12}>
@@ -131,13 +152,43 @@ const AdminTools = () => {
                 color="primary"
                 fullWidth
               >
-                Add Comic
+                Comic hinzufügen
               </Button>
             </Grid>
+            {spinner && (
+              <Grid
+                item
+                xs={12}
+                container
+                justifyContent="center"
+                alignItems="center"
+              >
+                <CustomizedProgressBars />
+              </Grid>
+            )}
           </Grid>
         </form>
       </Box>
     </Container>
+  );
+};
+
+const FileDropzone = ({ onDrop, file }) => {
+  const { getRootProps, getInputProps } = useDropzone({ onDrop });
+
+  return (
+    <Box
+      {...getRootProps()}
+      p={2}
+      border="1px dashed #ccc"
+      textAlign="center"
+      style={{ cursor: "pointer" }}
+    >
+      <input {...getInputProps()} />
+      {file
+        ? file.name
+        : "Ziehe eine Datei hierher oder klicke, um eine auszuwählen"}
+    </Box>
   );
 };
 
@@ -223,7 +274,9 @@ const HelperText = styled((props) => {
   const { required, filled } = formControlContext;
   const showRequiredError = dirty && required && !filled;
 
-  return showRequiredError ? <p {...props}>This field is required.</p> : null;
+  return showRequiredError ? (
+    <p {...props}>Dieses Feld ist erforderlich.</p>
+  ) : null;
 })`
   font-family: "IBM Plex Sans", sans-serif;
   font-size: 0.875rem;
