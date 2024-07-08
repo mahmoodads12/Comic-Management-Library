@@ -3,8 +3,14 @@
 import NavFooter from "./nav-footer";
 import "./footer.css";
 import EmailInput from "./EmailInput";
+import { useState } from "react";
 
 const Footer = () => {
+  const [snackbarMessage, setSnackbarMessage] = useState("");
+
+  const handleClick = (message) => {
+    setSnackbarMessage(message);
+  };
   return (
     <footer className="footer1">
       <div className="footer-content1 container-fluid">
@@ -33,7 +39,11 @@ const Footer = () => {
                 </span>
               </div>
             </div>
-            <EmailInput />
+            <EmailInput
+              onclick={(e) => {
+                handleClick(`${snackbarMessage} wurde geschickt`);
+              }}
+            />
           </div>
           <div className="navigation col-12 col-md-6 col-lg-8 d-flex justify-content-end">
             <div className="row w-100">

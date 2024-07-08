@@ -1,13 +1,11 @@
-// pages/comics/[comicId].js
-
+"use client";
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-import { useRouter } from "next/router";
-import styles from "../../styles/ComicViewer.module.css";
-
+import { useParams } from "next/navigation";
+import styles from "../../../styles/ComicViewer.module.css";
+import Link from "next/link";
 const ComicViewer = () => {
-  const router = useRouter();
-  const { comicId } = router.query;
+  const { comicId } = useParams();
   const [images, setImages] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -16,7 +14,9 @@ const ComicViewer = () => {
     if (comicId) {
       const fetchImages = async () => {
         try {
-          const response = await axios.get(`/api/comic-images/${comicId}`);
+          const response = await axios.get(
+            `${process.env.NEXT_PUBLIC_API_URL}/api/comic-images/${comicId}`
+          );
           setImages(response.data.images);
           setLoading(false);
         } catch (error) {
@@ -35,6 +35,35 @@ const ComicViewer = () => {
 
   return (
     <div className={styles.comicViewer}>
+      <div className={`container text-center ${styles.btn}`}>
+        <div className="row ">
+          <div className="col">
+            <button style={{ marginRight: "20%" }}>
+              <Link
+                href={"/"}
+                style={{ color: "#262626", textDecoration: "none" }}
+              >
+                Home Page
+              </Link>
+            </button>
+          </div>
+          <div
+            className="col-6"
+            style={{ color: "white", textAlign: "center", alignSelf: "center" }}
+          >
+            Title(wider)
+          </div>
+          <div className="col">
+            {" "}
+            <button>
+              <div style={{ color: "#262626" }}>Back</div>
+            </button>
+            <button>
+              <div style={{ color: "#262626" }}>Next</div>
+            </button>
+          </div>
+        </div>
+      </div>
       {images.map((image, index) => (
         <img
           key={index}

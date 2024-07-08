@@ -1,12 +1,11 @@
-// Route to get quiz questions for a specific book
-import pool from "../config/db.js";
-
 import express from "express";
+import pool from "../config/db.js"; // Stelle sicher, dass dieser Import korrekt ist und deine Datenbankverbindung konfiguriert
 
 const router = express.Router();
 
+// Route zum Abrufen von Quizfragen für ein bestimmtes Comic
 router.get("/", async (req, res) => {
-  console.log("quiz listen");
+  console.log("Quiz listen");
   const comicId = req.query.comic_id;
   if (!comicId) {
     return res.status(400).send("Comic ID is required");
@@ -28,10 +27,57 @@ router.get("/", async (req, res) => {
   }
 });
 
+// Route zum Hinzufügen eines neuen Quiz
+router.post("/", async (req, res) => {
+  const {
+    comic_id,
+    question,
+    answer1,
+    answer2,
+    answer3,
+    answer4,
+    correct_answer,
+    correct_nr,
+  } = req.body;
+
+  if (
+    !comic_id ||
+    !question ||
+    !answer1 ||
+    !answer2 ||
+    !answer3 ||
+    !answer4 ||
+    !correct_answer ||
+    correct_nr == null
+  ) {
+    return res.status(400).send("All fields are required");
+  }
+
+  try {
+    const result = await pool.query(
+      "INSERT INTO quiz (comic_id, question, answer1, answer2, answer3, answer4, correct_answer, correct_nr) VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING id",
+      [
+        comic_id,
+        question,
+        answer1,
+        answer2,
+        answer3,
+        answer4,
+        correct_answer,
+        correct_nr,
+      ]
+    );
+    res.status(201).json({ id: result.rows[0].id });
+  } catch (err) {
+    console.error(err);
+    res.status(500).send("Server error");
+  }
+});
+
+// Route zum Überprüfen einer Antwort
 router.post("/verify_answer", async (req, res) => {
   const { quiz_id, selected_answer } = req.body;
   if (!quiz_id || selected_answer == null) {
-    // `selected_answer` könnte 0 sein, also prüfe auf null
     return res.status(400).send("Quiz ID and selected answer are required");
   }
 

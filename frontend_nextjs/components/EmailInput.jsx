@@ -1,8 +1,9 @@
-import React from 'react';
-import 'bootstrap/dist/css/bootstrap.min.css'; // Importiere Bootstrap-Styles
-import styles from './EmailInput.module.css'; // Importiere die benutzerdefinierten CSS-Module
+import React from "react";
+import "bootstrap/dist/css/bootstrap.min.css"; // Importiere Bootstrap-Styles
+import styles from "./EmailInput.module.css"; // Importiere die benutzerdefinierten CSS-Module
 
-const EmailInput = () => {
+const EmailInput = (props) => {
+  const { onClick } = props;
   return (
     <div className={`d-flex ${styles.customWidth}`}>
       <div className="input-group w-100">
@@ -17,6 +18,7 @@ const EmailInput = () => {
             alt="Email"
             src="/broken--messages-conversation---mailbox.svg"
             style={{ width: "20px", height: "20px" }}
+            onClick={onClick}
           />
         </button>
       </div>

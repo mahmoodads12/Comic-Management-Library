@@ -1,7 +1,6 @@
-// FavoriteBooks.js
 import React from "react";
 import Book from "./book";
-import "./books.css";
+import styles from "./Books.module.css"; // Importieren Sie das CSS-Modul
 
 const FavoriteBooks = ({
   favorites,
@@ -10,12 +9,12 @@ const FavoriteBooks = ({
   deleteMode,
 }) => {
   return (
-    <div className="favorite-books">
+    <div className={styles.favoriteBooks}>
       {favorites.map((comicId) => {
         const comic = comics.find((comic) => comic.id === comicId);
         if (!comic) return null; // Falls der Comic nicht gefunden wird, nichts rendern
         return (
-          <div key={comic.id} className="favorite-book-item">
+          <div key={comic.id} className={styles.favoriteBookItem}>
             <Book
               booksPoster={`${process.env.NEXT_PUBLIC_API_URL}/public/images/${comic.img_url}`}
               propLeft="0px"
@@ -29,7 +28,7 @@ const FavoriteBooks = ({
               deleteMode={deleteMode}
               comicName={comic.title}
             />
-            <h2 className="book-title" style={{ paddingBottom: "10%" }}>
+            <h2 className={styles.bookTitle} style={{ paddingBottom: "10%" }}>
               {comic.title}
             </h2>
           </div>

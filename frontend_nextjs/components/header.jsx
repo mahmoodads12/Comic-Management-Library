@@ -1,5 +1,11 @@
 "use client";
-import React, { useState, useCallback, useContext, useRef } from "react";
+import React, {
+  useState,
+  useCallback,
+  useContext,
+  useRef,
+  useEffect,
+} from "react";
 import "./header.css";
 import { Button, Menu, MenuItem, Drawer } from "@mui/material";
 import Link from "next/link";
@@ -10,6 +16,7 @@ import HeaderTitle from "./header-title";
 import ProfileMenu from "./ProfileMenu";
 
 import "./header-title.css";
+import FavoriteBooks from "./FavoriteBooks";
 
 const Header = () => {
   const [menuActive, setMenuActive] = useState(false);
@@ -18,6 +25,28 @@ const Header = () => {
   const { deleteMode, setDeleteMode } = useContext(DeleteModeContext); // Verwende den Context
   const [drawerOpen, setDrawerOpen] = useState(false); // Zustand für Drawer
   const inUnsererBcherweltRef = useRef(null); // Verwende useRef für das DOM-Element
+
+  const storedFavorites = JSON.parse(localStorage.getItem("favorites")) || [];
+
+  useEffect(() => {
+    const storedFavorites = JSON.parse(localStorage.getItem("favorites")) || [];
+
+    const fetchComics = async () => {
+      try {
+        const comicsResponse = await axios.get(
+          `${process.env.NEXT_PUBLIC_API_URL}/comics`,
+          { withCredentials: true }
+        );
+        setComics(comicsResponse.data);
+        setNumberOfComics(comicsResponse.data.length); // Hier setzen wir die Anzahl der Comics
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      }
+    };
+
+    fetchComics();
+  }, []);
+
   console.log(deleteMode);
 
   const handleToggle = (checked) => {

@@ -1,0 +1,73 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="API Documentation Flowchart">
+    <mxGraphModel dx="834" dy="566" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="POST /" style="shape=rectangle;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="120" y="40" width="160" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="Add a new comic" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;whiteSpace=wrap;" vertex="1" parent="2">
+          <mxGeometry x="0" y="20" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value='{"title": "string", "author": "string", "category": "string", "description": "string", "publishedYear": "number"}' style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;whiteSpace=wrap;" vertex="1" parent="2">
+          <mxGeometry x="0" y="50" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="POST http://localhost:5000/upload" style="shape=rectangle;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="340" y="40" width="160" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="Upload a file" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;whiteSpace=wrap;" vertex="1" parent="5">
+          <mxGeometry x="0" y="20" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="N/A" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;whiteSpace=wrap;" vertex="1" parent="5">
+          <mxGeometry x="0" y="50" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="PUT /" style="shape=rectangle;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="560" y="40" width="160" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="Update comic information" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;whiteSpace=wrap;" vertex="1" parent="8">
+          <mxGeometry x="0" y="20" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value='{"title": "string", "author": "string", "category": "string", "description": "string", "publishedYear": "number"}' style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;whiteSpace=wrap;" vertex="1" parent="8">
+          <mxGeometry x="0" y="50" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="GET /" style="shape=rectangle;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="120" y="160" width="160" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="Retrieve homepage" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;whiteSpace=wrap;" vertex="1" parent="11">
+          <mxGeometry x="0" y="20" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="N/A" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;whiteSpace=wrap;" vertex="1" parent="11">
+          <mxGeometry x="0" y="50" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="14" value="POST /" style="shape=rectangle;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="340" y="160" width="160" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="15" value="Add a new category" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;whiteSpace=wrap;" vertex="1" parent="14">
+          <mxGeometry x="0" y="20" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="16" value='{"name": "string"}' style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;whiteSpace=wrap;" vertex="1" parent="14">
+          <mxGeometry x="0" y="50" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="17" value="GET /comic-images/:comicId" style="shape=rectangle;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="560" y="160" width="160" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="18" value="Retrieve comic images" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;whiteSpace=wrap;" vertex="1" parent="17">
+          <mxGeometry x="0" y="20" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="19" value="N/A" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;whiteSpace=wrap;" vertex="1" parent="17">
+          <mxGeometry x="0" y="50" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="20" value="POST /" style="shape=rectangle;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="120" y="280" width="160" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="21" value="Add a new comic (authenticated)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;whiteSpace=wrap;" vertex="1" parent="20">
+          <mxGeometry x="0" y="20" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="22" value='{"comic_id": "string"}' style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;whiteSpace=wrap;" vertex="1" parent="20">
+          <mxGeometry x="0" y="50" width="160" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="23" value="DELETE /" style="shape=rectangle;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="340" y="280" width="160" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id &#8203;:citation[oaicite:0]{index=0}&#8203;

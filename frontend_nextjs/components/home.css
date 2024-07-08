@@ -59,6 +59,8 @@
   font-size: inherit;
   font-weight: 400;
   font-family: inherit;
+  display: flex;
+  align-self: center;
 }
 .willkommen-container {
   display: flex;
@@ -68,6 +70,7 @@
   padding: 87px 0 0;
   box-sizing: border-box;
   min-width: 304px;
+  width: 100% !important;
 }
 .welcome-content {
   width: 768.5px;

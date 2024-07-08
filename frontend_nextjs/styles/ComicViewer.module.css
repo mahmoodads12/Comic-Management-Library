@@ -5,6 +5,7 @@
   flex-direction: column;
   align-items: center;
   width: 100%;
+  background-color: #262626;
 }
 
 .comicImage {
@@ -21,4 +22,14 @@
   padding: 10px 20px;
   cursor: pointer;
   margin-bottom: 20px;
+}
+
+.btn {
+  margin: 5%;
+  color: #f04;
+}
+
+.btn:first-child,
+.btn:last-child {
+  color: #262626 !important;
 }

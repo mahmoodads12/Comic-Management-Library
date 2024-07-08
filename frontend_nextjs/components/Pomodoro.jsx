@@ -7,10 +7,28 @@ import StopCircleOutlineIcon from "@mui/icons-material/StopCircleOutlined";
 import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
 
 const Pomodoro = () => {
+  const defaultTasks = [
+    {
+      text: "Watch Course Figma",
+      description: "Complete math homework assignment.",
+      completed: false,
+      bgColor: "#FFFFFF",
+    },
+    {
+      text: "Read book",
+      description: "Read 20 pages of 'Atomic Habits'.",
+      completed: false,
+      bgColor: "#FFFFFF",
+    },
+  ];
+
   const [bgColor, setBgColor] = useState("#FFBBDA"); // Default color set to FFBBDA
   const [time, setTime] = useState(1500); // Default to 25 minutes
   const [isActive, setIsActive] = useState(false);
-  const [tasks, setTasks] = useState([]);
+  const [tasks, setTasks] = useState(() => {
+    const storedTasks = JSON.parse(localStorage.getItem("tasks"));
+    return storedTasks || defaultTasks;
+  });
   const [newTask, setNewTask] = useState("");
   const [newTaskDescription, setNewTaskDescription] = useState("");
 
@@ -20,6 +38,7 @@ const Pomodoro = () => {
   useEffect(() => {
     const storedTasks = JSON.parse(localStorage.getItem("tasks"));
     if (storedTasks) {
+      console.log("Tasks sind : ", storedTasks);
       setTasks(storedTasks);
     }
   }, []);
@@ -167,7 +186,7 @@ const Pomodoro = () => {
               }}
             >
               <Row className="align-items-center justify-content-between">
-                <Col xs="auto" className="text-center">
+                <Col xs="auto" className="text-start">
                   <Typography
                     variant="h6"
                     style={{

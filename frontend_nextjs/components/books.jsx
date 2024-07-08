@@ -168,8 +168,8 @@ const Books = () => {
       {!showAll && numberOfComics > 8 && (
         <div className="show-more">
           <img
-            src="zeig_mir.svg"
-            alt=" zeig_mir.svg"
+            src="zeige_mir.png"
+            alt="zeige_mir.png"
             style={{ width: "16%", height: "auto", cursor: "pointer" }}
             onClick={handleShowAll}
           />

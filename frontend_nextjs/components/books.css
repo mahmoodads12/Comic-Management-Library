@@ -245,8 +245,14 @@
   }
 }
 
-.willkommen-container {
-  align-self: center;
-  display: flex;
-  flex-direction: row;
+.showMoreImage {
+  transition-duration: 0.4s;
+  cursor: pointer;
+  height: auto;
+}
+
+.showMoreImage:hover {
+  transform: scale(1);
+  box-shadow: 0 0 15px rgba(231, 120, 28, 0.8);
+  border-radius: 12px; /* Abgerundete Ecken */
 }

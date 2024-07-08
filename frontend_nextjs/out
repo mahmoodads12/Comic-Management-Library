@@ -1,141 +1,74 @@
-.
-├── app
-│   ├── api
-│   ├── books
-│   ├── comics
-│   ├── context
-│   ├── favicon.ico
-│   ├── favorite
-│   ├── layout.js
-│   ├── login
-│   ├── most-viewed
-│   ├── page.js
-│   ├── page.module.css
-│   ├── pomodoro
-│   ├── quiz
-│   └── register
-├── components
-│   ├── all.module.css
-│   ├── body.css
-│   ├── body.jsx
-│   ├── book.css
-│   ├── book.jsx
-│   ├── books.css
-│   ├── books.jsx
-│   ├── BooksList.jsx
-│   ├── ComicViewer.jsx
-│   ├── DeleteModeContext.js
-│   ├── footer.css
-│   ├── footer.jsx
-│   ├── header.css
-│   ├── header.jsx
-│   ├── header-title.css
-│   ├── header-title.jsx
-│   ├── home.css
-│   ├── home.jsx
-│   ├── most-view.css
-│   ├── most-view.jsx
-│   ├── nav-footer.css
-│   ├── nav-footer.jsx
-│   ├── PdfViewerComponent.jsx
-│   ├── PdfViewer.jsx
-│   ├── SelectTextField.jsx
-│   └── ToggleSwitches.jsx
-├── Dockerfile
-├── jsconfig.json
-├── next.config.mjs
-├── out
-├── package.json
-├── package-lock.json
-├── public
-│   ├── avtar@2x.png
-│   ├── BodyComponent.png
-│   ├── BodyComponent.svg
-│   ├── books-poster-10@2x.png
-│   ├── books-poster-11@2x.png
-│   ├── books-poster-12@2x.png
-│   ├── books-poster-1@2x.png
-│   ├── books-poster-2@2x.png
-│   ├── books-poster@2x.png
-│   ├── books-poster-3@2x.png
-│   ├── books-poster-4@2x.png
-│   ├── books-poster-5@2x.png
-│   ├── books-poster-6@2x.png
-│   ├── books-poster-7@2x.png
-│   ├── books-poster-8@2x.png
-│   ├── books-poster-9@2x.png
-│   ├── broken--messages-conversation---mailbox.svg
-│   ├── frame-1.svg
-│   ├── Girl1.svg
-│   ├── girl.svg
-│   ├── Girl.svg
-│   ├── group-14.svg
-│   ├── group-15.svg
-│   ├── group-16.svg
-│   ├── group-17.svg
-│   ├── group-19.svg
-│   ├── group-1.svg
-│   ├── group-2@2x.png
-│   ├── group-23.svg
-│   ├── group-24.svg
-│   ├── Group 25.png
-│   ├── group-25.svg
-│   ├── group-27.svg
-│   ├── group-28@2x.png
-│   ├── group-29.svg
-│   ├── group-30.svg
-│   ├── group-31.svg
-│   ├── group-3@2x.png
-│   ├── group-35.svg
-│   ├── group-36.svg
-│   ├── group-4@2x.png
-│   ├── group-5@2x.png
-│   ├── group-61@2x.png
-│   ├── group-6@2x.png
-│   ├── group-7@2x.png
-│   ├── group.svg
-│   ├── heart1.png
-│   ├── heart.png
-│   ├── heart.svg
-│   ├── index.html
-│   ├── linear--security--qr-code-8.svg
-│   ├── linear--security--qr-code.svg
-│   ├── linear--weather--stars.svg
-│   ├── lines-1@2x.png
-│   ├── next.svg
-│   ├── pdf copy.mjs
-│   ├── pdf.mjs
-│   ├── pdf.worker.min.mjs
-│   ├── pspdfkit-lib
-│   ├── public.zip
-│   ├── rectangle-1.svg
-│   ├── vector-14.svg
-│   ├── Vector 14.svg
-│   ├── vector-15.svg
-│   ├── vector-16.svg
-│   ├── vector-17.svg
-│   ├── vector-18.svg
-│   ├── vector-19.svg
-│   ├── vector-1.svg
-│   ├── vector-2.svg
-│   ├── vector-3.svg
-│   ├── vector-4.svg
-│   ├── vector-5.svg
-│   ├── vector-7.svg
-│   ├── vector-8.svg
-│   ├── vector.svg
-│   ├── vercel.svg
-│   └── zeig_mir.svg
-├── README.md
-└── styles
-    ├── AdminTools.module.css
-    ├── ComicList.module.css
-    ├── ComicViewer.module.css
-    ├── Form.module.css
-    ├── global.css
-    ├── globals copy.css
-    ├── PdfViewer.module.css
-    ├── Taps.module.css
-    └── Timer.module.css
+app/
+├── api
+│   └── admin
+│       ├── add-comic
+│       │   └── page.js
+│       ├── delete-comic
+│       │   └── page.js
+│       └── page.js
+├── books
+│   └── page.js
+├── comics
+│   └── [comicId]
+│       ├── ClientSideComponent.js
+│       └── page.js
+├── context
+│   └── AuthContext.js
+├── favicon.ico
+├── favorite
+├── layout.js
+├── login
+│   └── page.js
+├── most-viewed
+│   └── page.js
+├── page.js
+├── page.module.css
+├── pomodoro
+│   └── page.js
+├── quiz
+│   └── page.js
+└── register
+    └── page.js
+components/
+├── all.module.css
+├── App.js
+├── body.css
+├── body.jsx
+├── book.css
+├── book.jsx
+├── Book.module.css
+├── books.css
+├── books.jsx
+├── BooksList.jsx
+├── Books.module.css
+├── ComicViewer.jsx
+├── DeleteModeContext.js
+├── EmailInput.jsx
+├── EmailInput.module.css
+├── FavoriteBooks.jsx
+├── footer.css
+├── footer.jsx
+├── header.css
+├── header.jsx
+├── header-title.css
+├── header-title.jsx
+├── home.css
+├── home.jsx
+├── most-view.css
+├── most-view.jsx
+├── nav-footer.css
+├── nav-footer.jsx
+├── PdfViewerComponent.jsx
+├── PdfViewer.jsx
+├── Pomodoro.jsx
+├── ProfileMenu.jsx
+├── QRCode.css
+├── QRCode.jsx
+├── SelectTextField.jsx
+├── Spinner.jsx
+├── StarButton.css
+├── StarButton.jsx
+├── StarEffect.jsx
+└── ToggleSwitches.jsx
 
-15 directories, 123 files
+0 directories, 40 files
