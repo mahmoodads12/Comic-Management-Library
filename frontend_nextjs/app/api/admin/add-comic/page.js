@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { FormControl, useFormControlContext } from "@mui/base/FormControl";
 import { Input, inputClasses } from "@mui/base/Input";
@@ -27,6 +27,15 @@ const AdminTools = () => {
   const [pdfFile, setPdfFile] = useState(null);
   const [spinner, setSpinner] = useState(false);
 
+  useEffect(() => {
+    // Prevent scrolling on the entire page
+    document.body.style.overflow = "hidden";
+    return () => {
+      // Re-enable scrolling when component unmounts
+      document.body.style.overflow = "auto";
+    };
+  }, []);
+
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
@@ -45,7 +54,7 @@ const AdminTools = () => {
 
     try {
       setSpinner(true);
-      await axios.post(
+      const response = await axios.post(
         `${process.env.NEXT_PUBLIC_API_URL}/admin/add-comic`,
         formData,
         {
@@ -71,105 +80,135 @@ const AdminTools = () => {
   };
 
   return (
-    <Container maxWidth="sm" style={{ marginTop: "7%" }}>
-      <Box
-        display="flex"
-        flexDirection="column"
-        alignItems="center"
-        minHeight="100vh"
-        justifyContent="start"
+    <div>
+      <video
+        autoPlay
+        loop
+        muted
+        style={{
+          position: "absolute",
+          width: "100%",
+          height: "100%",
+          top: "50%",
+          left: "50%",
+          transform: "translate(-50%, -50%)",
+          zIndex: "-1",
+          objectFit: "cover",
+        }}
       >
-        <Typography style={{ color: "#0C1421" }} variant="h4" gutterBottom>
-          Neues Comic hinzufügen 😊
-        </Typography>
-        <p style={{ color: "#82878F" }}> Gib dein neues Comic Buch ein</p>
-        <form onSubmit={handleSubmit}>
-          <Grid container spacing={2}>
-            <Grid item xs={12}>
-              <FormControl>
-                <Label>Titel</Label>
-                <StyledInput
-                  name="title"
-                  value={form.title}
-                  onChange={handleChange}
-                  placeholder="Titel"
-                />
-                <HelperText />
-              </FormControl>
-            </Grid>
-            <Grid item xs={12}>
-              <FormControl>
-                <Label>Autor</Label>
-                <StyledInput
-                  name="author"
-                  value={form.author}
-                  onChange={handleChange}
-                  placeholder="Autor"
-                />
-                <HelperText />
-              </FormControl>
-            </Grid>
-            <Grid item xs={12}>
-              <FormControl>
-                <Label>Kategorie</Label>
-                <StyledInput
-                  name="category"
-                  value={form.category}
-                  onChange={handleChange}
-                  placeholder="Kategorie"
-                />
-                <HelperText />
-              </FormControl>
-            </Grid>
-            <Grid item xs={12}>
-              <FormControl>
-                <Label>Beschreibung</Label>
-                <StyledInput
-                  name="description"
-                  value={form.description}
-                  onChange={handleChange}
-                  placeholder="Beschreibung"
-                />
-                <HelperText />
-              </FormControl>
-            </Grid>
-            <Grid item xs={12}>
-              <FormControl>
-                <Label>Bilddatei</Label>
-                <FileDropzone onDrop={handleDropImg} file={imgFile} />
-              </FormControl>
-            </Grid>
-            <Grid item xs={12}>
-              <FormControl>
-                <Label>PDF-Datei</Label>
-                <FileDropzone onDrop={handleDropPdf} file={pdfFile} />
-              </FormControl>
-            </Grid>
-            <Grid item xs={12}>
-              <Button
-                type="submit"
-                variant="contained"
-                color="primary"
-                fullWidth
-              >
-                Comic hinzufügen
-              </Button>
-            </Grid>
-            {spinner && (
-              <Grid
-                item
-                xs={12}
-                container
-                justifyContent="center"
-                alignItems="center"
-              >
-                <CustomizedProgressBars />
+        <source src="/Add Comic.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+      <Container
+        maxWidth="sm"
+        style={{
+          marginTop: "7%",
+          position: "relative",
+          zIndex: "1",
+          color: "#FFA610",
+          fontSize: "1rem",
+        }}
+      >
+        <Box
+          display="flex"
+          flexDirection="column"
+          alignItems="center"
+          minHeight="100vh"
+          justifyContent="start"
+        >
+          <Typography style={{ color: "#008FD8" }} variant="h4" gutterBottom>
+            Neues Comic hinzufügen 😊
+          </Typography>
+          <p style={{ color: "#008FD8" }}> Gib dein neues Comic Buch ein</p>
+          <form onSubmit={handleSubmit}>
+            <Grid container spacing={2}>
+              <Grid item xs={12}>
+                <FormControl>
+                  <Label>Titel</Label>
+                  <StyledInput
+                    name="title"
+                    value={form.title}
+                    onChange={handleChange}
+                    placeholder="Titel"
+                  />
+                  <HelperText />
+                </FormControl>
               </Grid>
-            )}
-          </Grid>
-        </form>
-      </Box>
-    </Container>
+              <Grid item xs={12}>
+                <FormControl>
+                  <Label>Autor</Label>
+                  <StyledInput
+                    name="author"
+                    value={form.author}
+                    onChange={handleChange}
+                    placeholder="Autor"
+                  />
+                  <HelperText />
+                </FormControl>
+              </Grid>
+              <Grid item xs={12}>
+                <FormControl>
+                  <Label>Kategorie</Label>
+                  <StyledInput
+                    name="category"
+                    value={form.category}
+                    onChange={handleChange}
+                    placeholder="Kategorie"
+                  />
+                  <HelperText />
+                </FormControl>
+              </Grid>
+              <Grid item xs={12}>
+                <FormControl>
+                  <Label>Beschreibung</Label>
+                  <StyledInput
+                    name="description"
+                    value={form.description}
+                    onChange={handleChange}
+                    placeholder="Beschreibung"
+                  />
+                  <HelperText />
+                </FormControl>
+              </Grid>
+              <Grid item xs={12}>
+                <FormControl>
+                  <Label>Bilddatei</Label>
+                  <FileDropzone onDrop={handleDropImg} file={imgFile} />
+                </FormControl>
+              </Grid>
+              <Grid item xs={12}>
+                <FormControl>
+                  <Label>PDF-Datei</Label>
+                  <FileDropzone onDrop={handleDropPdf} file={pdfFile} />
+                </FormControl>
+              </Grid>
+              <Grid item xs={12}>
+                <Button
+                  type="submit"
+                  variant="contained"
+                  color="primary"
+                  fullWidth
+                  style={{ backgroundColor: "#008FD8", color: "#fff" }}
+                >
+                  Comic hinzufügen
+                </Button>
+              </Grid>
+              {spinner && (
+                <Grid
+                  item
+                  xs={12}
+                  container
+                  justifyContent="center"
+                  alignItems="center"
+                >
+                  <CustomizedProgressBars />
+                </Grid>
+              )}
+            </Grid>
+          </form>
+        </Box>
+      </Container>
+    </div>
   );
 };
 
@@ -249,7 +288,7 @@ const Label = styled(({ children, className }) => {
   );
 })`
   font-family: "IBM Plex Sans", sans-serif;
-  font-size: 0.875rem;
+  font-size: 1rem;
   margin-bottom: 4px;
 
   &.invalid {

@@ -6,6 +6,7 @@ import React, {
   useRef,
   useEffect,
 } from "react";
+import axios from "axios"; // Importiere Axios
 import "./header.css";
 import { Button, Menu, MenuItem, Drawer } from "@mui/material";
 import Link from "next/link";
@@ -14,7 +15,6 @@ import Books from "./books";
 import { DeleteModeContext } from "@/components/DeleteModeContext"; // Passe den Pfad an
 import HeaderTitle from "./header-title";
 import ProfileMenu from "./ProfileMenu";
-
 import "./header-title.css";
 import FavoriteBooks from "./FavoriteBooks";
 
@@ -25,8 +25,8 @@ const Header = () => {
   const { deleteMode, setDeleteMode } = useContext(DeleteModeContext); // Verwende den Context
   const [drawerOpen, setDrawerOpen] = useState(false); // Zustand für Drawer
   const inUnsererBcherweltRef = useRef(null); // Verwende useRef für das DOM-Element
-
-  const storedFavorites = JSON.parse(localStorage.getItem("favorites")) || [];
+  const [comics, setComics] = useState([]); // Deklariere comics Zustand
+  const [numberOfComics, setNumberOfComics] = useState(0); // Deklariere numberOfComics Zustand
 
   useEffect(() => {
     const storedFavorites = JSON.parse(localStorage.getItem("favorites")) || [];
@@ -37,8 +37,8 @@ const Header = () => {
           `${process.env.NEXT_PUBLIC_API_URL}/comics`,
           { withCredentials: true }
         );
-        setComics(comicsResponse.data);
-        setNumberOfComics(comicsResponse.data.length); // Hier setzen wir die Anzahl der Comics
+        setComics(comicsResponse.data); // setComics Funktion verwenden
+        setNumberOfComics(comicsResponse.data.length); // setNumberOfComics Funktion verwenden
       } catch (error) {
         console.error("Error fetching data:", error);
       }
@@ -149,11 +149,11 @@ const Header = () => {
               open={Boolean(anchorEl)}
               onClose={handleDropdownClose}
             >
-              <MenuItem onClick={handleDropdownClose}>Abschnitte</MenuItem>
-              <MenuItem onClick={handleDropdownClose}>Abschnitte</MenuItem>
-              <MenuItem onClick={handleDropdownClose}>Abschnitte</MenuItem>
-              <MenuItem onClick={handleDropdownClose}>Abschnitte</MenuItem>
-              <MenuItem onClick={handleDropdownClose}>Abschnitte</MenuItem>
+              <MenuItem onClick={handleDropdownClose}>Superhero</MenuItem>
+              <MenuItem onClick={handleDropdownClose}>Manga</MenuItem>
+              <MenuItem onClick={handleDropdownClose}>Graphic Novel</MenuItem>
+              <MenuItem onClick={handleDropdownClose}>Webcomic</MenuItem>
+              <MenuItem onClick={handleDropdownClose}>Fantasy</MenuItem>
             </Menu>
           </div>
         </div>

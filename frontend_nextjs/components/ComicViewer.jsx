@@ -22,8 +22,8 @@ const ComicViewer = ({ comicId, onClose }) => {
         setLoading(false);
       }
     };
-    console.log(images);
     fetchImages();
+    console.log("image: ", images);
   }, [comicId]);
 
   if (loading) return <p className={styles.comicViewer}>Loading...</p>;
@@ -37,8 +37,8 @@ const ComicViewer = ({ comicId, onClose }) => {
       {images.map((image, index) => (
         <img
           key={index}
-          src={image}
-          alt={`${image}`}
+          src={`${process.env.NEXT_PUBLIC_API_URL}/content/${comicId}/pdf/img/${image}`}
+          alt={`Page ${index + 1}`}
           className={styles.comicImage}
         />
       ))}

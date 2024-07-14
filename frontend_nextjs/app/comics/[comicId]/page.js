@@ -4,8 +4,10 @@ import axios from "axios";
 import { useParams } from "next/navigation";
 import styles from "../../../styles/ComicViewer.module.css";
 import Link from "next/link";
+
 const ComicViewer = () => {
   const { comicId } = useParams();
+  const [title, setTitle] = useState("");
   const [images, setImages] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -17,6 +19,7 @@ const ComicViewer = () => {
           const response = await axios.get(
             `${process.env.NEXT_PUBLIC_API_URL}/api/comic-images/${comicId}`
           );
+          setTitle(response.data.title);
           setImages(response.data.images);
           setLoading(false);
         } catch (error) {
@@ -36,7 +39,7 @@ const ComicViewer = () => {
   return (
     <div className={styles.comicViewer}>
       <div className={`container text-center ${styles.btn}`}>
-        <div className="row ">
+        <div className="row">
           <div className="col">
             <button style={{ marginRight: "20%" }}>
               <Link
@@ -51,10 +54,9 @@ const ComicViewer = () => {
             className="col-6"
             style={{ color: "white", textAlign: "center", alignSelf: "center" }}
           >
-            Title(wider)
+            {title}
           </div>
           <div className="col">
-            {" "}
             <button>
               <div style={{ color: "#262626" }}>Back</div>
             </button>
@@ -72,6 +74,23 @@ const ComicViewer = () => {
           className={styles.comicImage}
         />
       ))}
+      <div>
+        <button
+          className={""}
+          style={{
+            marginBottom: "20%",
+            marginTop: "10%",
+            backgroundColor: "#E68369",
+          }}
+        >
+          <Link
+            href={`/quiz?comic_id=${comicId}`}
+            style={{ color: "#262626", textDecoration: "none" }}
+          >
+            Quiz Time!
+          </Link>
+        </button>{" "}
+      </div>
     </div>
   );
 };

@@ -6,7 +6,9 @@ import PlayCircleOutlineIcon from "@mui/icons-material/PlayCircleOutline";
 import StopCircleOutlineIcon from "@mui/icons-material/StopCircleOutlined";
 import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
 
+// Pomodoro-Komponente
 const Pomodoro = () => {
+  // Standardaufgaben
   const defaultTasks = [
     {
       text: "Watch Course Figma",
@@ -22,19 +24,20 @@ const Pomodoro = () => {
     },
   ];
 
-  const [bgColor, setBgColor] = useState("#FFBBDA"); // Default color set to FFBBDA
-  const [time, setTime] = useState(1500); // Default to 25 minutes
-  const [isActive, setIsActive] = useState(false);
+  // State-Variablen
+  const [bgColor, setBgColor] = useState("#FFBBDA"); // Standardfarbe für Hintergrund
+  const [time, setTime] = useState(1500); // Standard auf 25 Minuten gesetzt
+  const [isActive, setIsActive] = useState(false); // Timer-Status (aktiv/inaktiv)
   const [tasks, setTasks] = useState(() => {
     const storedTasks = JSON.parse(localStorage.getItem("tasks"));
-    return storedTasks || defaultTasks;
+    return storedTasks || defaultTasks; // Aufgabenliste (gespeichert oder Standard)
   });
-  const [newTask, setNewTask] = useState("");
-  const [newTaskDescription, setNewTaskDescription] = useState("");
+  const [newTask, setNewTask] = useState(""); // Neue Aufgabe
+  const [newTaskDescription, setNewTaskDescription] = useState(""); // Beschreibung der neuen Aufgabe
+  const [showModal, setShowModal] = useState(false); // Status des Modals zur Aufgabenerstellung
+  const [taskBgColor, setTaskBgColor] = useState("#FFFFFF"); // Hintergrundfarbe der neuen Aufgabe
 
-  const [showModal, setShowModal] = useState(false);
-  const [taskBgColor, setTaskBgColor] = useState("#FFFFFF"); // Default task background color
-
+  // Lädt gespeicherte Aufgaben aus localStorage beim ersten Rendern
   useEffect(() => {
     const storedTasks = JSON.parse(localStorage.getItem("tasks"));
     if (storedTasks) {
@@ -43,10 +46,12 @@ const Pomodoro = () => {
     }
   }, []);
 
+  // Speichert Aufgaben in localStorage, wenn sich die Aufgabenliste ändert
   useEffect(() => {
     localStorage.setItem("tasks", JSON.stringify(tasks));
   }, [tasks]);
 
+  // Timer-Intervall zur Aktualisierung der Zeit, wenn der Timer aktiv ist
   useEffect(() => {
     let interval = null;
     if (isActive) {
@@ -59,12 +64,14 @@ const Pomodoro = () => {
     return () => clearInterval(interval);
   }, [isActive, time]);
 
+  // Setzt die Hintergrundfarbe und Timerzeit
   const handleBgColorChange = (color, seconds) => {
     setBgColor(color);
     setTime(seconds);
     setIsActive(true);
   };
 
+  // Formatiert die Zeit in Minuten und Sekunden
   const formatTime = (seconds) => {
     const minutes = Math.floor(seconds / 60);
     const secs = seconds % 60;
@@ -73,10 +80,12 @@ const Pomodoro = () => {
       .padStart(2, "0")}`;
   };
 
+  // Startet oder stoppt den Timer
   const toggleTimer = () => {
     setIsActive(!isActive);
   };
 
+  // Fügt eine neue Aufgabe zur Aufgabenliste hinzu
   const handleAddTask = () => {
     if (newTask.trim() !== "") {
       setTasks([
@@ -89,11 +98,12 @@ const Pomodoro = () => {
         },
       ]);
       setNewTask("");
-      setNewTaskDescription(""); // Reset description after adding task
+      setNewTaskDescription(""); // Beschreibung nach dem Hinzufügen zurücksetzen
     }
     setShowModal(false);
   };
 
+  // Markiert eine Aufgabe als erledigt oder unerledigt
   const handleCompleteTask = (index) => {
     const updatedTasks = tasks.map((task, i) =>
       i === index ? { ...task, completed: !task.completed } : task
@@ -101,9 +111,11 @@ const Pomodoro = () => {
     setTasks(updatedTasks);
   };
 
+  // Öffnet und schließt das Modal zur Aufgabenerstellung
   const handleShowModal = () => setShowModal(true);
   const handleCloseModal = () => setShowModal(false);
 
+  // Farben für Aufgaben-Hintergründe
   const colors = [
     { color: "#5CE3B1" },
     { color: "#7BDBFF" },
@@ -120,6 +132,7 @@ const Pomodoro = () => {
         paddingTop: "20px",
       }}
     >
+      {/* Timer-Steuerung */}
       <Row className="justify-content-center mt-3">
         <Col xs="auto">
           <Button
@@ -148,6 +161,7 @@ const Pomodoro = () => {
           </Button>
         </Col>
       </Row>
+      {/* Timer-Anzeige */}
       <Row className="justify-content-center my-5">
         <Col xs="auto" className="text-center">
           <Typography
@@ -170,6 +184,7 @@ const Pomodoro = () => {
           )}
         </Col>
       </Row>
+      {/* Aufgabenliste */}
       <Row className="justify-content-center">
         <Col
           xs={12}
@@ -219,6 +234,7 @@ const Pomodoro = () => {
         </Col>
       </Row>
 
+      {/* Modal zur Aufgabenerstellung */}
       <Modal show={showModal} onHide={handleCloseModal} centered>
         <Modal.Header closeButton>
           <Modal.Title style={{ marginLeft: "38%;" }}>

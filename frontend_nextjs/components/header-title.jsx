@@ -12,6 +12,8 @@ import "./header-title.css";
 import StarButton from "./StarButton";
 import Book from "./book";
 import Slider from "react-slick";
+import { useRouter } from "next/navigation";
+
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
@@ -67,10 +69,14 @@ const HeaderTitle = ({ willkommenTextRef }) => {
   const [isSearched, setIsSearched] = useState(null);
   const [comics, setComics] = useState([]);
 
+  const router = useRouter();
   const handleSearchTypeChange = (type) => {
     setSearchType(type);
   };
 
+  const handleBookClick = (comicId) => {
+    router.push(`/comics/${comicId}`);
+  };
   const handleSearch = async () => {
     try {
       setIsSearched(true);
@@ -191,9 +197,10 @@ const HeaderTitle = ({ willkommenTextRef }) => {
                     <div
                       key={comic.id}
                       className="d-flex flex-column align-items-center"
+                      onClick={() => handleBookClick(comic.id)}
                     >
                       <Book
-                        booksPoster={`${process.env.NEXT_PUBLIC_API_URL}/public/images/${comic.img_url}`}
+                        booksPoster={`${process.env.NEXT_PUBLIC_API_URL}/public/content/${comic.id}/poster/${comic.img_url}`}
                         propLeft="0px"
                         propTop="0px"
                         propPadding="0px"

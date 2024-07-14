@@ -13,7 +13,7 @@ const wrongAnimationUrl = "/animations/wrong.gif";
 const primaryColor = "#A3B9E4"; // Helles Blau
 const primaryColor2 = "#A4D4AE"; // Helles Grün
 const secondaryColor = "#F0F0F0"; // Helles Grau
-const correctAnswerColor = "#9CDBA6"; // Frühlingsgrün
+const correctAnswerColor = "#B60071"; // Frühlingsgrün
 const wrongAnswerColor = "#E74C3C"; // Helles Rot
 
 const QuizPage = () => {
@@ -29,6 +29,7 @@ const QuizPage = () => {
   const searchParams = useSearchParams(); // Verwende den Hook, um die Suchparameter zu bekommen
   const comic_id = searchParams.get("comic_id"); // comic_id aus den Suchparametern extrahieren
 
+  // Daten von der Datenbank abrufen
   useEffect(() => {
     const fetchQuestions = async () => {
       if (!comic_id) return; // Warten, bis comic_id verfügbar ist
@@ -52,12 +53,14 @@ const QuizPage = () => {
     fetchQuestions();
   }, [comic_id]);
 
+  // Zum aktuellen Antwort klicken
   const handleAnswerClick = (index) => {
     setSelectedAnswerIndex(index);
     setIsAnswerCorrect(null);
     setIsChecked(false);
   };
 
+  // Die Antwort überprüfen
   const checkAnswer = async () => {
     if (selectedAnswerIndex === null) return;
 
@@ -87,6 +90,7 @@ const QuizPage = () => {
     }
   };
 
+  // Zur nächsten Frage wechseln
   const nextQuestion = () => {
     setCurrentQuestion(currentQuestion + 1);
     setSelectedAnswerIndex(null);
@@ -109,7 +113,20 @@ const QuizPage = () => {
 
   if (loading) return <div>Loading...</div>;
   if (questions === null || questions.length === 0)
-    return <div>Keine Quizfragen gefunden.</div>; // Zeige Nachricht, wenn keine Fragen vorhanden sind
+    return (
+      <div className="d-flex justify-content-center align-items-center vh-100">
+        <p
+          className=" fs-2"
+          style={{
+            borderRadius: "10px",
+            backgroundColor: correctAnswerColor,
+            color: "white",
+          }}
+        >
+          Keine Comics gefunden.
+        </p>
+      </div>
+    );
 
   const question = questions[currentQuestion];
   const answers = [
@@ -135,7 +152,7 @@ const QuizPage = () => {
             <>
               <h1
                 className="mb-4"
-                style={{ fontSize: "2rem", color: "#FFFFFF" }} // Weiß für Überschrift
+                style={{ fontSize: "2rem", color: "#EB5B00" }} // Weiß für Überschrift
               >
                 {question.question}
               </h1>

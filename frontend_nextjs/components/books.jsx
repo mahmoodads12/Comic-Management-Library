@@ -5,7 +5,8 @@ import "./books.css";
 import ComicViewer from "./ComicViewer";
 import FavoriteBooks from "./FavoriteBooks"; // Importiere die FavoriteBooks-Komponente
 import { DeleteModeContext } from "@/components/DeleteModeContext"; // Passe den Pfad an
-import { Drawer } from "@mui/material";
+import { Drawer, Button } from "@mui/material";
+import { useRouter } from "next/navigation";
 
 const Books = () => {
   const [comics, setComics] = useState([]);
@@ -16,6 +17,7 @@ const Books = () => {
   const [showAll, setShowAll] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false); // Zustand für Drawer
   const { deleteMode } = useContext(DeleteModeContext); // Verwende den Context
+  const router = useRouter();
 
   useEffect(() => {
     const storedFavorites = JSON.parse(localStorage.getItem("favorites")) || [];
@@ -45,7 +47,6 @@ const Books = () => {
           withCredentials: true,
         }
       );
-      console.log("Delete response:", response.data);
       // Entferne den Comic aus dem Zustand nach erfolgreichem Löschen
       setComics(comics.filter((comic) => comic.id !== comicId));
       setNumberOfComics(numberOfComics - 1);
@@ -94,6 +95,20 @@ const Books = () => {
     setDrawerOpen(open);
   };
 
+  const handleBookClick = (comicId) => {
+    router.push(`/comics/${comicId}`);
+  };
+
+  const handleAddQuizClick = (comicId, event) => {
+    event.stopPropagation(); // Verhindert das Auslösen von handleBookClick
+    router.push(`/api/admin/add-quiz/${comicId}`);
+  };
+
+  const handleDeleteClick = (comicId, event) => {
+    event.stopPropagation(); // Verhindert das Auslösen von handleBookClick
+    deleteComic(comicId);
+  };
+
   return (
     <div className="list-content">
       <section className="frame-section">
@@ -129,12 +144,12 @@ const Books = () => {
           <div
             key={comic.id}
             className="col-12 col-md-6 col-lg-3 book-item"
-            onClick={() => setSelectedComic(comic.id)} // comic.id verwenden
+            onClick={() => handleBookClick(comic.id)} // Verwenden der neuen Click-Handler-Funktion
           >
             {numberOfComics > 0 && (
               <>
                 <Book
-                  booksPoster={`${process.env.NEXT_PUBLIC_API_URL}/public/images/${comic.img_url}`}
+                  booksPoster={`${process.env.NEXT_PUBLIC_API_URL}/public/content/${comic.id}/poster/${comic.img_url}`}
                   propLeft="0px"
                   propTop="0px"
                   propPadding="0px"
@@ -149,18 +164,27 @@ const Books = () => {
                 <h2 className="book-title" style={{ paddingBottom: "10%" }}>
                   {comic.title}
                 </h2>
+                <div>
+                  {deleteMode && (
+                    <button
+                      onClick={(event) => handleDeleteClick(comic.id, event)} // Aufruf der Funktion mit event
+                      className="btn btn-danger"
+                    >
+                      Delete
+                    </button>
+                  )}
+                  {deleteMode && (
+                    <Button
+                      variant="contained"
+                      color="primary"
+                      onClick={(event) => handleAddQuizClick(comic.id, event)} // Aufruf der Funktion mit event
+                    >
+                      Add Quiz
+                    </Button>
+                  )}
+                </div>
               </>
             )}
-            <div>
-              {deleteMode && (
-                <button
-                  onClick={() => deleteComic(comic.id)}
-                  className="btn btn-danger"
-                >
-                  Delete
-                </button>
-              )}
-            </div>
           </div>
         ))}
       </div>
@@ -174,10 +198,6 @@ const Books = () => {
             onClick={handleShowAll}
           />
         </div>
-      )}
-
-      {selectedComic && (
-        <ComicViewer comicId={selectedComic} onClose={handleCloseViewer} />
       )}
     </div>
   );
