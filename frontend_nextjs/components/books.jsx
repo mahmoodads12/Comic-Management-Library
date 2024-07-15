@@ -161,10 +161,10 @@ const Books = () => {
                   deleteMode={deleteMode} // deleteMode Prop hinzufügen
                   comicName={comic.title}
                 />
-                <h2 className="book-title" style={{ paddingBottom: "10%" }}>
+                <h2 className="book-title" style={{ padding: "5%" }}>
                   {comic.title}
                 </h2>
-                <div>
+                <div style={{ marginBottom: "10%" }}>
                   {deleteMode && (
                     <button
                       onClick={(event) => handleDeleteClick(comic.id, event)} // Aufruf der Funktion mit event

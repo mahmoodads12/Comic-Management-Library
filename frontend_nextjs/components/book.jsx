@@ -119,12 +119,6 @@ const Book = ({
         ) : (
           <></>
         )}
-
-        {deleteMode && (
-          <div className={styles.deleteIconWrapper}>
-            <img className={styles.deleteIcon} alt="" src="delete.svg" />
-          </div>
-        )}
       </div>
       <div className={styles.titlePanel} style={titlePanelStyle}></div>
       <Snackbar

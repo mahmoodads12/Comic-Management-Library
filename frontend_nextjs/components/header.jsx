@@ -6,48 +6,101 @@ import React, {
   useRef,
   useEffect,
 } from "react";
-import axios from "axios"; // Importiere Axios
+import axios from "axios";
 import "./header.css";
-import { Button, Menu, MenuItem, Drawer } from "@mui/material";
+import {
+  Button,
+  Menu,
+  MenuItem,
+  Drawer,
+  List,
+  ListItem,
+  ListItemText,
+  ListItemAvatar,
+  Avatar,
+  Typography,
+  Divider,
+} from "@mui/material";
+import FavoriteIcon from "@mui/icons-material/Favorite";
+import { styled } from "@mui/system";
 import Link from "next/link";
 import ToggleSwitches from "./ToggleSwitches";
-import Books from "./books";
-import { DeleteModeContext } from "@/components/DeleteModeContext"; // Passe den Pfad an
+import { DeleteModeContext } from "@/components/DeleteModeContext";
 import HeaderTitle from "./header-title";
 import ProfileMenu from "./ProfileMenu";
 import "./header-title.css";
 import FavoriteBooks from "./FavoriteBooks";
 
+const useStyles = {
+  drawer: {
+    width: 400,
+    padding: "16px",
+    backgroundColor: "#F5F5DC", // Helles Beige als harmonische Hintergrundfarbe
+  },
+  title: {
+    display: "flex",
+    alignItems: "center",
+    marginBottom: "16px",
+  },
+  icon: {
+    marginRight: "8px",
+  },
+  comicItem: {
+    marginBottom: "16px",
+  },
+  comicDetails: {
+    marginLeft: "16px",
+  },
+  comicImage: {
+    width: "100%",
+    borderRadius: "4px",
+  },
+};
+
+const StyledDrawer = styled("div")(useStyles.drawer);
+const StyledTitle = styled("div")(useStyles.title);
+const StyledIcon = styled(FavoriteIcon)(useStyles.icon);
+const StyledComicItem = styled("div")(useStyles.comicItem);
+const StyledComicDetails = styled("div")(useStyles.comicDetails);
+const StyledComicImage = styled(Avatar)(useStyles.comicImage);
+
 const Header = () => {
   const [menuActive, setMenuActive] = useState(false);
   const [anchorEl, setAnchorEl] = useState(null);
-  const [woBefindeIcgMich, setWoBefindeIcgMich] = useState("Hauptsächlich");
-  const { deleteMode, setDeleteMode } = useContext(DeleteModeContext); // Verwende den Context
-  const [drawerOpen, setDrawerOpen] = useState(false); // Zustand für Drawer
-  const inUnsererBcherweltRef = useRef(null); // Verwende useRef für das DOM-Element
-  const [comics, setComics] = useState([]); // Deklariere comics Zustand
-  const [numberOfComics, setNumberOfComics] = useState(0); // Deklariere numberOfComics Zustand
+  const { deleteMode, setDeleteMode } = useContext(DeleteModeContext);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const inUnsererBcherweltRef = useRef(null);
+  const [favorites, setFavorites] = useState([]);
+  const [favoriteComics, setFavoriteComics] = useState([]);
 
   useEffect(() => {
     const storedFavorites = JSON.parse(localStorage.getItem("favorites")) || [];
+    setFavorites(storedFavorites);
 
-    const fetchComics = async () => {
-      try {
-        const comicsResponse = await axios.get(
-          `${process.env.NEXT_PUBLIC_API_URL}/comics`,
-          { withCredentials: true }
-        );
-        setComics(comicsResponse.data); // setComics Funktion verwenden
-        setNumberOfComics(comicsResponse.data.length); // setNumberOfComics Funktion verwenden
-      } catch (error) {
-        console.error("Error fetching data:", error);
-      }
+    const fetchFavoriteComics = async () => {
+      const fetchedFavorites = await Promise.all(
+        storedFavorites.map(async (id) => {
+          try {
+            console.log(id);
+
+            const response = await axios.get(
+              `${process.env.NEXT_PUBLIC_API_URL}/comics/${id}`,
+              { withCredentials: true }
+            );
+            return response.data;
+          } catch (error) {
+            console.error(`Error fetching comic with ID ${id}:`, error);
+            return null;
+          }
+        })
+      );
+      setFavoriteComics(fetchedFavorites.filter((comic) => comic !== null));
     };
 
-    fetchComics();
+    if (storedFavorites.length > 0) {
+      fetchFavoriteComics();
+    }
   }, []);
-
-  console.log(deleteMode);
 
   const handleToggle = (checked) => {
     setDeleteMode(checked);
@@ -77,7 +130,7 @@ const Header = () => {
   }, []);
 
   const toggleMenu = () => {
-    setMenuActive(!menuActive);
+    setMenuActive((prev) => !prev);
   };
 
   const handleDropdownClick = (event) => {
@@ -117,24 +170,25 @@ const Header = () => {
               Hauptsächlich
             </Link>
           </div>
-          <div
-            className="col-auto main-reading-pomodoro-labels"
-            onClick={onMainReadingPomodoroLabels1Click}
-          >
-            <Link href="/" className="hauptschlich2 btn">
-              Lektüre
-            </Link>
-          </div>
+
           <div
             className="col-auto main-reading-pomodoro-labels"
             onClick={onMainReadingPomodoroLabelsClick}
           >
-            <Link
-              className="hauptschlich2 btn"
-              href={`/pomodoro`}
-            >{`pomodoro `}</Link>
+            <Link className="hauptschlich2 btn" href={`/pomodoro`}>
+              {`pomodoro `}
+            </Link>
           </div>
-
+          {deleteMode && (
+            <div
+              className="col-auto main-reading-pomodoro-labels"
+              onClick={onMainReadingPomodoroLabels1Click}
+            >
+              <Link href="/api/admin/add-comic" className="hauptschlich2 btn">
+                Verwalten
+              </Link>
+            </div>
+          )}
           <div className="col-auto component-41">
             <Button
               variant="outlined"
@@ -162,7 +216,7 @@ const Header = () => {
           <div
             className="col-auto component-21 d-flex align-items-center"
             style={{ cursor: "pointer" }}
-            onClick={toggleDrawer(true)} // Öffnet den Drawer
+            onClick={toggleDrawer(true)}
           >
             <li className="favorit2">Favorit</li>
             <div className="fav8">
@@ -177,13 +231,62 @@ const Header = () => {
       </header>
 
       <Drawer anchor="right" open={drawerOpen} onClose={toggleDrawer(false)}>
-        <div
+        <StyledDrawer
           role="presentation"
           onClick={toggleDrawer(false)}
           onKeyDown={toggleDrawer(false)}
         >
-          <h2>Favorite</h2>
-        </div>
+          <StyledTitle>
+            <StyledIcon />
+            <Typography variant="h5">Favoriten</Typography>
+          </StyledTitle>
+          {favoriteComics.length > 0 ? (
+            <List>
+              {favoriteComics.map((comic) => (
+                <StyledComicItem key={comic.id}>
+                  <ListItem alignItems="flex-start">
+                    <ListItemAvatar>
+                      <StyledComicImage
+                        variant="rounded"
+                        src={`${process.env.NEXT_PUBLIC_API_URL}/public/content/${comic.id}/poster/${comic.img_url}`}
+                        alt={comic.title}
+                      />
+                    </ListItemAvatar>
+                    <StyledComicDetails>
+                      <ListItemText
+                        primary={
+                          <Typography variant="h6">{comic.title}</Typography>
+                        }
+                        secondary={
+                          <>
+                            <Typography
+                              component="span"
+                              variant="body2"
+                              color="textPrimary"
+                            >
+                              {comic.author}
+                            </Typography>
+                            {" — " + comic.category}
+                            <Typography
+                              variant="body2"
+                              color="textSecondary"
+                              noWrap
+                            >
+                              {comic.description}
+                            </Typography>
+                          </>
+                        }
+                      />
+                    </StyledComicDetails>
+                  </ListItem>
+                  <Divider variant="inset" component="li" />
+                </StyledComicItem>
+              ))}
+            </List>
+          ) : (
+            <Typography variant="body1">Keine Favoriten gefunden</Typography>
+          )}
+        </StyledDrawer>
       </Drawer>
     </>
   );
