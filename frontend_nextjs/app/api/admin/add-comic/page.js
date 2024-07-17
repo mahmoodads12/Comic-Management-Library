@@ -14,7 +14,7 @@ import {
   Button,
   CircularProgress,
 } from "@mui/material";
-import CustomizedProgressBars from "@/components/Spinner";
+import CustomizedProgressBars from "@/components/common/Spinner";
 
 const AdminTools = () => {
   const [form, setForm] = useState({
@@ -96,7 +96,7 @@ const AdminTools = () => {
           objectFit: "cover",
         }}
       >
-        <source src="/Add Comic.mp4" type="video/mp4" />
+        <source src="/videos/Add Comic.mp4" type="video/mp4" />
         Your browser does not support the video tag.
       </video>
       <Container
@@ -274,7 +274,7 @@ const Label = styled(({ children, className }) => {
   }, [formControlContext]);
 
   if (formControlContext === undefined) {
-    return <p>{children}</p>;
+    return <div>{children}</div>;
   }
 
   const { error, required, filled } = formControlContext;

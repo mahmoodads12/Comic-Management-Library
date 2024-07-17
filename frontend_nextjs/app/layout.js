@@ -2,11 +2,13 @@ import dynamic from "next/dynamic";
 import { Inter } from "next/font/google";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "../styles/global.css";
-import { DeleteModeProvider } from "@/components/DeleteModeContext";
+import { DeleteModeProvider } from "@/components/common/DeleteModeContext";
 import Head from "next/head";
 import ClientSideComponent from "./comics/[comicId]/ClientSideComponent";
 // Dynamischer Import für clientseitige Komponenten
-const Header = dynamic(() => import("@/components/header"), { ssr: false });
+const Header = dynamic(() => import("@/components/common/header"), {
+  ssr: false,
+});
 
 const inter = Inter({ subsets: ["latin"] });
 

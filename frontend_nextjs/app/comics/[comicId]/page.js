@@ -33,8 +33,8 @@ const ComicViewer = () => {
     }
   }, [comicId]);
 
-  if (loading) return <p>Loading...</p>;
-  if (error) return <p>{error}</p>;
+  if (loading) return <div>Loading...</div>;
+  if (error) return <div>{error}</div>;
 
   return (
     <div className={styles.comicViewer}>

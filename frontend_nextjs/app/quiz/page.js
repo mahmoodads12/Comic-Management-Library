@@ -115,7 +115,7 @@ const QuizPage = () => {
   if (questions === null || questions.length === 0)
     return (
       <div className="d-flex justify-content-center align-items-center vh-100">
-        <p
+        <div
           className=" fs-2"
           style={{
             borderRadius: "10px",
@@ -124,7 +124,7 @@ const QuizPage = () => {
           }}
         >
           Keine Comics gefunden.
-        </p>
+        </div>
       </div>
     );
 
