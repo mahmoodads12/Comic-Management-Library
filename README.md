@@ -1,3 +1,5 @@
+markdown
+
 # Benutzer- und Comic-Management API
 
 ## Übersicht
@@ -12,7 +14,6 @@ Dieses Projekt beinhaltet das Erstellen und Verwalten einer PostgreSQL-Datenbank
 
 ## Projektstruktur
 
-```plaintext
 comics_project/
 │
 ├── .env
@@ -20,56 +21,57 @@ comics_project/
 ├── index.js
 └── README.md (dieses Dokument)
 
-Schritt-für-Schritt-Anleitung
-Schritt 1: Einrichten der PostgreSQL-Datenbank
-
-    Starten Sie PostgreSQL und erstellen Sie eine neue Datenbank:
-
-    sql
-
-CREATE DATABASE comicsdb;
-
-Erstellen Sie die erforderlichen Tabellen:
-
 sql
 
-    -- Wechseln zur Datenbank
-    \c comicsdb;
+## Schritt-für-Schritt-Anleitung
 
-    -- Tabelle "Users"
-    CREATE TABLE Users (
-        id SERIAL PRIMARY KEY,
-        username VARCHAR(255) NOT NULL UNIQUE,
-        password VARCHAR(255) NOT NULL,
-        role VARCHAR(255) NOT NULL,
-        gender VARCHAR(50),
-        date_of_birth DATE
-    );
+### Schritt 1: Einrichten der PostgreSQL-Datenbank
 
-    -- Tabelle "Comics"
-    CREATE TABLE Comics (
-        id SERIAL PRIMARY KEY,
-        title VARCHAR(255) NOT NULL,
-        author VARCHAR(255),
-        genre VARCHAR(255),
-        description TEXT,
-        img_url TEXT,
-        pdf_url TEXT,
-        published_date DATE
-    );
+1. Starten Sie PostgreSQL und erstellen Sie eine neue Datenbank:
 
-    -- Tabelle "Favorites"
-    CREATE TABLE Favorites (
-        id SERIAL PRIMARY KEY,
-        user_id INTEGER REFERENCES Users(id) ON DELETE CASCADE,
-        comic_id INTEGER REFERENCES Comics(id) ON DELETE CASCADE
-    );
+   ```sql
+   CREATE DATABASE comicsdb;
+   ```
 
-Schritt 2: Erstellen der .env Datei
+2. Erstellen Sie die erforderlichen Tabellen:
 
-Erstellen Sie eine .env Datei im Stammverzeichnis des Projekts und fügen Sie die folgenden Konfigurationsvariablen hinzu:
+   ```sql
+   -- Wechseln zur Datenbank
+   \c comicsdb;
 
-plaintext
+   -- Tabelle "Users"
+   CREATE TABLE Users (
+       id SERIAL PRIMARY KEY,
+       username VARCHAR(255) NOT NULL UNIQUE,
+       password VARCHAR(255) NOT NULL,
+       role VARCHAR(255) NOT NULL,
+       gender VARCHAR(50),
+       date_of_birth DATE
+   );
+
+   -- Tabelle "Comics"
+   CREATE TABLE Comics (
+       id SERIAL PRIMARY KEY,
+       title VARCHAR(255) NOT NULL,
+       author VARCHAR(255),
+       genre VARCHAR(255),
+       description TEXT,
+       img_url TEXT,
+       pdf_url TEXT,
+       published_date DATE
+   );
+
+   -- Tabelle "Favorites"
+   CREATE TABLE Favorites (
+       id SERIAL PRIMARY KEY,
+       user_id INTEGER REFERENCES Users(id) ON DELETE CASCADE,
+       comic_id INTEGER REFERENCES Comics(id) ON DELETE CASCADE
+   );
+   ```
+
+### Schritt 2: Erstellen der `.env` Datei
+
+Erstellen Sie eine `.env` Datei im Stammverzeichnis des Projekts und fügen Sie die folgenden Konfigurationsvariablen hinzu:
 
 DB_USER=your_db_user
 DB_PASSWORD=your_db_password
@@ -79,43 +81,45 @@ DB_DATABASE=comicsdb
 JWT_SECRET=your_jwt_secret
 PORT=3000
 
-Ersetzen Sie your_db_user, your_db_password und your_jwt_secret durch Ihre tatsächlichen Datenbankbenutzerdaten und ein starkes Geheimnis für JWT.
-Schritt 3: Initialisieren des Node.js-Projekts
+csharp
 
-    Initialisieren Sie das Projekt und installieren Sie die Abhängigkeiten:
+Ersetzen Sie `your_db_user`, `your_db_password` und `your_jwt_secret` durch Ihre tatsächlichen Datenbankbenutzerdaten und ein starkes Geheimnis für JWT.
 
-    sh
+### Schritt 3: Initialisieren des Node.js-Projekts
 
-npm init -y
-npm install express pg dotenv bcryptjs jsonwebtoken
+1. Initialisieren Sie das Projekt und installieren Sie die Abhängigkeiten:
 
-Stellen Sie sicher, dass Ihre package.json die Eigenschaft "type": "module" enthält, damit Node.js ECMAScript-Module unterstützt:
+   ```sh
+   npm init -y
+   npm install express pg dotenv bcryptjs jsonwebtoken
+   ```
 
-json
+2. Stellen Sie sicher, dass Ihre `package.json` die Eigenschaft `"type": "module"` enthält, damit Node.js ECMAScript-Module unterstützt:
 
-    {
-      "name": "comics_project",
-      "version": "1.0.0",
-      "main": "index.js",
-      "type": "module",
-      "scripts": {
-        "start": "node index.js"
-      },
-      "dependencies": {
-        "bcryptjs": "^2.4.3",
-        "dotenv": "^10.0.0",
-        "express": "^4.17.1",
-        "jsonwebtoken": "^8.5.1",
-        "pg": "^8.7.1"
-      }
-    }
+   ```json
+   {
+     "name": "comics_project",
+     "version": "1.0.0",
+     "main": "index.js",
+     "type": "module",
+     "scripts": {
+       "start": "node index.js"
+     },
+     "dependencies": {
+       "bcryptjs": "^2.4.3",
+       "dotenv": "^10.0.0",
+       "express": "^4.17.1",
+       "jsonwebtoken": "^8.5.1",
+       "pg": "^8.7.1"
+     }
+   }
+   ```
 
-Schritt 4: Node.js-Skript für CRUD-Operationen und Favoriten-Markierung
+### Schritt 4: Node.js-Skript für CRUD-Operationen und Favoriten-Markierung
 
-Erstellen Sie eine index.js Datei im Projektverzeichnis und fügen Sie folgendes Skript hinzu:
+Erstellen Sie eine `index.js` Datei im Projektverzeichnis und fügen Sie folgendes Skript hinzu:
 
-javascript
-
+```javascript
 import express from 'express';
 import pkg from 'pg';
 import dotenv from 'dotenv';
@@ -137,12 +141,6 @@ const pool = new Pool({
 const app = express();
 app.use(express.json());
 
-/**
- * Middleware zur Authentifizierung des JWT-Tokens.
- * Überprüft, ob ein gültiger Token im Authorization-Header der Anfrage vorhanden ist.
- * Wenn der Token gültig ist, wird der Benutzer zur Anfrage hinzugefügt und die nächste Middleware wird aufgerufen.
- * Andernfalls wird ein Fehler zurückgegeben.
- */
 const authenticateToken = (req, res, next) => {
     const token = req.header('Authorization');
     if (!token) return res.status(401).send('Access Denied');
@@ -156,36 +154,36 @@ const authenticateToken = (req, res, next) => {
     }
 };
 
-// Route zum Registrieren eines neuen Benutzers
+// Benutzer registrieren
 app.post('/register', async (req, res) => {
     const { username, password, role, gender, date_of_birth } = req.body;
-    const hashedPassword = await bcrypt.hash(password, 10); // Passwort hashen
+    const hashedPassword = await bcrypt.hash(password, 10);
     try {
         const result = await pool.query(
             'INSERT INTO Users (username, password, role, gender, date_of_birth) VALUES ($1, $2, $3, $4, $5) RETURNING id',
             [username, hashedPassword, role, gender, date_of_birth]
         );
-        res.status(201).json({ userId: result.rows[0].id }); // Erfolgreich registriert
+        res.status(201).json({ userId: result.rows[0].id });
     } catch (err) {
-        res.status(500).json({ error: err.message }); // Fehlerbehandlung
+        res.status(500).json({ error: err.message });
     }
 });
 
-// Route zum Einloggen eines Benutzers
+// Benutzer einloggen
 app.post('/login', async (req, res) => {
     const { username, password } = req.body;
     const result = await pool.query('SELECT * FROM Users WHERE username = $1', [username]);
     const user = result.rows[0];
     if (!user) return res.status(400).send('Username or password is wrong');
 
-    const validPass = await bcrypt.compare(password, user.password); // Passwort vergleichen
+    const validPass = await bcrypt.compare(password, user.password);
     if (!validPass) return res.status(400).send('Invalid password');
 
-    const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET); // JWT-Token generieren
-    res.header('Authorization', token).send(token); // Token im Header zurückgeben
+    const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET);
+    res.header('Authorization', token).send(token);
 });
 
-// Route zum Hinzufügen eines neuen Comics
+// Comic hinzufügen
 app.post('/comics', authenticateToken, async (req, res) => {
     const { title, author, genre, description, img_url, pdf_url, published_date } = req.body;
     try {
@@ -193,13 +191,13 @@ app.post('/comics', authenticateToken, async (req, res) => {
             'INSERT INTO Comics (title, author, genre, description, img_url, pdf_url, published_date) VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING id',
             [title, author, genre, description, img_url, pdf_url, published_date]
         );
-        res.status(201).json({ comicId: result.rows[0].id }); // Erfolgreich hinzugefügt
+        res.status(201).json({ comicId: result.rows[0].id });
     } catch (err) {
-        res.status(500).json({ error: err.message }); // Fehlerbehandlung
+        res.status(500).json({ error: err.message });
     }
 });
 
-// Route zum Markieren eines Comics als Favorit
+// Comics als Favorit markieren
 app.post('/favorites', authenticateToken, async (req, res) => {
     const { comic_id } = req.body;
     try {
@@ -207,36 +205,22 @@ app.post('/favorites', authenticateToken, async (req, res) => {
             'INSERT INTO Favorites (user_id, comic_id) VALUES ($1, $2) RETURNING id',
             [req.user.id, comic_id]
         );
-        res.status(201).json({ favoriteId: result.rows[0].id }); // Erfolgreich als Favorit markiert
+        res.status(201).json({ favoriteId: result.rows[0].id });
     } catch (err) {
-        res.status(500).json({ error: err.message }); // Fehlerbehandlung
+        res.status(500).json({ error: err.message });
     }
 });
 
-// Route zum Abrufen der Favoriten eines Benutzers
+// Favoriten eines Benutzers abrufen
 app.get('/favorites', authenticateToken, async (req, res) => {
     try {
         const result = await pool.query(
             'SELECT Comics.* FROM Comics JOIN Favorites ON Comics.id = Favorites.comic_id WHERE Favorites.user_id = $1',
             [req.user.id]
         );
-        res.json(result.rows); // Favoriten zurückgeben
+        res.json(result.rows);
     } catch (err) {
-        res.status(500).json({ error: err.message }); // Fehlerbehandlung
-    }
-});
-
-// Route zum Suchen von Comics nach Titel oder Genre
-app.get('/search', async (req, res) => {
-    const { query } = req.query;
-    try {
-        const result = await pool.query(
-            'SELECT * FROM Comics WHERE title ILIKE $1 OR genre ILIKE $2',
-            [`%${query}%`, `%${query}%`]
-        );
-        res.json(result.rows); // Suchergebnisse zurückgeben
-    } catch (err) {
-        res.status(500).json({ error: err.message }); // Fehlerbehandlung
+        res.status(500).json({ error: err.message });
     }
 });
 
@@ -245,11 +229,10 @@ app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
 });
 
-Kommentarübersicht
+Erklärung des Codes
+Initialisieren der Datenbankverbindung
 
-    Datenbankverbindung initialisieren
-
-    javascript
+javascript
 
 const pool = new Pool({
     user: process.env.DB_USER,
@@ -259,29 +242,8 @@ const pool = new Pool({
     port: process.env.DB_PORT,
 });
 
-    Verbindet zur PostgreSQL-Datenbank.
-
-Middleware zur Token-Authentifizierung
-
-javascript
-
-const authenticateToken = (req, res, next) => {
-    const token = req.header('Authorization');
-    if (!token) return res.status(401).send('Access Denied');
-
-    try {
-        const verified = jwt.verify(token, process.env.JWT_SECRET);
-        req.user = verified;
-        next();
-    } catch (err) {
-        res.status(400).send('Invalid Token');
-    }
-};
-
-    Überprüft, ob ein gültiger JWT-Token im Authorization-Header der Anfrage vorhanden ist.
-    Fügt den verifizierten Benutzer zur Anfrage hinzu und ruft die nächste Middleware auf.
-
-Route zum Registrieren eines neuen Benutzers
+Dieser Abschnitt stellt eine Verbindung zur PostgreSQL-Datenbank her, indem er die Konfigurationsvariablen aus der .env-Datei verwendet.
+Benutzerregistrierung
 
 javascript
 
@@ -293,15 +255,14 @@ app.post('/register', async (req, res) => {
             'INSERT INTO Users (username, password, role, gender, date_of_birth) VALUES ($1, $2, $3, $4, $5) RETURNING id',
             [username, hashedPassword, role, gender, date_of_birth]
         );
-        res.status(201).json({ userId: result.rows[0].id }); // Erfolgreich registriert
+        res.status(201).json({ userId: result.rows[0].id });
     } catch (err) {
-        res.status(500).json({ error: err.message }); // Fehlerbehandlung
+        res.status(500).json({ error: err.message });
     }
 });
 
-    Registriert einen neuen Benutzer und speichert das gehashte Passwort in der Datenbank.
-
-Route zum Einloggen eines Benutzers
+Dieser Endpunkt registriert einen neuen Benutzer. Das Passwort wird gehasht, bevor es in die Datenbank eingefügt wird.
+Benutzer-Login
 
 javascript
 
@@ -311,16 +272,15 @@ app.post('/login', async (req, res) => {
     const user = result.rows[0];
     if (!user) return res.status(400).send('Username or password is wrong');
 
-    const validPass = await bcrypt.compare(password, user.password); // Passwort vergleichen
+    const validPass = await bcrypt.compare(password, user.password);
     if (!validPass) return res.status(400).send('Invalid password');
 
-    const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET); // JWT-Token generieren
-    res.header('Authorization', token).send(token); // Token im Header zurückgeben
+    const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET);
+    res.header('Authorization', token).send(token);
 });
 
-    Authentifiziert den Benutzer und gibt einen JWT-Token zurück.
-
-Route zum Hinzufügen eines neuen Comics
+Dieser Endpunkt authentifiziert den Benutzer und gibt einen JWT-Token zurück, wenn die Anmeldedaten korrekt sind.
+Comic hinzufügen
 
 javascript
 
@@ -331,16 +291,14 @@ app.post('/comics', authenticateToken, async (req, res) => {
             'INSERT INTO Comics (title, author, genre, description, img_url, pdf_url, published_date) VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING id',
             [title, author, genre, description, img_url, pdf_url, published_date]
         );
-        res.status(201).json({ comicId: result.rows[0].id }); // Erfolgreich hinzugefügt
+        res.status(201).json({ comicId: result.rows[0].id });
     } catch (err) {
-        res.status(500).json({ error: err.message }); // Fehlerbehandlung
+        res.status(500).json({ error: err.message });
     }
 });
 
-    Fügt einen neuen Comic zur Datenbank hinzu.
-    Nur authentifizierte Benutzer können diesen Endpunkt verwenden.
-
-Route zum Markieren eines Comics als Favorit
+Dieser Endpunkt fügt einen neuen Comic zur Datenbank hinzu. Nur authentifizierte Benutzer können diesen Endpunkt verwenden.
+Comic als Favorit markieren
 
 javascript
 
@@ -351,15 +309,14 @@ app.post('/favorites', authenticateToken, async (req, res) => {
             'INSERT INTO Favorites (user_id, comic_id) VALUES ($1, $2) RETURNING id',
             [req.user.id, comic_id]
         );
-        res.status(201).json({ favoriteId: result.rows[0].id }); // Erfolgreich als Favorit markiert
+        res.status(201).json({ favoriteId: result.rows[0].id });
     } catch (err) {
-        res.status(500).json({ error: err.message }); // Fehlerbehandlung
+        res.status(500).json({ error: err.message });
     }
 });
 
-    Ermöglicht es einem authentifizierten Benutzer, einen Comic als Favorit zu markieren.
-
-Route zum Abrufen der Favoriten eines Benutzers
+Dieser Endpunkt ermöglicht es einem authentifizierten Benutzer, einen Comic als Favorit zu markieren.
+Favoriten eines Benutzers abrufen
 
 javascript
 
@@ -369,44 +326,22 @@ app.get('/favorites', authenticateToken, async (req, res) => {
             'SELECT Comics.* FROM Comics JOIN Favorites ON Comics.id = Favorites.comic_id WHERE Favorites.user_id = $1',
             [req.user.id]
         );
-        res.json(result.rows); // Favoriten zurückgeben
+        res.json(result.rows);
     } catch (err) {
-        res.status(500).json({ error: err.message }); // Fehlerbehandlung
+        res.status(500).json({ error: err.message });
     }
 });
 
-    Gibt alle Favoriten des authentifizierten Benutzers zurück.
+Dieser Endpunkt gibt alle Favoriten des authentifizierten Benutzers zurück.
+Schritt 5: Starten des Servers
 
-Route zum Suchen von Comics nach Titel oder Genre
+    Starten Sie den Server:
 
-javascript
+    sh
 
-app.get('/search', async (req, res) => {
-    const { query } = req.query;
-    try {
-        const result = await pool.query(
-            'SELECT * FROM Comics WHERE title ILIKE $1 OR genre ILIKE $2',
-            [`%${query}%`, `%${query}%`]
-        );
-        res.json(result.rows); // Suchergebnisse zurückgeben
-    } catch (err) {
-        res.status(500).json({ error: err.message }); // Fehlerbehandlung
-    }
-});
+    npm start
 
-    Sucht nach Comics, deren Titel oder Genre dem angegebenen Suchbegriff entsprechen.
-    Verwendet ILIKE, um eine case-insensitive Suche durchzuführen und Teilstring-Matches zu ermöglichen.
-
-Server starten
-
-javascript
-
-    const PORT = process.env.PORT || 3000;
-    app.listen(PORT, () => {
-        console.log(`Server is running on port ${PORT}`);
-    });
-
-        Startet den Server und hört auf dem angegebenen Port für eingehende Verbindungen.
+    Testen Sie die API-Endpoints mit einem API-Client wie Postman oder Insomnia.
 
 Beispielanfragen
 Benutzer registrieren
@@ -414,7 +349,7 @@ Benutzer registrieren
     URL: POST /register
     Body:
 
-json
+    json
 
 {
   "username": "testuser",
@@ -424,29 +359,29 @@ json
   "date_of_birth": "1990-01-01"
 }
 
-    Antwort:
+Antwort:
 
 json
 
-{
-  "userId": 1
-}
+    {
+      "userId": 1
+    }
 
 Benutzer einloggen
 
     URL: POST /login
     Body:
 
-json
+    json
 
 {
   "username": "testuser",
   "password": "password123"
 }
 
-    Antwort: (Beispiel-Token)
+Antwort: (Beispiel-Token)
 
-eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+    eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 
 Comic hinzufügen
 
@@ -454,7 +389,7 @@ Comic hinzufügen
     Header: Authorization: Bearer <JWT_TOKEN>
     Body:
 
-json
+    json
 
 {
   "title": "Comic Title",
@@ -466,13 +401,13 @@ json
   "published_date": "2021-01-01"
 }
 
-    Antwort:
+Antwort:
 
 json
 
-{
-  "comicId": 1
-}
+    {
+      "comicId": 1
+    }
 
 Comic als Favorit markieren
 
@@ -480,19 +415,19 @@ Comic als Favorit markieren
     Header: Authorization: Bearer <JWT_TOKEN>
     Body:
 
-json
+    json
 
 {
   "comic_id": 1
 }
 
-    Antwort:
+Antwort:
 
 json
 
-{
-  "favoriteId": 1
-}
+    {
+      "favoriteId": 1
+    }
 
 Favoriten eines Benutzers abrufen
 
@@ -500,42 +435,22 @@ Favoriten eines Benutzers abrufen
     Header: Authorization: Bearer <JWT_TOKEN>
     Antwort: (Beispiel)
 
-json
+    json
 
-[
-  {
-    "id": 1,
-    "title": "Comic Title",
-    "author": "Author Name",
-    "genre": "Action",
-    "description": "A great comic book.",
-    "img_url": "http://example.com/image.jpg",
-    "pdf_url": "http://example.com/comic.pdf",
-    "published_date": "2021-01-01"
-  }
-]
+    [
+      {
+        "id": 1,
+        "title": "Comic Title",
+        "author": "Author Name",
+        "genre": "Action",
+        "description": "A great comic book.",
+        "img_url": "http://example.com/image.jpg",
+        "pdf_url": "http://example.com/comic.pdf",
+        "published_date": "2021-01-01"
+      }
+    ]
 
-Comics suchen
-
-    URL: GET /search?query=action
-    Antwort: (Beispiel)
-
-json
-
-[
-  {
-    "id": 1,
-    "title": "Comic Title",
-    "author": "Author Name",
-    "genre": "Action",
-    "description": "A great comic book.",
-    "img_url": "http://example.com/image.jpg",
-    "pdf_url": "http://example.com/comic.pdf",
-    "published_date": "2021-01-01"
-  }
-]
-
-API-Sicherheit und Fehlerbehandlung
+Schritt 6: API-Sicherheit und Fehlerbehandlung
 
 Stellen Sie sicher, dass Sie die JWT-Token sicher speichern und in Ihren Anfragen verwenden. Fügen Sie außerdem eine umfassende Fehlerbehandlung in Ihrem Code hinzu, um mögliche Probleme ordnungsgemäß zu behandeln.
 ```
